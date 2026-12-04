@@ -1,4 +1,4 @@
-version = "0.3"
+version = "0.4"
 
 from .client import StandClient
 from .updates import *

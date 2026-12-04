@@ -1,5 +1,8 @@
 site_name: Astandy Docs
 
+hooks:
+  - Dumper/tools/docs_hook.py
+
 theme:
   name: "readthedocs"
 
@@ -18,8 +21,11 @@ nav:
   - User Guide:
     - Examples: examples.md
     - Migration: migration.md
+    - Errors: error.md
+  - Development:
+    - Generation: generation.md
   - Reference: 
-    - Standart: reference.md
+    - Client: reference.md
     - Raw: raw.md
   - About:
     - Changelog: changelog.md

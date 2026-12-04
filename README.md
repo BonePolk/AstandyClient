@@ -1,56 +1,98 @@
-# AstandyClient
+# Astandy
 
-An *unofficial python client* for the Standoff 2 game
-
-📢 **News: [Project Telegram Channel](https://t.me/astandy_api)**
-📚 **Documentation: [readthedocs](https://astandyclient.readthedocs.io/en/latest/)**
+An asynchronous Python client for SO2 game services. Astandy provides connection management, SOCKS5 proxy support, generated protobuf RPC methods, and event handlers.
 
 ## Installation
 
+Python 3.10 or newer is required. From the repository root:
+
 ```bash
-pip install astandy
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e .
 ```
 
-## Usage example
+The package declares its runtime dependencies in `pyproject.toml`, including `protobuf<7.0.0`. The metadata extraction and API generation toolchain is only needed when regenerating the API.
 
-You need to obtain handshake for your game account and pass it to client
+## Quick start
+
+Supply an existing handshake token through `ASTANDY_HANDSHAKE` in your environment. Token acquisition is outside this example.
 
 ```python
 import asyncio
+import os
 
 from Astandy import StandClient
 
 
-client = StandClient("__your_handshake_here__")
-
 async def main():
-    await client.start()
+    client = StandClient(os.environ["ASTANDY_HANDSHAKE"])
+    try:
+        await client.start()
+        profile = await client.me()
+        print(profile)
+    finally:
+        await client.stop()
 
-    client.logger.info(f'getPlayer2 response: {await client.me()}')
-
-    await client.stop()
 
 if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-## About handshake
+`start()`, `idle()`, and `stop()` are asynchronous. Use `idle()` when keeping a client alive to receive events. Importing Astandy configures logging and creates `astandy_logs/` in the current working directory.
 
-There some limitation with handshake:
+## Generated services
 
-- AxleBolt always try to fix ways to obtain handshake of account and also can add some new restrictions
-- Only one active handshake per account (If you log into the official Standoff 2 game client, your current session will be invalidated, and you will need to perform a new handshake.)
-- Handshake have limited lifetime must be refreshed periodically
+After starting a client, call generated methods through `client.raw`. Pass the client explicitly as the first argument:
 
-## What do all this rpc methods actually?
+```python
+from Astandy.generated.protos import player_message_pb2
 
-- Try it out
-- And observe differences on account maybe or simply guess idk
+request = player_message_pb2.GetPlayerRequest()
+response = await client.raw.PlayerRemoteService.getCurrentPlayer(client, request)
+```
 
-**Always use a test account when exploring unknown methods to avoid any risks to your main profile.**
+For direct access to an `RpcTarget` and response parsing:
 
-Also i am planning to release application for analyzing the official Standoff 2 game client rpc behavior. 
+```python
+target = client.raw.PlayerRemoteService.getCurrentPlayerRequest(request)
+raw_response = await client.rpc_call(target)
+response = client.raw.PlayerRemoteService.getCurrentPlayerResponse(raw_response)
+```
 
-## Supported RPC methods
+These snippets belong inside an async function with a started client. See [examples](docs/examples.md), [client configuration](docs/reference.md), and the [generated API reference](docs/raw.md).
 
-There not all supported rpc methods implemented. I am already fixed tools to autogen all rpc methods from game dump and i am planning to add them later.
+## Repository layout
+
+| Path | Purpose |
+| --- | --- |
+| `Astandy/` | Client, transport, services, and event dispatch |
+| `Astandy/generated/` | Runtime API metadata, service wrappers, events, and protobuf modules |
+| `Dumper/` | Metadata extraction and runtime generation tools |
+| `Dumper/assets/` | Local input DLLs and IL2CPP dumps |
+| `Dumper/dump/` | Extracted metadata, protobuf schemas, descriptors, and validation reports |
+| `Dumper/staging/` | Candidate runtime and installation snapshot |
+| `Dumper/.archive/` | Local compressed copies of previous generated output and backups |
+| `docs/` | MkDocs sources; `raw.md` is generated |
+| `tests/` | Existing tests, some requiring configuration and a server connection |
+
+## Development
+
+Follow the [generation guide](docs/generation.md) to refresh metadata or build a candidate runtime. The current generator reads `Dumper/dump/`; the old commands writing metadata directly into `Dumper/` do not update its inputs.
+
+For local documentation:
+
+```bash
+python -m pip install mkdocs 'mkdocstrings[python]'
+python -m mkdocs serve
+```
+
+`docs/raw.md` is generated automatically from the versioned runtime metadata when MkDocs builds or serves the documentation. Both `docs/raw.md` and the built `site/` are ignored by Git.
+
+Build to a temporary directory:
+
+```bash
+python -m mkdocs build --strict --site-dir /tmp/astandy-docs
+```
+
+Generated runtime modules are part of the Python package. Distribute all `Astandy` subpackages, including `Astandy.generated.protos`.

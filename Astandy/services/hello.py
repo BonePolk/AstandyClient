@@ -4,6 +4,7 @@ from cryptography.hazmat.primitives.asymmetric import rsa, padding
 from cryptography.hazmat.primitives.asymmetric.rsa import RSAPrivateKey, RSAPublicNumbers
 
 import Astandy
+from Astandy.types.rpc_target import RpcTarget
 from Astandy.generated.protos import hello_message_pb2 as hello
 from Astandy.types.service import Service
 
@@ -22,19 +23,13 @@ class HelloRemoteService(Service):
         self._public_nums = self._rsa_key.public_key().public_numbers()
 
     async def hello(self: 'Astandy.StandClient'):
-        iv = token_bytes(16)
-
-        request = hello.HelloRequest(
-            n=self._public_nums.n.to_bytes(128, "big"),
-            e=self._public_nums.e.to_bytes(3, "big"),
-            iv=iv,
+        request = hello.HelloRequestV2(
+            sdkVersion = "0.27.1"
         )
-        response = await self.raw.HelloRemoteService.hello(self, request)
 
-        key = self._rsa_key.decrypt(
-            response.key,
-            padding.PKCS1v15()
-        )
-        self.cipher.new_aes_cipher(key, iv)
+        target = RpcTarget(2, 'HelloRemoteService', "helloV2", request.SerializeToString(), secure=False)
+        raw_response = await self.rpc_call(target)
+
+        self.logger.info(f"{raw_response}")
 
         return True

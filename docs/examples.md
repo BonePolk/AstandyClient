@@ -1,27 +1,30 @@
 # Examples
 
+Install the package with `python -m pip install -e .` from the repository root. Set `ASTANDY_HANDSHAKE` to an existing handshake token before running these examples. They connect to the game server. See [client configuration](reference.md) for proxy settings.
+
 ## Calling a Generated Service
 
 Generated service methods call `client.rpc_call` internally and return parsed protobuf responses.
 
 ```python
 import asyncio
+import os
 
 from Astandy import StandClient
 from Astandy.generated.protos import matches_message_pb2
 
 
-client = StandClient("token")
+client = StandClient(os.environ["ASTANDY_HANDSHAKE"])
 
 
 async def main():
-    await client.start()
-
-    request = matches_message_pb2.GetPlayerMatchesRequest()
-    response = await client.raw.MatchesRemoteService.getPlayerMatches(client, request)
-
-    client.logger.info("matches: %s", response)
-    await client.stop()
+    try:
+        await client.start()
+        request = matches_message_pb2.GetPlayerMatchesRequest()
+        response = await client.raw.MatchesRemoteService.getPlayerMatches(client, request)
+        client.logger.info("matches: %s", response)
+    finally:
+        await client.stop()
 
 
 if __name__ == "__main__":
@@ -47,12 +50,13 @@ Generated event decorators are available on `StandClient` through the generated 
 
 ```python
 import asyncio
+import os
 
 from Astandy import StandClient
 from Astandy.generated.events import AchievementsRemoteEventListenerOnAchievementsUpdatedEventUpdate
 
 
-client = StandClient("token")
+client = StandClient(os.environ["ASTANDY_HANDSHAKE"])
 
 
 @client.onAchievementsUpdatedEvent()
@@ -64,10 +68,15 @@ async def achievements_updated(
 
 
 async def main():
-    await client.start()
-    await client.idle()
+    try:
+        await client.start()
+        await client.idle()
+    finally:
+        await client.stop()
 
 
 if __name__ == "__main__":
     asyncio.run(main())
 ```
+
+Events are resolved by `(listener, event)` first, then by a numeric code when unambiguous. Codes can be zero or shared; prefer generated decorators over dispatching by code alone.

@@ -8,6 +8,6 @@ class PlayerRemoteService(Service):
         Get handshake owner's player profile
         '''
 
-        response = await self.raw.PlayerRemoteService.getPlayer2(self, player.GetPlayerRequest())
+        response = await self.raw.PlayerRemoteService.getCurrentPlayer(self, player.GetPlayerRequest())
 
         return response

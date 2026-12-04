@@ -8,7 +8,7 @@ class BoltRemoteService(Service):
         :param topic: topic name
         '''
 
-        await self.raw.BoltRemoteService.subscribe2(
+        await self.raw.BoltRemoteService.subscribe(
             self,
             common.SubscribeRequest(topic=topic)
         )

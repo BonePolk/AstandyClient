@@ -7,7 +7,7 @@ include = ["Astandy*"]
 
 [project]
 name = "astandy"
-version = "0.3"
+version = "0.4"
 authors = [
   { name="BonePolk", email="bonepolk@gmail.com" },
 ]
@@ -15,9 +15,9 @@ description = "Astandy is so2 game client"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
-    "cryptography==44.0.0",
+    "cryptography",
     "lz4",
-    "protobuf==5.29.3",
+    "protobuf<7.0.0",
     "python-socks[asyncio]"
 ]
 classifiers = [

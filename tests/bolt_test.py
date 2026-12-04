@@ -9,6 +9,7 @@ import tests_config
 class BoltServiceTestCase(unittest.IsolatedAsyncioTestCase):
     async def test_async_event(self):
         client = StandClient(tests_config.HANDSHAKE)
+        client.logger.warning("AAA")
         signal = asyncio.Event()
         result = False  
 

@@ -3,10 +3,9 @@
 /.idea
 /venv
 /.venv
-*/__pycache__
-*/*/__pycache__
-*/*/*/__pycache__
-*.pyc
+__pycache__/
+*.py[cod]
+.pytest_cache/
 *.log
 *.log.old
 *~
@@ -14,3 +13,22 @@ tests_config.py
 Astandy/astandy.egg-info/*
 astandy.egg-info/*
 dist/*
+generator/*
+test.py
+script.py
+
+# Local dumper environment and archived generations
+/Dumper/.venv/
+/Dumper/.archive/
+
+# Local dumper inputs and generated output (runtime stays in Astandy/)
+/Dumper/assets/
+/Dumper/dump/
+/Dumper/staging/
+/Dumper/generated/
+/Dumper/api_methods.json
+/Dumper/event_listeners.json
+
+# Generated documentation
+/docs/raw.md
+/site/
