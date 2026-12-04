@@ -17,15 +17,16 @@ plugins:
           show_source: false
 
 nav:
-  - Welcome to Astandy: index.md
-  - User Guide:
+  - Start here: index.md
+  - Upgrade to 0.4: migration.md
+  - User guide:
     - Examples: examples.md
-    - Migration: migration.md
-    - Errors: error.md
+    - helloV2 and connection: connection.md
+    - Client configuration: reference.md
+    - Errors and timeouts: error.md
+  - API reference:
+    - Service index: raw.md
+    - Events: events-reference.md
   - Development:
-    - Generation: generation.md
-  - Reference: 
-    - Client: reference.md
-    - Raw: raw.md
-  - About:
-    - Changelog: changelog.md
+    - Dumper workflow: generation.md
+  - Changelog: changelog.md

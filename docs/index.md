@@ -1,21 +1,34 @@
-# Astandy
+# Astandy 0.4
 
-Astandy is an asynchronous Python client for SO2 game services. It combines connection management and SOCKS5 proxy support with generated protobuf RPC methods and event listeners.
+An asynchronous Python client for SO2 game services, with generated protobuf RPC methods, event handlers, and SOCKS5 proxy support.
 
-## Start here
+## Find what you need
 
-1. Install from the repository with Python 3.10 or newer: `python -m pip install -e .`.
-2. Provide an existing handshake token in the `ASTANDY_HANDSHAKE` environment variable.
-3. Follow the [examples](examples.md) to connect, call a service, and handle events.
+| Task | Read |
+| --- | --- |
+| Upgrade an existing 0.3 integration | [Migration to 0.4](migration.md) |
+| Understand `helloV2` or find `hellV2` | [Connection initialization](connection.md) |
+| Connect and call a service | [Examples](examples.md) |
+| Find a method, RPC code, or old alias | [Service and method index](raw.md) |
+| Find event payloads and listeners | [Event reference](events-reference.md) |
+| Configure proxies, retries, or logging | [Client configuration](reference.md) |
+| Investigate failed calls | [Errors](error.md) |
+| Regenerate the API | [Dumper workflow](generation.md) |
 
-The examples make real server requests and require a valid handshake token.
+**Before connecting:** version 0.4 currently skips the account-handshake call during initialization. Read the [connection limitations](connection.md#what-start-currently-does); completion of `start()` does not prove account authentication.
 
-## Guides and references
+## Installation
 
-- [Client configuration](reference.md): lifecycle, proxy settings, and logging.
-- [Generated API](raw.md): service methods, request types, and event payloads.
-- [Generation guide](generation.md): inputs, extraction, staging, and validation.
-- [Migration](migration.md): updating older call sites.
-- [Errors](error.md): connection and RPC failures.
+Use Python 3.10 or newer. From a checkout of this repository:
 
-Runtime code lives in `Astandy/generated/`. The `Dumper/` directory is a development toolchain and is not required for ordinary client use.
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e .
+```
+
+## Using the reference
+
+Search by method name (for example `getCurrentPlayer`), a legacy alias (`getPlayer2`), or a protocol name (`helloV2`). The service index lists RPC codes and aliases. Each service has its own page with request/response types and call examples; the sidebar provides links to individual methods.
+
+Generated calls take the client explicitly: `await client.raw.Service.method(client, request)`. Short snippets assume an async function and a connected client; field values must match the server operation.

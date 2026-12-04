@@ -1,3 +1,13 @@
+# Astandy 0.4
+
+- Updated generated RPC wrappers, protobuf schemas, and event metadata.
+- `client.me()` now delegates to `getCurrentPlayer`; compatible legacy method names remain aliases.
+- The handwritten greeting sends `helloV2` with `HelloRequestV2`, RPC code `2`; the generated legacy `hello` remains separate.
+- Renamed development tooling to `Dumper/` and excluded local extraction artifacts from Git.
+- Documentation builds from runtime metadata without game dumps.
+
+Read [Migration to 0.4](migration.md), especially the current authentication and encryption limitations, before upgrading.
+
 # Astandy v0.3 More RPC!
 - Rewritten rpc dumper and generator.
 - Now you can call methods by service name and methods name instead code.

@@ -27,7 +27,7 @@ client = StandClient(
 
 ## Lifecycle
 
-- `await client.start()` starts the connection and waits for authentication or a connection task failure.
+- `await client.start()` starts the connection and waits for the internal initialization flag or a connection task failure. The account-handshake call is currently skipped; see [connection initialization](connection.md).
 - `await client.idle()` waits while the client is running; it does not block the event loop.
 - `await client.stop()` requests shutdown. Place it in `finally` around your client work.
 - `await client.me()` returns the current player's `GetPlayerResponse`.

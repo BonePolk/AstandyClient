@@ -2,6 +2,8 @@
 
 Install the package with `python -m pip install -e .` from the repository root. Set `ASTANDY_HANDSHAKE` to an existing handshake token before running these examples. They connect to the game server. See [client configuration](reference.md) for proxy settings.
 
+**0.4 limitation:** startup currently skips the account-handshake call. These examples show API usage but do not guarantee that account-scoped calls will succeed. See [connection initialization](connection.md).
+
 ## Calling a Generated Service
 
 Generated service methods call `client.rpc_call` internally and return parsed protobuf responses.

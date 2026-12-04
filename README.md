@@ -16,6 +16,10 @@ python -m pip install -e .
 
 The package declares its runtime dependencies in `pyproject.toml`, including `protobuf<7.0.0`. The metadata extraction and API generation toolchain is only needed when regenerating the API.
 
+## Upgrading from 0.3
+
+See [Migration to 0.4](docs/migration.md) and [helloV2 / connection initialization](docs/connection.md). The current initialization path skips account authentication; a successful `start()` does not establish an authenticated account session.
+
 ## Quick start
 
 Supply an existing handshake token through `ASTANDY_HANDSHAKE` in your environment. Token acquisition is outside this example.
