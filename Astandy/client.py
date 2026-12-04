@@ -302,7 +302,7 @@ class StandClient(Services, BaseEvents, Generated):
         Sending request to game servers and waiting for response
 
         :param target: RPC target
-        :parama timeout: Timeout for waiting response
+        :param timeout: Timeout for waiting response
         """
         uuid = str(uuid4())
         future = asyncio.get_event_loop().create_future()
@@ -334,8 +334,8 @@ class StandClient(Services, BaseEvents, Generated):
         """
         Sending request to game servers and waiting for response
 
-        :param target: Rpc method code
-        :parama request: Request data
+        :param code: RPC method code
+        :param request: Request data
         """
         return await self.rpc_call(
             RpcTarget(

@@ -266,8 +266,7 @@ def write_text(path: Path, content: str) -> None:
 def proto_source_dir() -> Path:
     if PROTO_SOURCE_CANDIDATES.is_dir() and any(PROTO_SOURCE_CANDIDATES.glob("*.proto")):
         return PROTO_SOURCE_CANDIDATES
-    candidates = ", ".join(str(candidate) for candidate in PROTO_SOURCE_CANDIDATES)
-    raise RuntimeError(f"no .proto files found in: {candidates}")
+    raise RuntimeError(f"no .proto files found in: {PROTO_SOURCE_CANDIDATES}")
 
 
 def has_proto_file(file_name: str) -> bool:
@@ -717,9 +716,16 @@ def generate_events(event_listeners: list[dict]) -> str:
     return "\n".join(lines)
 
 
-def generated_service_records(api_methods: list[dict]) -> list[dict]:
+def generated_service_records(
+    api_methods: list[dict], *, has_hello_proto: bool | None = None
+) -> list[dict]:
     records: list[dict] = []
-    if should_generate_hello_service(api_methods):
+    include_hello = (should_generate_hello_service(api_methods)
+                     if has_hello_proto is None else
+                     has_hello_proto and not any(
+                         record["service"] == "HelloRemoteService" for record in api_methods
+                     ))
+    if include_hello:
         records.append(synthetic_hello_method())
     records.extend(api_methods)
     return records
@@ -750,7 +756,8 @@ def docs_source(record: dict) -> str:
 
 
 def generate_raw_docs(api_methods: list[dict], event_listeners: list[dict]) -> str:
-    service_records = generated_service_records(api_methods)
+    # Render resolved records without consulting local extraction inputs.
+    service_records = api_methods
     services: dict[str, list[dict]] = {}
     for record in service_records:
         services.setdefault(record["service"], []).append(record)
@@ -853,7 +860,7 @@ def main() -> int:
     write_text(OUTPUT_DIR / "api_methods.json", json.dumps(api_methods, ensure_ascii=False, indent=2) + "\n")
     write_text(OUTPUT_DIR / "event_listeners.json", json.dumps(event_listeners, ensure_ascii=False, indent=2) + "\n")
     write_text(OUTPUT_DIR / "README.md", README)
-    write_text(DOCS_RAW_PATH, generate_raw_docs(api_methods, event_listeners))
+    write_text(DOCS_RAW_PATH, generate_raw_docs(generated_service_records(api_methods), event_listeners))
 
     print(f"Generated {len(api_methods)} API methods and {len(event_listeners)} events into {OUTPUT_DIR}")
     return 0
