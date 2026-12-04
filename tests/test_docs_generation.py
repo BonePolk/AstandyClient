@@ -28,8 +28,8 @@ class DocumentationGenerationTests(unittest.TestCase):
             hook["on_pre_build"]({"docs_dir": str(docs)})
             content = (docs / "raw.md").read_text()
             self.assertIn("api/HelloRemoteService.md", content)
-            self.assertIn("helloV2", content)
-            self.assertIn("helloV2", (docs / "api/HelloRemoteService.md").read_text())
+            self.assertNotIn("helloV2", content)
+            self.assertNotIn("helloV2", (docs / "api/HelloRemoteService.md").read_text())
             self.assertTrue((docs / "events-reference.md").is_file())
             methods = json.loads((root / "Astandy/generated/api_methods.json").read_text())
             for record in methods:

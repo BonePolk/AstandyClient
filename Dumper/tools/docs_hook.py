@@ -22,8 +22,6 @@ def on_pre_build(config):
     index = [
         "# Service and method index", "",
         "Find a current method, RPC code, or legacy alias below. Each service links to its own request/response examples.", "",
-        "Looking for **helloV2** (sometimes typed **hellV2**)? Read [helloV2 and connection initialization](connection.md). "
-        "It is sent by `client.hello()`, not by a generated raw `helloV2` method.", "",
         "[Migration from 0.3 to 0.4](migration.md) · [Event reference](events-reference.md)", "",
         "## Services", "", "| Service | Methods |", "| --- | ---: |",
     ]
@@ -37,12 +35,6 @@ def on_pre_build(config):
         page = f"api/{service}.md"
         index.extend([f"### {service}", "", "| Method | RPC code | Legacy aliases |", "| --- | ---: | --- |"])
         overview = [f"# {service}", "", "[All services](../raw.md) · [Migration to 0.4](../migration.md)", ""]
-        if service == "HelloRemoteService":
-            overview.extend([
-                "**Legacy generated greeting:** this page describes RPC code `1`, `hello`. "
-                "The current client sends **helloV2**, code `2`, through `client.hello()`. "
-                "See [helloV2 and connection initialization](../connection.md).", "",
-            ])
         overview.extend(["## Method overview", "", "| Method | RPC code | Legacy aliases |", "| --- | ---: | --- |"])
         for record in records:
             name = record['rpc_method']

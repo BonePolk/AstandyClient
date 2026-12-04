@@ -2,7 +2,6 @@
 
 - Updated generated RPC wrappers, protobuf schemas, and event metadata.
 - `client.me()` now delegates to `getCurrentPlayer`; compatible legacy method names remain aliases.
-- The handwritten greeting sends `helloV2` with `HelloRequestV2`, RPC code `2`; the generated legacy `hello` remains separate.
 - Renamed development tooling to `Dumper/` and excluded local extraction artifacts from Git.
 - Documentation builds from runtime metadata without game dumps.
 

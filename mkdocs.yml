@@ -21,7 +21,6 @@ nav:
   - Upgrade to 0.4: migration.md
   - User guide:
     - Examples: examples.md
-    - helloV2 and connection: connection.md
     - Client configuration: reference.md
     - Errors and timeouts: error.md
   - API reference:

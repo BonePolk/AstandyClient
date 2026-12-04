@@ -18,7 +18,7 @@ The package declares its runtime dependencies in `pyproject.toml`, including `pr
 
 ## Upgrading from 0.3
 
-See [Migration to 0.4](docs/migration.md) and [helloV2 / connection initialization](docs/connection.md). The current initialization path skips account authentication; a successful `start()` does not establish an authenticated account session.
+See [Migration to 0.4](docs/migration.md). The current initialization path skips account authentication; a successful `start()` does not establish an authenticated account session.
 
 ## Quick start
 

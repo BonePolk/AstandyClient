@@ -2,15 +2,7 @@
 
 This guide compares the 0.3 client with the current 0.4 implementation. Start with the connection changes before updating individual RPC calls.
 
-## Connection and helloV2
-
-| Area | 0.3 | 0.4 |
-| --- | --- | --- |
-| `client.hello()` | Builds `HelloRequest` with RSA parameters and an IV, calls legacy `hello`, then initializes AES from the returned key | Sends `HelloRequestV2(sdkVersion="0.27.1")` to `HelloRemoteService.helloV2`, RPC code `2`, with `secure=False` |
-| Return from `client.hello()` | `True` after key setup | `True` after the RPC call; logs the raw response without parsing `HelloResponseV2` |
-| Generated raw hello | `client.raw.HelloRemoteService.hello(...)` | Still the legacy code-`1` method; it is not the `helloV2` wrapper |
-
-Use the normal client lifecycle rather than manually repeating the greeting. See [helloV2 and connection initialization](connection.md) for request fields and the distinction between handwritten and generated methods.
+## Connection limitations
 
 **Current limitation:** `_initialize()` calls `hello()` but its `handshake(self._handshake)` call is commented out. It then sets the internal authenticated flag. Therefore, a successful `start()` does not establish that account authentication succeeded. The constructor still accepts a handshake token, but the normal initialization path currently does not send it. Payload encryption/decryption in `rpc_call()` is also commented out. Migrating method names does not resolve these limitations.
 
