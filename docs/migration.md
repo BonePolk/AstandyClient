@@ -34,7 +34,7 @@ raw_response = await client.rpc_call(target, timeout=30)
 response = client.raw.PlayerRemoteService.getCurrentPlayerResponse(raw_response)
 ```
 
-Run these snippets inside an async function with a connected client. Generated convenience calls also accept `timeout=`. An RPC timeout currently logs a warning and returns an empty response; see [errors](error.md).
+Run these snippets inside an async function with a connected client. Generated convenience calls also accept `timeout=`. RPC timeouts now raise `AstandyRPCTimeoutError` instead of returning an empty response; see [errors](error.md).
 
 ## Protobuf imports and events
 

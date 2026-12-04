@@ -29,9 +29,13 @@ class Parser:
         return msg
 
     @staticmethod
-    def raise_for_exception(response: Response) -> None:
+    def raise_for_exception(response: Response, *, target=None) -> None:
         if response.exception.code:
-            raise AstandyRPCException(response.exception)
+            raise AstandyRPCException(
+                response.exception, request_id=response.id,
+                service=target.service if target is not None else None,
+                method=target.method if target is not None else None,
+            )
 
     @staticmethod
     def parse_rpc_response(response: Response, response_cls: type) -> Any:

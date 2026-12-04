@@ -11,7 +11,7 @@ An asynchronous Python client for SO2 game services, with generated protobuf RPC
 | Find a method, RPC code, or old alias | [Service and method index](raw.md) |
 | Find event payloads and listeners | [Event reference](events-reference.md) |
 | Configure proxies, retries, or logging | [Client configuration](reference.md) |
-| Investigate failed calls | [Errors](error.md) |
+| Investigate failed calls or look up an RPC error code | [Errors and code reference](error.md) |
 | Regenerate the API | [Dumper workflow](generation.md) |
 
 **Before connecting:** version 0.4 currently skips the account-handshake call during initialization. Read the [connection limitations](migration.md#connection-limitations); completion of `start()` does not prove account authentication.

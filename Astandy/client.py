@@ -25,7 +25,7 @@ from .updates import Connected
 from .utils import run_on_uvloop
 from .parser import Parser
 from .schemes.messages_pb2 import Response, ServerMsg
-from .errors import AstandyRPCException
+from .errors import AstandyRPCException, AstandyRPCTimeoutError, AstandyConnectionError
 from . import version
 
 REQUEST_TIMEOUT = 15
@@ -138,6 +138,7 @@ class StandClient(Services, BaseEvents, Generated):
         self._running = True 
 
     async def _disconnect(self):
+        self._fail_pending_requests()
         try:
             if self._writer:
                 self._writer.close()
@@ -151,6 +152,14 @@ class StandClient(Services, BaseEvents, Generated):
         self._disconnected.set()
         self._authenticated.clear()
         self._connected.clear()
+
+    def _fail_pending_requests(self):
+        for request_id, future in list(self._pending_requests.items()):
+            if not future.done():
+                future.set_exception(AstandyConnectionError(
+                    "Connection closed before the RPC response arrived.",
+                    request_id=request_id,
+                ))
 
     async def start(self):
         """
@@ -224,20 +233,23 @@ class StandClient(Services, BaseEvents, Generated):
         
 
     async def _read_loop(self):
-        while self._running:
-            await asyncio.sleep(0.001)
-            msg_leng = await self._read_header()
-            if msg_leng <= 0: continue
+        try:
+            while self._running:
+                await asyncio.sleep(0.001)
+                msg_leng = await self._read_header()
+                if msg_leng <= 0: continue
             
-            msg = await self._read_exactly(msg_leng, timeout=1)
-            if not msg: continue
+                msg = await self._read_exactly(msg_leng, timeout=1)
+                if not msg: continue
 
-            if msg == b'\x01': 
-                self._pending_ping.set()
-                continue
+                if msg == b'\x01': 
+                    self._pending_ping.set()
+                    continue
             
-            asyncio.create_task(self._handle_msg(Parser.parse_response(msg)))
-        self._running = False
+                asyncio.create_task(self._handle_msg(Parser.parse_response(msg)))
+        finally:
+            self._running = False
+            self._fail_pending_requests()
 
     async def _ping_loop(self):
         self._logger.extra = self._connect_info
@@ -279,8 +291,9 @@ class StandClient(Services, BaseEvents, Generated):
     
     async def _handle_msg(self, server_msg: ServerMsg):
         for response in server_msg.responses:
-            if response.id in self._pending_requests:
-                self._pending_requests[response.id].set_result(response)
+            future = self._pending_requests.get(response.id)
+            if future is not None and not future.done():
+                future.set_result(response)
             else:
                 self._logger.warning(f"Skipped {response.id} response!")
         
@@ -297,39 +310,51 @@ class StandClient(Services, BaseEvents, Generated):
             data = lz4.block.decompress(compressed.compressed, uncompressed_size=compressed.uncompressed_size)
             await self._handle_msg(Parser.parse_response(data))
 
-    async def rpc_call(self, target: RpcTarget, timeout: int = REQUEST_TIMEOUT) -> Response:
+    async def rpc_call(self, target: RpcTarget, timeout: float | None = REQUEST_TIMEOUT) -> Response:
+        """Send an RPC and raise server, timeout, or connection errors.
+
+        :param target: RPC target.
+        :param timeout: Total seconds allowed for sending and receiving, or None.
+        :raises AstandyRPCException: The server rejected the request.
+        :raises AstandyRPCTimeoutError: The RPC exceeded its total timeout.
+        :raises AstandyConnectionError: The transport failed or disconnected.
         """
-        Sending request to game servers and waiting for response
+        request_id = str(uuid4())
+        future = asyncio.get_running_loop().create_future()
+        self._pending_requests[request_id] = future
 
-        :param target: RPC target
-        :param timeout: Timeout for waiting response
-        """
-        uuid = str(uuid4())
-        future = asyncio.get_event_loop().create_future()
-        self._pending_requests[uuid] = future
+        async def exchange():
+            if not await self._send_payload(Parser.new_msg(
+                request_id, target.code, target.request, target.service, target.method
+            )):
+                raise AstandyConnectionError(
+                    "Failed to send RPC: connection lost or closed.",
+                    request_id=request_id, service=target.service, method=target.method,
+                )
+            return await future
 
-        payload = target.request
-        # if target.secure: payload = self.cipher.encrypt(payload)
-
-        result: Response = Response()
-        if not await self._send_payload(
-            Parser.new_msg(uuid, target.code, payload, target.service, target.method)
-        ):
-            self._pending_requests.pop(uuid)
-            raise ConnectionError("Failed to send payload: Connection lost or closed.")
-        
         try:
-            result = await asyncio.wait_for(future, timeout=timeout)
-            # if target.secure:  
-            #     for i in range(len(result.data)):
-            #         result.data[i].one = self.cipher.decrypt(result.data[i].one)
-        except asyncio.TimeoutError:
-            self._logger.warning(f"Request {uuid} timeout after {timeout} seconds")
+            response = await asyncio.wait_for(exchange(), timeout=timeout)
+            Parser.raise_for_exception(response, target=target)
+            return response
+        except asyncio.TimeoutError as exc:
+            raise AstandyRPCTimeoutError(target, request_id, timeout) from exc
+        except AstandyConnectionError as exc:
+            exc.service = target.service
+            exc.method = target.method
+            raise
+        except OSError as exc:
+            raise AstandyConnectionError(
+                "Transport failed during RPC.", request_id=request_id,
+                service=target.service, method=target.method,
+            ) from exc
         finally:
-            self._pending_requests.pop(uuid)
+            self._pending_requests.pop(request_id, None)
+            if not future.done():
+                future.cancel()
+            elif not future.cancelled():
+                future.exception()  # Retrieve disconnect errors even if sending failed.
 
-        return result
-    
     async def send_request(self, code: int, request:bytes):
         """
         Sending request to game servers and waiting for response
