@@ -22,6 +22,7 @@ nav:
   - User guide:
     - Examples: examples.md
     - Client configuration: reference.md
+    - SomniaClient: somnia.md
     - Errors and RPC codes: error.md
   - API reference:
     - Service index: raw.md

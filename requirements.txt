@@ -3,3 +3,5 @@ lz4
 python-socks[asyncio]
 protobuf<7.0.0
 deprecation
+
+aiohttp

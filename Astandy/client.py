@@ -111,6 +111,7 @@ class StandClient(Services, BaseEvents, Generated):
 
     async def _connect(self):
         await self._disconnect()
+        self._sock = None
 
         context = ssl.create_default_context()
         if not CADATA:
@@ -215,10 +216,14 @@ class StandClient(Services, BaseEvents, Generated):
 
             await self._disconnect()
 
+    async def _before_connected(self):
+        """Await session setup after hello, before start() and OnConnect."""
+        pass
+
     async def _initialize(self):
         try:
             await self.hello()
-            # await self.handshake(self._handshake)
+            await self._before_connected()
             asyncio.create_task(self._ping_loop())
             self._authenticated.set()
 
@@ -230,7 +235,9 @@ class StandClient(Services, BaseEvents, Generated):
         except AstandyRPCException as ex:
             self.logger.critical(f'Failed to authorize {ex}!')
             self._running = False
-        
+        except Exception:
+            self.logger.exception('Failed to initialize session')
+            self._running = False
 
     async def _read_loop(self):
         try:

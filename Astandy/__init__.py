@@ -1,6 +1,7 @@
 version = "0.4"
 
 from .client import StandClient
+from .somnia import SomniaClient
 from .updates import *
 
 import logging
@@ -40,5 +41,6 @@ logging.basicConfig(
 )
 
 __all__ = [
-    "StandClient"
+    "StandClient",
+    "SomniaClient"
 ]

@@ -16,6 +16,7 @@ readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
     "cryptography",
+    "aiohttp",
     "lz4",
     "protobuf<7.0.0",
     "python-socks[asyncio]"

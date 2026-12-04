@@ -6,7 +6,7 @@ An asynchronous Python client for SO2 game services. Astandy provides connection
 
 ## Installation
 
-Python 3.10 or newer is required. From the repository root:
+Python 3.10 or newer is required. Install the release with `python -m pip install --upgrade astandy`. From the repository root:
 
 ```bash
 python3 -m venv .venv
@@ -102,3 +102,48 @@ python -m mkdocs build --strict --site-dir /tmp/astandy-docs
 ```
 
 Generated runtime modules are part of the Python package. Distribute all `Astandy` subpackages, including `Astandy.generated.protos`.
+
+## SomniaClient
+
+See the [SomniaClient guide](docs/somnia.md) for configuration and a complete example.
+
+`SomniaClient` obtains a fresh handshake for a saved Somnia account on each
+connection and completes the Warden data4 exchange through `/device/run`.
+`start()` and user `OnConnect` callbacks become ready after this exchange and
+`me()` complete. The shared initialization uses the awaited `_before_connected`
+hook; the subclass does not override `_initialize`.
+
+```python
+from Astandy import SomniaClient
+
+client = SomniaClient(
+    key=os.environ["SOMNIA_API_KEY"],
+    base_url="https://somnia.pro/api/v1",  # default
+)
+
+@client.OnConnect()
+async def connected(client, event):
+    print("Somnia session ready")
+
+# Inside an async function:
+# accounts = await client.get_accounts()  # dict: email -> account
+# await client.start("user@gmail.com")
+# Or: await client.start()  # refresh accounts and choose randomly
+# await client.idle()
+# await client.stop()
+```
+
+Authentication uses only `Authorization: Bearer smn_...`. HTTP errors (including
+403 and 422) fail the connection attempt. `somnia_me()` checks the API subscription;
+`somnia_accounts()` lists saved accounts. The regular `me()` calls the game API.
+The SOCKS5 URL returned by `/handshake` configures the inherited transport proxy
+fields automatically, including URL-decoded login and password. If `proxy` is
+missing, empty, or `(SOMNIA PROXY)`, the game connection is direct. Proxy fields
+are reset on each connection so an old account's proxy is never reused.
+The API request timeout defaults to 45 seconds.
+
+`await client.get_accounts()` always fetches a fresh dictionary indexed by email
+and replaces `client.accounts`. `start(email)` accepts an email string only.
+`start()` without an email always fetches accounts and picks one randomly.
+Automatic reconnects keep the selected account. An empty account list raises
+`ValueError`.

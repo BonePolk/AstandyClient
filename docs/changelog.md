@@ -1,5 +1,13 @@
 # Astandy 0.4
 
+- Added `SomniaClient(key)` with automatic handshake and Warden data4 authorization through Somnia.
+- `start(email)` connects a saved account; `start()` fetches accounts and selects one randomly. `get_accounts()` refreshes the email-indexed account dictionary.
+- Applied SOCKS5 URLs returned by Somnia to the game connection, including URL-decoded credentials. Hidden service proxies (`(SOMNIA PROXY)`) and missing addresses use a direct game connection.
+- Added an awaited `_before_connected()` hook before startup completes and `OnConnect` is dispatched.
+- Reset the closed proxy socket before reconnecting.
+- Added server RPC error descriptions and contextual exceptions for server errors, timeouts, and disconnected requests.
+- Added the `aiohttp` runtime dependency.
+
 - Updated generated RPC wrappers, protobuf schemas, and event metadata.
 - `client.me()` now delegates to `getCurrentPlayer`; compatible legacy method names remain aliases.
 - Renamed development tooling to `Dumper/` and excluded local extraction artifacts from Git.

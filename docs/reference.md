@@ -25,6 +25,8 @@ client = StandClient(
 )
 ```
 
+For automatic authorization through Somnia, use [SomniaClient](somnia.md).
+
 ## Lifecycle
 
 - `await client.start()` starts the connection and waits for the internal initialization flag or a connection task failure. The account-handshake call is currently skipped; see [connection limitations](migration.md#connection-limitations).

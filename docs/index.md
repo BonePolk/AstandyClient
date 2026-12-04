@@ -7,6 +7,7 @@ An asynchronous Python client for SO2 game services, with generated protobuf RPC
 | Task | Read |
 | --- | --- |
 | Upgrade an existing 0.3 integration | [Migration to 0.4](migration.md) |
+| Authorize a saved Somnia account | [SomniaClient](somnia.md) |
 | Connect and call a service | [Examples](examples.md) |
 | Find a method, RPC code, or old alias | [Service and method index](raw.md) |
 | Find event payloads and listeners | [Event reference](events-reference.md) |
@@ -14,7 +15,7 @@ An asynchronous Python client for SO2 game services, with generated protobuf RPC
 | Investigate failed calls or look up an RPC error code | [Errors and code reference](error.md) |
 | Regenerate the API | [Dumper workflow](generation.md) |
 
-**Before connecting:** version 0.4 currently skips the account-handshake call during initialization. Read the [connection limitations](migration.md#connection-limitations); completion of `start()` does not prove account authentication.
+**StandClient:** version 0.4 currently skips the account-handshake call during initialization. Read the [connection limitations](migration.md#connection-limitations); completion of `StandClient.start()` does not prove account authentication. [SomniaClient](somnia.md) completes handshake and data4 authorization during startup.
 
 ## Installation
 

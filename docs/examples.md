@@ -2,7 +2,9 @@
 
 Install the package with `python -m pip install -e .` from the repository root. Set `ASTANDY_HANDSHAKE` to an existing handshake token before running these examples. They connect to the game server. See [client configuration](reference.md) for proxy settings.
 
-**0.4 limitation:** startup currently skips the account-handshake call. These examples show API usage but do not guarantee that account-scoped calls will succeed. See [connection limitations](migration.md#connection-limitations).
+For a complete automatic authorization example, see [SomniaClient](somnia.md).
+
+**StandClient limitation:** startup currently skips the account-handshake call. These examples show API usage but do not guarantee that account-scoped calls will succeed. See [connection limitations](migration.md#connection-limitations).
 
 ## Calling a Generated Service
 
