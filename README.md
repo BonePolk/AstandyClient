@@ -2,6 +2,8 @@
 
 An asynchronous Python client for SO2 game services. Astandy provides connection management, SOCKS5 proxy support, generated protobuf RPC methods, and event handlers.
 
+📚 **Documentation: [Read the Docs](https://astandyclient.readthedocs.io/en/latest/)**
+
 ## Installation
 
 Python 3.10 or newer is required. From the repository root:
