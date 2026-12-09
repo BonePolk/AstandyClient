@@ -1,14 +1,10 @@
 # Examples
 
-Run `python -m pip install -e .` from the project folder. Before you run these examples, set `ASTANDY_HANDSHAKE` to your handshake token. These examples connect to the game server. See [client settings](reference.md) to use a proxy.
+These examples connect to the game server. See [client settings](reference.md) to use a proxy.
 
-For automatic login, see the full [SomniaClient example](somnia.md).
-
-`StandClient` sends your handshake token during setup. These examples need a valid token. To bypass the latest game API restrictions through Somnia, use [SomniaClient](somnia.md).
+`StandClient` sends your handshake ticket during setup. These examples need a valid ticket. To bypass the latest game API restrictions through Somnia, use [SomniaClient](somnia.md).
 
 ## Call a method
-
-Generated methods use `client.rpc_call` to send requests. They return a protobuf response with fields you can read.
 
 ```python
 import asyncio
@@ -18,7 +14,7 @@ from Astandy import StandClient
 from Astandy.generated.protos import matches_message_pb2
 
 
-client = StandClient(os.environ["ASTANDY_HANDSHAKE"])
+client = StandClient("ticket")
 
 
 async def main():

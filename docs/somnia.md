@@ -7,15 +7,6 @@
 1. Go to [somnia.pro](https://somnia.pro/) and sign in or create an account.
 2. Get an API key from Somnia. Your key starts with `smn_`.
 3. Make sure your Somnia subscription is active and your game account is saved in Somnia.
-4. Set `SOMNIA_API_KEY` before you run the example:
-
-```bash
-export SOMNIA_API_KEY="smn_your_key_here"
-```
-
-Replace `smn_your_key_here` with your real key. Keep it private. Do not put it in Git or share it.
-
-The example reads this key with `os.environ["SOMNIA_API_KEY"]` and passes it to `SomniaClient`. Replace `user@gmail.com` with the email of your saved game account.
 
 ## Connect
 
@@ -27,7 +18,7 @@ from Astandy import SomniaClient
 
 
 async def main():
-    client = SomniaClient(os.environ["SOMNIA_API_KEY"])
+    client = SomniaClient("smn_your_key_here")
     try:
         await client.start("user@gmail.com")
         profile = await client.me()
@@ -40,11 +31,11 @@ if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-Set `SOMNIA_API_KEY` to your `smn_...` key. Requests use the `Authorization: Bearer ...` header. They do not use cookies.
+Replace `smn_your_key_here` with your `smn_...` key. 
 
 ## Choose an account
 
-Pass an email string to `start()`, or leave it empty. Do not pass an account dictionary.
+You can pass an email string to `start()`, or leave it empty. 
 
 ```python
 accounts = await client.get_accounts()  # dict: email -> account fields
