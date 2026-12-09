@@ -1,1 +1,2 @@
 mkdocstrings-python
+protobuf<7.0.0
