@@ -29,7 +29,7 @@ For automatic login with Somnia, use [SomniaClient](somnia.md).
 
 ## Start and stop
 
-- `await client.start()` connects and waits for setup to finish or fail. `StandClient` currently skips the account handshake. See [connection limits](migration.md#connection-limitations).
+- `await client.start()` connects and waits for setup to finish or fail. During setup, `StandClient` calls `hello()` and sends your handshake token through `_before_connected()`.
 - `await client.idle()` keeps the client running so it can get events. Other async tasks can still run.
 - `await client.stop()` stops the client. Put it in a `finally` block.
 - `await client.me()` returns your player profile as `GetPlayerResponse`.

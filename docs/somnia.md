@@ -2,6 +2,21 @@
 
 `SomniaClient` uses Somnia to bypass the latest game API restrictions. It logs in to a saved Somnia account and completes the Warden checks. It does this before `start()` finishes and `OnConnect` handlers run. You need an active Somnia subscription to get a handshake and run device checks.
 
+## Get an API key
+
+1. Go to [somnia.pro](https://somnia.pro/) and sign in or create an account.
+2. Get an API key from Somnia. Your key starts with `smn_`.
+3. Make sure your Somnia subscription is active and your game account is saved in Somnia.
+4. Set `SOMNIA_API_KEY` before you run the example:
+
+```bash
+export SOMNIA_API_KEY="smn_your_key_here"
+```
+
+Replace `smn_your_key_here` with your real key. Keep it private. Do not put it in Git or share it.
+
+The example reads this key with `os.environ["SOMNIA_API_KEY"]` and passes it to `SomniaClient`. Replace `user@gmail.com` with the email of your saved game account.
+
 ## Connect
 
 ```python

@@ -18,7 +18,7 @@ Required packages are listed in `pyproject.toml`, including `protobuf<7.0.0`. Yo
 
 ## Update from 0.3
 
-See [Update to 0.4](docs/migration.md). `StandClient` currently skips the account handshake during setup. `start()` can finish even if the account is not logged in.
+See [Update to 0.4](docs/migration.md). `StandClient` sends your handshake token during setup, after `hello()`. Use [SomniaClient](docs/somnia.md) to bypass the latest game API restrictions through Somnia.
 
 ## Quick start
 
@@ -105,7 +105,7 @@ Include all `Astandy` subpackages when you build the Python package, including `
 
 ## SomniaClient
 
-Use `SomniaClient` to bypass the latest game API restrictions through Somnia. See [SomniaClient](docs/somnia.md) for settings and a full example.
+Use `SomniaClient` to bypass the latest game API restrictions through Somnia. Go to [somnia.pro](https://somnia.pro/), sign in, and get an API key. See the [API key guide](docs/somnia.md#get-an-api-key) and [full example](docs/somnia.md#connect).
 
 `SomniaClient` gets a new handshake for a saved account each time it connects.
 It uses `/device/run` to complete the Warden data4 checks. Then it calls `me()`.

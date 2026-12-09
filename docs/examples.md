@@ -4,7 +4,7 @@ Run `python -m pip install -e .` from the project folder. Before you run these e
 
 For automatic login, see the full [SomniaClient example](somnia.md).
 
-**StandClient limit:** `start()` currently skips the account handshake. These examples show how to call methods. Calls that need a logged-in account may fail. See [connection limits](migration.md#connection-limitations).
+`StandClient` sends your handshake token during setup. These examples need a valid token. To bypass the latest game API restrictions through Somnia, use [SomniaClient](somnia.md).
 
 ## Call a method
 

@@ -150,7 +150,6 @@ class SomniaClient(StandClient):
 
     async def _before_connected(self):
         await super()._before_connected()
-        await self.handshake(self._handshake)
 
         token_response: relay.ExecuteResponse = await self._warden(method=b'token')
         token = token_response.values.items.get('token')

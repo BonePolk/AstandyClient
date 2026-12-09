@@ -12,7 +12,7 @@
 - Renamed the tools folder to `Dumper/`. Git now ignores local dump files.
 - Docs build from API files in the library. Game dumps are not needed.
 
-Read [Update to 0.4](migration.md) before updating. Check the current login and encryption limits.
+Read [Update to 0.4](migration.md) before updating. It explains connection setup and the current encryption behavior.
 
 # Astandy 0.3: More RPC
 
