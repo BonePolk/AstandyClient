@@ -33,12 +33,12 @@ REQUEST_TIMEOUT = 15
 
 class StandClient(Services, BaseEvents, Generated):
     """
-    Client, the main means for interacting with game server.
+    Connect to the game server, call methods, and get events.
 
-    :param handshake: Handshake to authorize client
-    :param ping_timeout: [Default: 15] Maximum time (in seconds) to wait for a ping response.
-    :param alias_name: [Default: class name] The name of the client used in custom logging.
-    :param reconnect_enable: [Default: True] If it is True client will try to reconnect after connection closed
+    :param handshake: Handshake token for login
+    :param ping_timeout: [Default: 15] How long to wait for a ping reply, in seconds.
+    :param alias_name: [Default: class name] Client name shown in logs.
+    :param reconnect_enable: [Default: True] Connect again if the connection closes.
     """
     SERVER_HOST = "server.boltgaming.io"
     SERVER_PORT = 2223
@@ -166,8 +166,8 @@ class StandClient(Services, BaseEvents, Generated):
         """
         Start the client.
 
-        This method connects the client to game.
-        :raises ConnectionError: If the connection to game servers fails
+        Connect to the game server.
+        :raises ConnectionError: If the client cannot connect to the game server
         """    
         self._run_task = asyncio.create_task(self._run())
         wait_task = asyncio.create_task(self._authenticated.wait())
@@ -184,7 +184,7 @@ class StandClient(Services, BaseEvents, Generated):
 
     async def idle(self):
         """
-        Block thread while client running.
+        Keep the client running while other async tasks can run.
 
         """
         while self._running:
@@ -217,7 +217,7 @@ class StandClient(Services, BaseEvents, Generated):
             await self._disconnect()
 
     async def _before_connected(self):
-        """Await session setup after hello, before start() and OnConnect."""
+        """Finish setup after hello, before start() finishes and OnConnect runs."""
         await self.handshake(self._handshake)
 
     async def _initialize(self):
@@ -318,13 +318,13 @@ class StandClient(Services, BaseEvents, Generated):
             await self._handle_msg(Parser.parse_response(data))
 
     async def rpc_call(self, target: RpcTarget, timeout: float | None = REQUEST_TIMEOUT) -> Response:
-        """Send an RPC and raise server, timeout, or connection errors.
+        """Send a request and wait for a reply. Raise an error if the request fails.
 
-        :param target: RPC target.
-        :param timeout: Total seconds allowed for sending and receiving, or None.
-        :raises AstandyRPCException: The server rejected the request.
-        :raises AstandyRPCTimeoutError: The RPC exceeded its total timeout.
-        :raises AstandyConnectionError: The transport failed or disconnected.
+        :param target: Request target.
+        :param timeout: Time limit in seconds to send the request and get a reply. Use None for no limit.
+        :raises AstandyRPCException: The server returned an error.
+        :raises AstandyRPCTimeoutError: The request took too long.
+        :raises AstandyConnectionError: The connection failed or closed.
         """
         request_id = str(uuid4())
         future = asyncio.get_running_loop().create_future()
@@ -364,7 +364,7 @@ class StandClient(Services, BaseEvents, Generated):
 
     async def send_request(self, code: int, request:bytes):
         """
-        Sending request to game servers and waiting for response
+        Send a request to the game server and wait for a reply.
 
         :param code: RPC method code
         :param request: Request data
@@ -397,10 +397,10 @@ class StandClient(Services, BaseEvents, Generated):
     
     async def send_payload(self, payload: bytes):
         """
-        Sends a payload to the server.
+        Send data to the server.
 
-        :param payload: The data to be sent.
-        :return: True if the payload was successfully sent else False.
+        :param payload: Data to send.
+        :return: True if the data was sent, otherwise False.
         """
         if not await self._send_payload(payload):
             self._running = False

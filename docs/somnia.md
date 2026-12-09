@@ -1,6 +1,6 @@
 # SomniaClient
 
-`SomniaClient` authorizes saved Somnia accounts and opens the Warden integrity session before `start()` completes and `OnConnect` handlers run. An active Somnia subscription is required for handshake and device execution.
+`SomniaClient` uses Somnia to bypass the latest game API restrictions. It logs in to a saved Somnia account and completes the Warden checks. It does this before `start()` finishes and `OnConnect` handlers run. You need an active Somnia subscription to get a handshake and run device checks.
 
 ## Connect
 
@@ -25,11 +25,11 @@ if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-Set `SOMNIA_API_KEY` to your `smn_...` key. Authentication uses only `Authorization: Bearer ...`; cookies are disabled.
+Set `SOMNIA_API_KEY` to your `smn_...` key. Requests use the `Authorization: Bearer ...` header. They do not use cookies.
 
-## Select an account
+## Choose an account
 
-`start` accepts an email string or no argument. A dictionary is not accepted.
+Pass an email string to `start()`, or leave it empty. Do not pass an account dictionary.
 
 ```python
 accounts = await client.get_accounts()  # dict: email -> account fields
@@ -37,29 +37,31 @@ print(accounts)
 await client.start("user@gmail.com")
 ```
 
-Each `get_accounts()` call fetches a fresh dictionary and replaces `client.accounts`. Without an email, `await client.start()` always fetches accounts and chooses one randomly. If no accounts exist it raises `ValueError`. Automatic reconnects retain the chosen email and obtain a fresh handshake.
+`get_accounts()` loads the accounts again and replaces `client.accounts`. If you call `await client.start()` without an email, it loads the accounts and picks one at random. If there are no accounts, it raises `ValueError`. When the client reconnects, it keeps the same email and gets a new handshake.
 
-## Configuration
+## Settings
 
 | Argument | Default | Meaning |
 | --- | --- | --- |
 | `key` | Required | Somnia API key |
-| `base_url` | `https://somnia.pro/api/v1` | API URL including the version prefix |
+| `base_url` | `https://somnia.pro/api/v1` | API address, with `/api/v1` |
 | `api_timeout` | `45.0` | HTTP timeout in seconds |
 
-Other connection options, such as `ping_timeout`, `alias_name`, `reconnect_enable`, and `max_retry_count`, are forwarded to `StandClient`.
+You can also pass `StandClient` settings, such as `ping_timeout`, `alias_name`, `reconnect_enable`, and `max_retry_count`.
 
-The handshake response controls the game connection's proxy. A `socks5://host:port` or `socks5://login:password@host:port` URL populates `proxy_host`, `proxy_port`, `proxy_username`, and `proxy_password`. Credentials are URL-decoded. Missing or empty proxy addresses and `(SOMNIA PROXY)` clear these settings and use a direct connection. Old proxy settings are cleared on every connection. Do not pass a proxy override to the constructor.
+Somnia chooses the proxy for the game connection. The client reads a URL like `socks5://host:port` or `socks5://login:password@host:port` from the handshake response. It sets `proxy_host`, `proxy_port`, `proxy_username`, and `proxy_password`. It decodes URL escapes in the login and password.
 
-## API helpers and lifecycle
+If the proxy address is missing, empty, or `(SOMNIA PROXY)`, the client connects directly. It clears old proxy settings each time it connects. Do not pass your own proxy settings to `SomniaClient`.
+
+## Other methods
 
 - `await client.somnia_me()` checks the API key and subscription.
-- `await client.somnia_accounts()` returns the API account list.
-- `await client.get_accounts()` refreshes the dictionary indexed by email.
-- `await client.me()` requests the game player profile.
+- `await client.somnia_accounts()` returns the saved accounts from Somnia.
+- `await client.get_accounts()` loads accounts again and returns a dictionary with emails as keys.
+- `await client.me()` gets your player profile from the game.
 - `await client.idle()` keeps the client running; `await client.stop()` stops it.
 
-Register `@client.OnConnect()` handlers before `start()`. The session setup hook runs handshake, retrieves the Warden token and data4 challenge, submits `/device/run`, forwards its result to Warden, and requests the profile. HTTP errors, including 403 and 422, fail the connection attempt and follow the connection retry limit.
+Add `@client.OnConnect()` handlers before `start()`. During setup, the client gets a handshake, a Warden token, and a data4 challenge. It calls `/device/run`, sends the result to Warden, and gets the player profile. If an HTTP request fails, including with code 403 or 422, the connection attempt fails. The client retries up to the connection attempt limit.
 
 ## Python reference
 

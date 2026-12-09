@@ -18,15 +18,15 @@ plugins:
 
 nav:
   - Start here: index.md
-  - Upgrade to 0.4: migration.md
+  - Update to 0.4: migration.md
   - User guide:
     - Examples: examples.md
-    - Client configuration: reference.md
+    - Client settings: reference.md
     - SomniaClient: somnia.md
-    - Errors and RPC codes: error.md
+    - Errors: error.md
   - API reference:
-    - Service index: raw.md
+    - Methods: raw.md
     - Events: events-reference.md
   - Development:
-    - Dumper workflow: generation.md
+    - Dumper guide: generation.md
   - Changelog: changelog.md

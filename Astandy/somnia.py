@@ -9,11 +9,11 @@ from .generated.protos import relay_message_pb2 as relay
 
 class SomniaClient(StandClient):
     """
-    Client with automatic authorization through Somnia API.
+    Client with automatic login through Somnia.
 
     :param key: Somnia API key
-    :param base_url: Somnia API base URL
-    :param api_timeout: Maximum time (in seconds) to wait for an API response
+    :param base_url: Somnia API address
+    :param api_timeout: How long to wait for an API reply, in seconds
     """
     def __init__(self,
                  key: str,
@@ -79,7 +79,7 @@ class SomniaClient(StandClient):
 
     async def get_accounts(self) -> dict[str, dict]:
         """
-        Update accounts dictionary indexed by email.
+        Load accounts again and return a dictionary with emails as keys.
         """
         accounts = {}
         for account in await self.somnia_accounts():
@@ -95,7 +95,7 @@ class SomniaClient(StandClient):
         """
         Start the client with a saved Somnia account.
 
-        :param email: Account email. If omitted, fetch accounts and choose randomly.
+        :param email: Account email. Leave it out to load accounts and pick one at random.
         """
         task = getattr(self, '_run_task', None)
         if self._running or (task is not None and not task.done()):

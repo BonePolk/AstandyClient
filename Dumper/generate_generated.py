@@ -108,26 +108,27 @@ __all__ = [
 
 README = '''# Astandy/generated
 
-This directory contains generated runtime code.
+This folder holds the generated API code used by the client.
 
-Generated files are built from:
+The generator reads:
 
 - `Dumper/dump/api_methods.json`
 - `Dumper/dump/event_listeners.json`
 - `Dumper/dump/protos/*.proto`
 
-Method names use Python lowerCamelCase derived from CLR names. All current
-requests use numeric RPC IDs. Unknown encryption flags remain `None` in
-metadata and targets. Compatible legacy method names are retained as aliases.
+Method names come from DLL names, with the first letter changed to lower case.
+All current requests use numeric RPC codes. If encryption is unknown, its value
+stays `None` in the API data and request targets. Old method names still work
+when they match one new method.
 
 Contents:
 
-- `services.py` - generated `RpcTarget` factories, response adapters, and async service calls.
-- `events.py` - generated remote event updates, listener decorators, and dispatch maps.
+- `services.py` - methods to build `RpcTarget` objects, read responses, and call services.
+- `events.py` - event data classes, decorators, and event lookup tables.
 - `protos/` - generated protobuf Python modules.
-- `metadata.py` - extracted RPC metadata.
+- `metadata.py` - dumped RPC method data.
 
-`Dumper/` is the generator/tooling side. This directory is the runtime side and should be included in the Python package.
+The tools are in `Dumper/`. Files in this folder are used by the client. Include them in the Python package.
 
 Example:
 
@@ -822,17 +823,17 @@ class DocsSchemas:
         fields = self.messages[name].field
         if not fields:
             return ["This message has no fields.", ""]
-        lines = ["| Field | Python type | Presence / default |", "| --- | --- | --- |"]
+        lines = ["| Field | Python type | Default / notes |", "| --- | --- | --- |"]
         for field in fields:
             if field.label == 3:
-                presence = "Empty collection by default"
+                presence = "Empty by default"
             elif field.HasField("oneof_index"):
                 group = self.messages[name].oneof_decl[field.oneof_index].name
                 presence = "Optional" if field.proto3_optional else f"One of `{group}`"
             elif field.label == 2:
                 presence = "Required by protobuf"
             elif field.type == 11:
-                presence = "Unset by default"
+                presence = "Not set by default"
             else:
                 presence = f"Default: `{field.default_value}`" if field.HasField("default_value") else f"Default: `{self.sample(field).replace('example', '')}`"
             lines.append(f"| `{prefix}{field.name}` | {self.field_type(field)} | {presence} |")
@@ -841,7 +842,7 @@ class DocsSchemas:
     def reference(self, roots):
         pending = list(roots)
         seen = set()
-        lines = ["## Message and enum fields", ""]
+        lines = ["## Types and enum values", ""]
         while pending:
             name = pending.pop(0).lstrip(".")
             if name in seen:
@@ -872,7 +873,7 @@ def generate_raw_docs(api_methods: list[dict], event_listeners: list[dict]) -> s
     lines = ["# Raw Generated API", ""]
     for service, records in services.items():
         lines.extend([f"## {service}", "",
-                      "Field names are case-sensitive. Examples show protobuf-compatible values; replace them with values for your operation. Schema defaults do not imply that the server accepts omitted fields.", ""])
+                      "Use field names exactly as shown, with the same upper and lower case letters. Replace example values with your own. A field can have a default value, but the server may still need you to set it.", ""])
         roots = []
         for record in records:
             method = record['rpc_method']
@@ -881,7 +882,7 @@ def generate_raw_docs(api_methods: list[dict], event_listeners: list[dict]) -> s
             primitives = primitive_parameters(record)
             args = ['client'] + ([f'request: {request}'] if request else [f'value{i}' for i, _ in enumerate(primitives)]) + ['timeout=None']
             lines.extend([f"### {method}", "", f"RPC code: `{record['rpc_code']}`", "", "```python", f"# {method}({', '.join(args)})", "```", "",
-                          "`client`: connected `StandClient`. `timeout`: optional RPC timeout in seconds.", ""])
+                          "`client`: your connected `StandClient`. `timeout`: how long to wait for the request, in seconds. You can leave it out.", ""])
             call_args = ['client']
             example = []
             if request:
@@ -910,20 +911,20 @@ def generate_raw_docs(api_methods: list[dict], event_listeners: list[dict]) -> s
                     call_args.append(f'value{i}')
                 lines.append('')
             else:
-                lines.extend(["This method takes no request arguments.", ""])
+                lines.extend(["This method has no request arguments.", ""])
             example.append(f"response = await client.raw.{service}.{method}({', '.join(call_args)})")
             lines.extend(["#### Example", "", "```python"] + example + ["```", ""])
             if response:
                 name = schemas.name(record, 'response')
                 roots.append(name)
-                lines.extend([f"Returns: {schemas.link(name)}. Access fields through `response`.", ""])
+                lines.extend([f"Returns: {schemas.link(name)}. Read its fields from `response`.", ""])
             else:
                 lines.extend(["Returns: `None`.", ""])
         lines.extend(schemas.reference(roots))
     lines.extend(["## Generated Events", "",
-                  "Generated events are resolved by exact `(listener, event)` first, then by numeric code.", "",
-                  "Decorators take no arguments. Handlers receive `(client, update)`; event fields are available on `update.data`. Use the listener-qualified decorator to select events with the same short name.", "",
-                  "## Event Listener Index", ""])
+                  "The client first finds an event by `(listener, event)`. If that fails, it tries the event code.", "",
+                  "Event decorators take no arguments. Your handler gets `(client, update)`. Read event fields from `update.data`. If events share a short name, use the full decorator name shown below.", "",
+                  "## Event listeners", ""])
     for listener, records in listeners.items():
         lines.append(f"- [{listener}](#{markdown_anchor(listener)}) - `{len(records)}` events")
     lines.append('')
@@ -938,9 +939,9 @@ def generate_raw_docs(api_methods: list[dict], event_listeners: list[dict]) -> s
             if record.get('payload_type'):
                 name = schemas.name(record, 'payload')
                 roots.append(name)
-                lines.extend([f"Payload: {schemas.link(name)}", ""] + schemas.table(name, 'update.data.'))
+                lines.extend([f"Event data: {schemas.link(name)}", ""] + schemas.table(name, 'update.data.'))
             else:
-                lines.extend(["Payload is raw bytes in `update.data`.", ""])
+                lines.extend(["Read the raw event bytes from `update.data`.", ""])
     if roots:
         lines.extend(schemas.reference(roots))
     return "\n".join(lines)

@@ -1,4 +1,4 @@
-"""Build navigable API docs from versioned runtime metadata, without game dumps."""
+"""Build API docs from library files. No game dumps are needed."""
 import json
 from pathlib import Path
 import runpy
@@ -20,9 +20,9 @@ def on_pre_build(config):
     for record in methods:
         services.setdefault(record["service"], []).append(record)
     index = [
-        "# Service and method index", "",
-        "Find a current method, RPC code, or legacy alias below. Each service links to its own request/response examples.", "",
-        "[Migration from 0.3 to 0.4](migration.md) · [Event reference](events-reference.md)", "",
+        "# Services and methods", "",
+        "Find a method, RPC code, or old method name below. Open a service to see its arguments and examples.", "",
+        "[Update from 0.3 to 0.4](migration.md) · [Events](events-reference.md)", "",
         "## Services", "", "| Service | Methods |", "| --- | ---: |",
     ]
     navigation = []
@@ -30,12 +30,12 @@ def on_pre_build(config):
         page = f"api/{service}.md"
         index.append(f"| [{service}]({page}) | {len(records)} |")
         navigation.append({service: page})
-    index.extend(["", "## Methods and aliases", ""])
+    index.extend(["", "## Methods and old names", ""])
     for service, records in sorted(services.items()):
         page = f"api/{service}.md"
-        index.extend([f"### {service}", "", "| Method | RPC code | Legacy aliases |", "| --- | ---: | --- |"])
-        overview = [f"# {service}", "", "[All services](../raw.md) · [Migration to 0.4](../migration.md)", ""]
-        overview.extend(["## Method overview", "", "| Method | RPC code | Legacy aliases |", "| --- | ---: | --- |"])
+        index.extend([f"### {service}", "", "| Method | RPC code | Old names |", "| --- | ---: | --- |"])
+        overview = [f"# {service}", "", "[All services](../raw.md) · [Update to 0.4](../migration.md)", ""]
+        overview.extend(["## Methods", "", "| Method | RPC code | Old names |", "| --- | ---: | --- |"])
         for record in records:
             name = record['rpc_method']
             anchor = generator['markdown_anchor'](name)
@@ -44,14 +44,14 @@ def on_pre_build(config):
             index.append(f"| [{name}]({page}#{anchor}) | `{code}` | {aliases} |")
             overview.append(f"| [{name}](#{anchor}) | `{code}` | {aliases} |")
         index.append('')
-        overview.extend(['', 'Examples belong inside an async function with a connected client. Request tables list accepted protobuf fields, and linked message references describe nested objects and enums. Generated calls also accept `timeout=`.', ''])
+        overview.extend(['', 'Run examples in an async function after the client connects. The tables show request fields. Follow type links to see fields inside an object or allowed enum values. You can also pass `timeout=`.', ''])
         rendered = generator['generate_raw_docs'](records, [])
         body = rendered.split(f"## {service}\n", 1)[1].split('## Generated Events', 1)[0]
         (docs / page).write_text('\n'.join(overview) + '\n' + body, encoding='utf-8')
     (docs / 'raw.md').write_text('\n'.join(index) + '\n', encoding='utf-8')
     rendered = generator['generate_raw_docs']([], events)
     body = rendered.split('## Generated Events', 1)[1]
-    (docs / 'events-reference.md').write_text('# Event reference\n\n[Service index](raw.md) · [Handler examples](examples.md#event-listener)\n' + body, encoding='utf-8')
+    (docs / 'events-reference.md').write_text('# Events\n\n[Methods](raw.md) · [Event examples](examples.md#event-listener)\n' + body, encoding='utf-8')
     for entry in config.get('nav', []):
         if 'API reference' in entry:
             entries = entry['API reference']

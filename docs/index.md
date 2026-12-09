@@ -1,23 +1,23 @@
 # Astandy
 
-An asynchronous Python client for SO2 game services, with generated protobuf RPC methods, event handlers, and SOCKS5 proxy support.
+An async Python client for Standoff 2. Call game methods, get events, and use SOCKS5 proxies.
 
-Last update at 1.1.0 standoff 2
+Last game update: Standoff 2 1.1.0.
 
 ## Find what you need
 
 | Task | Read |
 | --- | --- |
-| Upgrade an existing 0.3 integration | [Migration to 0.4](migration.md) |
-| Client config reference | [Client configuration](reference.md) |
-| New Somnia integration | [SomniaClient](somnia.md) |
-| Connect and call a service | [Examples](examples.md) |
-| All suppoorted methods | [Methods reference](raw.md) |
-| All supported events| [Event reference](events-reference.md) |
-| All supported error codes | [Errors and code reference](error.md) |
-| How to dump new methods | [Dumper workflow](generation.md) |
+| Update code from 0.3 | [Update to 0.4](migration.md) |
+| Set up the client | [Client settings](reference.md) |
+| Bypass API restrictions with Somnia | [SomniaClient](somnia.md) |
+| Connect and call a method | [Examples](examples.md) |
+| Find a method and its arguments | [Methods](raw.md) |
+| Find an event and its fields | [Events](events-reference.md) |
+| Find an error code | [Errors](error.md) |
+| Dump new methods | [Dumper guide](generation.md) |
 
-To bypass latest api usage restrinctions use [SomniaClient](somnia.md).
+Use [SomniaClient](somnia.md) to bypass the latest game API restrictions.
 
 ## Installation
 
@@ -25,8 +25,12 @@ To bypass latest api usage restrinctions use [SomniaClient](somnia.md).
 pip install astandy
 ```
 
-## Using the reference
+You need Python 3.10 or newer.
 
-Search by method name (for example `getCurrentPlayer`), a legacy alias (`getPlayer2`). The service index lists RPC codes and aliases. Each service has its own page with request/response types and call examples; the sidebar provides links to individual methods.
+## Find a method
 
-Generated calls take the client explicitly: `await client.raw.Service.method(client, request)`. Short snippets assume an async function and a connected client; field values must match the server operation.
+Search by method name, like `getCurrentPlayer`, or by an old name, like `getPlayer2`. The method list shows RPC codes and old names that still work. Each service page shows arguments, response fields, and examples.
+
+Pass `client` as the first argument: `await client.raw.Service.method(client, request)`.
+
+Run short examples inside an async function after the client connects. Replace example values with the values you need.

@@ -1,18 +1,18 @@
-# Client configuration
+# Client settings
 
-Create a `StandClient` inside your async entry point. Register event handlers before calling `await client.start()`.
+Create a `StandClient` in your async function. Add event handlers before `await client.start()`.
 
 | Argument | Default | Meaning |
 | --- | --- | --- |
-| `handshake` | Required | Handshake token used to authenticate |
-| `ping_timeout` | `15` | Maximum wait for a ping response, in seconds |
-| `alias_name` | Class name | Name used by the client logger |
-| `reconnect_enable` | `True` | Enable reconnection after disconnects |
-| `max_retry_count` | `3` | Connection attempt limit enforced by the client |
+| `handshake` | Required | Handshake token for login |
+| `ping_timeout` | `15` | How long to wait for a ping reply, in seconds |
+| `alias_name` | Class name | Name shown in logs |
+| `reconnect_enable` | `True` | Connect again if the connection closes |
+| `max_retry_count` | `3` | Maximum number of connection attempts |
 | `host`, `port` | `None` | SOCKS5 proxy address and port |
-| `username`, `password` | `None` | Optional SOCKS5 credentials |
+| `username`, `password` | `None` | SOCKS5 login and password, if needed |
 
-`host` and `port` configure the proxy, not the game server. The game endpoint is defined by `StandClient.SERVER_HOST` and `StandClient.SERVER_PORT`.
+Set `host` and `port` to your proxy address. The game server address is set in `StandClient.SERVER_HOST` and `StandClient.SERVER_PORT`.
 
 ```python
 client = StandClient(
@@ -25,20 +25,20 @@ client = StandClient(
 )
 ```
 
-For automatic authorization through Somnia, use [SomniaClient](somnia.md).
+For automatic login with Somnia, use [SomniaClient](somnia.md).
 
-## Lifecycle
+## Start and stop
 
-- `await client.start()` starts the connection and waits for the internal initialization flag or a connection task failure. The account-handshake call is currently skipped; see [connection limitations](migration.md#connection-limitations).
-- `await client.idle()` waits while the client is running; it does not block the event loop.
-- `await client.stop()` requests shutdown. Place it in `finally` around your client work.
-- `await client.me()` returns the current player's `GetPlayerResponse`.
+- `await client.start()` connects and waits for setup to finish or fail. `StandClient` currently skips the account handshake. See [connection limits](migration.md#connection-limitations).
+- `await client.idle()` keeps the client running so it can get events. Other async tasks can still run.
+- `await client.stop()` stops the client. Put it in a `finally` block.
+- `await client.me()` returns your player profile as `GetPlayerResponse`.
 
-See [examples](examples.md) for complete programs and [errors](error.md) for failure handling.
+See [examples](examples.md) for full programs. See [errors](error.md) to handle errors.
 
 ## Logging
 
-Importing `Astandy` configures Python logging with console and file handlers. Log files are written to `astandy_logs/` relative to the working directory. Existing `.log` files are renamed to `.log.old`, and only the five newest old logs are retained. The working directory must be writable.
+When you import `Astandy`, it sets up logs in the console and in files. Files go in `astandy_logs/` under the folder where you run the program. Old `.log` files become `.log.old`. Only the five newest old logs are kept. The client needs write access to this folder.
 
 ## Python reference
 

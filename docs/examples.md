@@ -1,14 +1,14 @@
 # Examples
 
-Install the package with `python -m pip install -e .` from the repository root. Set `ASTANDY_HANDSHAKE` to an existing handshake token before running these examples. They connect to the game server. See [client configuration](reference.md) for proxy settings.
+Run `python -m pip install -e .` from the project folder. Before you run these examples, set `ASTANDY_HANDSHAKE` to your handshake token. These examples connect to the game server. See [client settings](reference.md) to use a proxy.
 
-For a complete automatic authorization example, see [SomniaClient](somnia.md).
+For automatic login, see the full [SomniaClient example](somnia.md).
 
-**StandClient limitation:** startup currently skips the account-handshake call. These examples show API usage but do not guarantee that account-scoped calls will succeed. See [connection limitations](migration.md#connection-limitations).
+**StandClient limit:** `start()` currently skips the account handshake. These examples show how to call methods. Calls that need a logged-in account may fail. See [connection limits](migration.md#connection-limitations).
 
-## Calling a Generated Service
+## Call a method
 
-Generated service methods call `client.rpc_call` internally and return parsed protobuf responses.
+Generated methods use `client.rpc_call` to send requests. They return a protobuf response with fields you can read.
 
 ```python
 import asyncio
@@ -35,9 +35,9 @@ if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-## Low-Level RPC
+## Send a request with rpc_call
 
-Use this form when you need the generated `RpcTarget` directly.
+Use this form to build an `RpcTarget`, send it, and read the response yourself.
 
 ```python
 from Astandy.generated.protos import matches_message_pb2
@@ -48,9 +48,9 @@ raw_response = await client.rpc_call(target)
 response = client.raw.MatchesRemoteService.getPlayerMatchesResponse(raw_response)
 ```
 
-## Event Listener
+## Event listener
 
-Generated event decorators are available on `StandClient` through the generated mixin.
+Use an event decorator on `StandClient` to add a handler.
 
 ```python
 import asyncio
@@ -83,4 +83,4 @@ if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-Events are resolved by `(listener, event)` first, then by a numeric code when unambiguous. Codes can be zero or shared; prefer generated decorators over dispatching by code alone.
+The client first finds an event by `(listener, event)`. If that fails, it tries the event code. Some events have code zero or share a code. Use the generated decorators to choose the right event.

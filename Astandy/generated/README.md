@@ -1,25 +1,26 @@
 # Astandy/generated
 
-This directory contains generated runtime code.
+This folder holds the generated API code used by the client.
 
-Generated files are built from:
+The generator reads:
 
 - `Dumper/dump/api_methods.json`
 - `Dumper/dump/event_listeners.json`
 - `Dumper/dump/protos/*.proto`
 
-Method names use Python lowerCamelCase derived from CLR names. All current
-requests use numeric RPC IDs. Unknown encryption flags remain `None` in
-metadata and targets. Compatible legacy method names are retained as aliases.
+Method names come from DLL names, with the first letter changed to lower case.
+All current requests use numeric RPC codes. If encryption is unknown, its value
+stays `None` in the API data and request targets. Old method names still work
+when they match one new method.
 
 Contents:
 
-- `services.py` - generated `RpcTarget` factories, response adapters, and async service calls.
-- `events.py` - generated remote event updates, listener decorators, and dispatch maps.
+- `services.py` - methods to build `RpcTarget` objects, read responses, and call services.
+- `events.py` - event data classes, decorators, and event lookup tables.
 - `protos/` - generated protobuf Python modules.
-- `metadata.py` - extracted RPC metadata.
+- `metadata.py` - dumped RPC method data.
 
-`Dumper/` is the generator/tooling side. This directory is the runtime side and should be included in the Python package.
+The tools are in `Dumper/`. Files in this folder are used by the client. Include them in the Python package.
 
 Example:
 

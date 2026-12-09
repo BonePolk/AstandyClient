@@ -1,51 +1,53 @@
-# Generating the API
+# Dumper guide
 
-The dumper reads local game metadata and writes the runtime wrappers in `Astandy/generated/`. Ordinary client use does not require this toolchain.
+The dumper reads game files and creates the API code in `Astandy/generated/`. You only need these tools to update the API. You do not need them to use the client.
 
-## Inputs and outputs
+## Files and folders
 
-| Path under `Dumper/` | Role |
+| Path under `Dumper/` | Used for |
 | --- | --- |
 | `assets/dump.cs` | C# declarations and RPC/event attributes |
-| `assets/Bolt.Api.dll` or `assets/DummyDll/Bolt.Api.dll` | DLL type signatures; the dumper falls back to `DummyDll` |
-| `assets/libunity.so`, `assets/script.json`, `assets/stringliteral.json` | Inputs for protobuf descriptor recovery |
-| `dump/api_methods.json`, `dump/event_listeners.json` | Current metadata consumed by the generator |
-| `dump/descriptors.pb`, `dump/protos/` | Protobuf descriptors and rendered schemas |
-| `dump/legacy_api_methods.json` | Optional old metadata used to derive compatible method aliases |
-| `dump/protobuf-work/` | Intermediate disassembly and recovery files |
-| `staging/` | Candidate output and installation support files |
-| `protoc` | Bundled compiler used for Python runtime generation |
+| `assets/Bolt.Api.dll` or `assets/DummyDll/Bolt.Api.dll` | DLL types; uses `DummyDll` if the first path is missing |
+| `assets/libunity.so`, `assets/script.json`, `assets/stringliteral.json` | Files used to get protobuf message types |
+| `dump/api_methods.json`, `dump/event_listeners.json` | Method and event data used by the generator |
+| `dump/descriptors.pb`, `dump/protos/` | Protobuf descriptors and `.proto` files |
+| `dump/legacy_api_methods.json` | Optional old method data used to keep old names working |
+| `dump/protobuf-work/` | Temporary files used to recover protobuf types |
+| `staging/` | New generated files to review before installing |
+| `protoc` | Compiler included with the project to create Python code |
 
-Keep inputs from the same game build together. Metadata extraction alone does not refresh protobuf schemas.
+Use files from the same game build. Dumping methods and events does not update protobuf types. You must update those too.
 
-## Environment
+## Set up the tools
 
-Run these commands from the repository root:
+Run these commands from the project folder:
 
 ```bash
 python3 -m venv Dumper/.venv
 Dumper/.venv/bin/python -m pip install -e . -r Dumper/requirements.txt pytest
 ```
 
-Installing the package alongside dumper requirements applies the runtime constraint `protobuf<7.0.0`.
+Install both the package and the dumper requirements to use the supported protobuf version: `protobuf<7.0.0`.
 
-## Extract RPC metadata
+## Dump methods and events
 
-From the repository root:
+From the project folder:
 
 ```bash
 Dumper/.venv/bin/python Dumper/dump_assets.py
 ```
 
-This writes `Dumper/dump/api_methods.json`, `event_listeners.json`, and `manifest.json`. Override input and output directories with `--assets` and `--output`.
+This creates `Dumper/dump/api_methods.json`, `event_listeners.json`, and `manifest.json`. Use `--assets` and `--output` to choose other input and output folders.
 
-The second modern RPC/event attribute argument is `OldMethodId`, not the legacy encryption flag. Encryption remains unknown (`null`) in the extracted metadata. CLR method names do not establish wire method names; the generator rejects RPC records with code zero. Review `manifest.json` for extraction limitations and source hashes.
+The second argument in new RPC and event attributes is `OldMethodId`. It does not say whether a request is encrypted. The dump leaves encryption as unknown (`null`).
 
-## Recover protobuf schemas when inputs change
+A method name in the DLL may differ from the name sent to the server. The generator rejects RPC methods with code zero. Check `manifest.json` for known dump limits and source file hashes.
 
-This step needs a JDK, unidbg installed in the local Maven repository (`~/.m2/repository`), and a system `protoc` version 36 or newer on `PATH`. These tools are not installed by the Python requirements file.
+## Update protobuf types when game files change
 
-Run from `Dumper/`, because the recovery scripts use relative paths:
+You need a JDK, unidbg installed in `~/.m2/repository`, and `protoc` version 36 or newer on `PATH`. The Python requirements file does not install these tools.
+
+Run this step from `Dumper/`. The scripts look for files relative to this folder:
 
 ```bash
 cd Dumper
@@ -53,13 +55,13 @@ cd Dumper
 cd ..
 ```
 
-The pipeline disassembles descriptor initialization code, extracts descriptors, renders `.proto` files, and checks their round trip through the system `protoc`. It does not execute the game. Review `dump/protobuf_sources.json`, `dump/protobuf_manifest.json`, and `dump/protobuf_validation.json`.
+The tools read the code that sets up protobuf messages. They recover descriptors and create `.proto` files. Then they use the system `protoc` to check that these files produce the same descriptors. They do not run the game. Check `dump/protobuf_sources.json`, `dump/protobuf_manifest.json`, and `dump/protobuf_validation.json`.
 
-There are two compiler requirements: schema validation uses the system `protoc`, while runtime generation explicitly uses the bundled `Dumper/protoc` (25.8) for compatibility with the supported Python protobuf runtime. Do not substitute one for the other.
+This process uses two versions of `protoc`. The system version checks the `.proto` files. `Dumper/protoc` (25.8) creates Python code that works with the supported protobuf library. Keep each version for its own step.
 
-## Generate a candidate runtime
+## Generate files for review
 
-If `dump/` already contains consistent metadata, descriptors, and schemas, start here. From the repository root:
+Start here if `dump/` already has matching method data, descriptors, and `.proto` files. Run from the project folder:
 
 ```bash
 Dumper/.venv/bin/python Dumper/generate_generated.py \
@@ -67,27 +69,27 @@ Dumper/.venv/bin/python Dumper/generate_generated.py \
   --docs-output Dumper/staging/raw.md
 ```
 
-Inspect candidate changes before installation. Generation replaces the destination's `protos/` directory and rewrites generated files. Hand edits to generated files will be overwritten.
+Review the new files before installing them. The generator replaces the output `protos/` folder and rewrites generated files. Any changes you made by hand will be lost.
 
-The default command writes directly to `Astandy/generated/` and `docs/raw.md`:
+To write straight to `Astandy/generated/` and `docs/raw.md`, run:
 
 ```bash
 Dumper/.venv/bin/python Dumper/generate_generated.py
 ```
 
-For direct generation, review the Git diff for obsolete files as well as additions. The generator does not update handwritten service wrappers.
+Check the Git diff for new files and old files that are no longer needed. The generator does not update service code written by hand.
 
-## Offline validation
+## Check without a server
 
-From the repository root, validate the installed runtime:
+From the project folder, check the installed API code:
 
 ```bash
 PYTHONPATH=. Dumper/.venv/bin/python -m pytest Dumper/tools/test_runtime_generation.py
 ```
 
-The checks cover generated methods, protobuf descriptors, event resolution, and selected service wrappers. They still read event metadata from `Dumper/staging/Astandy/generated/event_listeners.json`, so keep staging aligned with the runtime being checked. Passing these checks does not verify authentication or compatibility with a live server.
+These tests check generated methods, protobuf types, event matching, and some service code. They read event data from `Dumper/staging/Astandy/generated/event_listeners.json`. Keep that file in sync with the API code you are testing. These tests do not check login or calls to a live server.
 
-To validate the existing full staged package, run from `Dumper/` with `PYTHONPATH=staging`:
+To check a full test package in `staging/`, run from `Dumper/` with `PYTHONPATH=staging`:
 
 ```bash
 cd Dumper
@@ -95,34 +97,34 @@ PYTHONPATH=staging .venv/bin/python -m pytest tools/test_runtime_generation.py
 cd ..
 ```
 
-Generating only `staging/Astandy/generated/` does not create a full staged package. A staged check needs the supporting `Astandy` package files as well.
+The generator only creates `staging/Astandy/generated/`. To test the full package, copy the other `Astandy` package files into staging too.
 
-## Installation helper
+## Install the reviewed files
 
-`tools/install_runtime.py` supports a prepared staging tree. It requires `staging/Astandy/generated/`, staged copies of `Astandy/services/bolt.py`, `Astandy/services/player.py`, `Astandy/types/rpc_target.py`, and `staging/raw.md`.
+`tools/install_runtime.py` installs files from staging. Before running it, add `staging/Astandy/generated/`, `staging/raw.md`, and copies of these files under `staging/`: `Astandy/services/bolt.py`, `Astandy/services/player.py`, and `Astandy/types/rpc_target.py`.
 
-After reviewing the staged files, create the installation snapshot from the repository root:
+Review the staged files. Then save a record of the files to install. Run from the project folder:
 
 ```bash
 Dumper/.venv/bin/python Dumper/tools/install_runtime.py --prepare
 ```
 
-Then install the reviewed tree:
+Then install the files:
 
 ```bash
 Dumper/.venv/bin/python Dumper/tools/install_runtime.py
 ```
 
-The helper refuses installation if the files covered by its snapshot have changed. It backs up the replaced files under `staging/backup-<timestamp>/` and attempts to restore them if copying fails. The snapshot covers the generated runtime and selected handwritten files, not the entire repository.
+The helper stops if any recorded file has changed. It saves backups in `staging/backup-<timestamp>/`. If copying fails, it tries to restore the old files. It records the generated API and the listed files written by hand. It does not record the whole project.
 
-## Local archives and legacy files
+## Backups and old tools
 
-`Dumper/.archive/` contains compressed previous output and backups retained during cleanup. These archives are not generator inputs. Inspect an archive with `tar -tzf <archive>` and extract into a separate directory when comparing old files.
+`Dumper/.archive/` holds compressed old output and backups. The generator does not read them. Use `tar -tzf <archive>` to list files in a backup. Extract it into a separate folder to compare old files.
 
-`compiler.py`, `api_methods_dumper.py`, and the root-level `event_listeners.json` are legacy tooling/data. The current pipeline uses `dump_assets.py`, `dump_protos.py`, and `generate_generated.py`; it reads metadata from `dump/`. The old `Dumper/generated/` output has been archived.
+`compiler.py`, `api_methods_dumper.py`, and `event_listeners.json` at the top of `Dumper/` are old files. Use `dump_assets.py`, `dump_protos.py`, and `generate_generated.py` now. They read method and event data from `dump/`. The old `Dumper/generated/` output is in the archives.
 
-## Version control
+## Files kept in Git
 
-Game inputs in `Dumper/assets/`, extracted output in `Dumper/dump/`, staging trees, and root-level metadata JSON files are local artifacts ignored by Git. Obtain matching game inputs and run the extraction steps to populate a fresh checkout. The bundled `protoc` and tool sources remain versioned.
+Git ignores `Dumper/assets/`, `Dumper/dump/`, staging folders, and the old JSON data files at the top of `Dumper/`. After cloning the project, add matching game files and run the dump steps. Git includes `Dumper/protoc` and the tool source code.
 
-The generated runtime under `Astandy/generated/` remains versioned and ships with the library. `docs/raw.md` and the built `site/` are ignored. The MkDocs hook in `Dumper/tools/docs_hook.py` renders the API reference from the library's metadata JSON files, so documentation builds do not need game dumps or protobuf extraction tools.
+Git includes `Astandy/generated/`, and these files are part of the library package. Git ignores `docs/raw.md` and the built `site/`. During a docs build, `Dumper/tools/docs_hook.py` creates the API pages from the JSON data and protobuf files in the library. You do not need game dumps or recovery tools to build the docs.

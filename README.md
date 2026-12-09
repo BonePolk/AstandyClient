@@ -1,12 +1,12 @@
 # Astandy
 
-An asynchronous Python client for SO2 game services. Astandy provides connection management, SOCKS5 proxy support, generated protobuf RPC methods, and event handlers.
+An async Python client for Standoff 2. Call game methods, get events, and use SOCKS5 proxies.
 
 📚 **Documentation: [Read the Docs](https://astandyclient.readthedocs.io/en/latest/)**
 
 ## Installation
 
-Python 3.10 or newer is required. Install the release with `python -m pip install --upgrade astandy`. From the repository root:
+You need Python 3.10 or newer. Install with `python -m pip install --upgrade astandy`. To install from source, run these commands from the project folder:
 
 ```bash
 python3 -m venv .venv
@@ -14,15 +14,15 @@ source .venv/bin/activate
 python -m pip install -e .
 ```
 
-The package declares its runtime dependencies in `pyproject.toml`, including `protobuf<7.0.0`. The metadata extraction and API generation toolchain is only needed when regenerating the API.
+Required packages are listed in `pyproject.toml`, including `protobuf<7.0.0`. You only need the Dumper tools to update the generated API.
 
-## Upgrading from 0.3
+## Update from 0.3
 
-See [Migration to 0.4](docs/migration.md). The current initialization path skips account authentication; a successful `start()` does not establish an authenticated account session.
+See [Update to 0.4](docs/migration.md). `StandClient` currently skips the account handshake during setup. `start()` can finish even if the account is not logged in.
 
 ## Quick start
 
-Supply an existing handshake token through `ASTANDY_HANDSHAKE` in your environment. Token acquisition is outside this example.
+Set `ASTANDY_HANDSHAKE` to your handshake token before running this example. This example does not get a token for you.
 
 ```python
 import asyncio
@@ -45,11 +45,11 @@ if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-`start()`, `idle()`, and `stop()` are asynchronous. Use `idle()` when keeping a client alive to receive events. Importing Astandy configures logging and creates `astandy_logs/` in the current working directory.
+Use `await` with `start()`, `idle()`, and `stop()`. Call `idle()` to keep the client running and get events. When you import Astandy, it sets up logs and creates `astandy_logs/` in the folder where you run the program.
 
 ## Generated services
 
-After starting a client, call generated methods through `client.raw`. Pass the client explicitly as the first argument:
+After the client connects, call methods through `client.raw`. Pass `client` as the first argument:
 
 ```python
 from Astandy.generated.protos import player_message_pb2
@@ -58,7 +58,7 @@ request = player_message_pb2.GetPlayerRequest()
 response = await client.raw.PlayerRemoteService.getCurrentPlayer(client, request)
 ```
 
-For direct access to an `RpcTarget` and response parsing:
+To build and send an `RpcTarget` yourself:
 
 ```python
 target = client.raw.PlayerRemoteService.getCurrentPlayerRequest(request)
@@ -66,34 +66,34 @@ raw_response = await client.rpc_call(target)
 response = client.raw.PlayerRemoteService.getCurrentPlayerResponse(raw_response)
 ```
 
-These snippets belong inside an async function with a started client. See [examples](docs/examples.md), [client configuration](docs/reference.md), and the [generated API reference](docs/raw.md).
+Run these examples in an async function after the client connects. See [examples](docs/examples.md), [client settings](docs/reference.md), and the [method list](docs/raw.md).
 
-## Repository layout
+## Project folders
 
 | Path | Purpose |
 | --- | --- |
-| `Astandy/` | Client, transport, services, and event dispatch |
-| `Astandy/generated/` | Runtime API metadata, service wrappers, events, and protobuf modules |
-| `Dumper/` | Metadata extraction and runtime generation tools |
+| `Astandy/` | Client, connection code, services, and events |
+| `Astandy/generated/` | Generated methods, events, protobuf types, and API data |
+| `Dumper/` | Tools to dump game data and generate API code |
 | `Dumper/assets/` | Local input DLLs and IL2CPP dumps |
-| `Dumper/dump/` | Extracted metadata, protobuf schemas, descriptors, and validation reports |
-| `Dumper/staging/` | Candidate runtime and installation snapshot |
-| `Dumper/.archive/` | Local compressed copies of previous generated output and backups |
-| `docs/` | MkDocs sources; `raw.md` is generated |
-| `tests/` | Existing tests, some requiring configuration and a server connection |
+| `Dumper/dump/` | Dumped method data, protobuf types, and check results |
+| `Dumper/staging/` | New API code for review and a record of files to install |
+| `Dumper/.archive/` | Compressed old generated files and backups |
+| `docs/` | Docs source files; `raw.md` is generated |
+| `tests/` | Tests; some need settings and a server connection |
 
 ## Development
 
-Follow the [generation guide](docs/generation.md) to refresh metadata or build a candidate runtime. The current generator reads `Dumper/dump/`; the old commands writing metadata directly into `Dumper/` do not update its inputs.
+Use the [Dumper guide](docs/generation.md) to update game data and generate API code for review. The generator reads `Dumper/dump/`. Old commands that write JSON files straight into `Dumper/` do not update the data it uses.
 
 For local documentation:
 
 ```bash
-python -m pip install mkdocs 'mkdocstrings[python]'
+python -m pip install mkdocs -r docs/requirements.txt
 python -m mkdocs serve
 ```
 
-`docs/raw.md` is generated automatically from the versioned runtime metadata when MkDocs builds or serves the documentation. Both `docs/raw.md` and the built `site/` are ignored by Git.
+MkDocs creates the method and event pages from API files kept in Git. It does this when you build or serve the docs. Git ignores these generated pages and the built `site/` folder.
 
 Build to a temporary directory:
 
@@ -101,17 +101,17 @@ Build to a temporary directory:
 python -m mkdocs build --strict --site-dir /tmp/astandy-docs
 ```
 
-Generated runtime modules are part of the Python package. Distribute all `Astandy` subpackages, including `Astandy.generated.protos`.
+Include all `Astandy` subpackages when you build the Python package, including `Astandy.generated.protos`.
 
 ## SomniaClient
 
-See the [SomniaClient guide](docs/somnia.md) for configuration and a complete example.
+Use `SomniaClient` to bypass the latest game API restrictions through Somnia. See [SomniaClient](docs/somnia.md) for settings and a full example.
 
-`SomniaClient` obtains a fresh handshake for a saved Somnia account on each
-connection and completes the Warden data4 exchange through `/device/run`.
-`start()` and user `OnConnect` callbacks become ready after this exchange and
-`me()` complete. The shared initialization uses the awaited `_before_connected`
-hook; the subclass does not override `_initialize`.
+`SomniaClient` gets a new handshake for a saved account each time it connects.
+It uses `/device/run` to complete the Warden data4 checks. Then it calls `me()`.
+After these steps, `start()` finishes and `OnConnect` handlers run.
+The setup uses `_before_connected()` and waits for it to finish.
+`SomniaClient` does not replace `_initialize()`.
 
 ```python
 from Astandy import SomniaClient
@@ -133,17 +133,18 @@ async def connected(client, event):
 # await client.stop()
 ```
 
-Authentication uses only `Authorization: Bearer smn_...`. HTTP errors (including
-403 and 422) fail the connection attempt. `somnia_me()` checks the API subscription;
-`somnia_accounts()` lists saved accounts. The regular `me()` calls the game API.
-The SOCKS5 URL returned by `/handshake` configures the inherited transport proxy
-fields automatically, including URL-decoded login and password. If `proxy` is
-missing, empty, or `(SOMNIA PROXY)`, the game connection is direct. Proxy fields
-are reset on each connection so an old account's proxy is never reused.
-The API request timeout defaults to 45 seconds.
+API requests use `Authorization: Bearer smn_...`. If an HTTP request fails,
+including with code 403 or 422, the connection attempt fails.
+`somnia_me()` checks your API key and subscription. `somnia_accounts()` lists
+saved accounts. The regular `me()` gets your player profile from the game.
 
-`await client.get_accounts()` always fetches a fresh dictionary indexed by email
-and replaces `client.accounts`. `start(email)` accepts an email string only.
-`start()` without an email always fetches accounts and picks one randomly.
-Automatic reconnects keep the selected account. An empty account list raises
-`ValueError`.
+The client sets the game proxy from the SOCKS5 URL returned by `/handshake`.
+It decodes URL escapes in the login and password. If `proxy` is missing, empty,
+or `(SOMNIA PROXY)`, it connects directly. It clears old proxy settings each
+time it connects. The default API request timeout is 45 seconds.
+
+`await client.get_accounts()` loads accounts again and replaces `client.accounts`.
+It returns a dictionary with emails as keys. Pass an email string to `start(email)`.
+If you call `start()` without an email, it loads accounts and picks one at random.
+When the client reconnects, it keeps the same account. If there are no accounts,
+it raises `ValueError`.
