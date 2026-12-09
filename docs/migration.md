@@ -42,13 +42,7 @@ Import messages from `Astandy.generated.protos`. Check each service page for the
 
 Add event handlers before starting the client. The client first finds events by `(listener, event)`, then tries the event code. Some codes are zero or shared by several events. Use the generated decorators. See [events](events-reference.md) and [examples](examples.md).
 
-## Tools and package files
-
-- Tools are now in `Dumper/`. Update scripts that still use `Compiler/`.
-- Include `Astandy/generated/` in the package, with its `.pyi` and JSON files.
-- Git ignores local game files, dump output, and test builds in `Dumper/`.
-- MkDocs builds the API pages from files in the library. You do not need game dumps to build the docs.
-- The package version and client version are both `0.4`.
+## If the game updated 
 
 See the [Dumper guide](generation.md) for the full steps.
 
