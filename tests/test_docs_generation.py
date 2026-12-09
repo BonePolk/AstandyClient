@@ -1,5 +1,6 @@
 """Documentation must build from versioned runtime files without local dumps."""
 import json
+import re
 from pathlib import Path
 import runpy
 import shutil
@@ -16,11 +17,11 @@ class DocumentationGenerationTests(unittest.TestCase):
             for name in (
                 "Dumper/generate_generated.py", "Dumper/tools/docs_hook.py",
                 "Astandy/generated/api_methods.json", "Astandy/generated/event_listeners.json",
-                "Astandy/generated/protos/hello_message_pb2.py",
             ):
                 target = root / name
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(ROOT / name, target)
+            shutil.copytree(ROOT / "Astandy/generated/protos", root / "Astandy/generated/protos")
             docs = root / "docs"
             docs.mkdir()
             self.assertFalse((root / "Dumper/dump").exists())
@@ -36,6 +37,19 @@ class DocumentationGenerationTests(unittest.TestCase):
                 self.assertTrue((docs / "api" / (record["service"] + ".md")).is_file())
                 self.assertIn("[" + record["rpc_method"] + "]", content)
                 self.assertIn("### " + record["rpc_method"], (docs / "api" / (record["service"] + ".md")).read_text())
+            marketplace = (docs / "api/MarketplaceRemoteService.md").read_text()
+            self.assertNotIn("args_here", marketplace)
+            self.assertIn("`itemDefinitionId`", marketplace)
+            self.assertIn("itemDefinitionId=0", marketplace)
+            self.assertIn("### com.axlebolt.bolt.OpenRequest", marketplace)
+            events = (docs / "events-reference.md").read_text()
+            self.assertIn("`update.data.request`", events)
+            self.assertIn("@client.MarketplaceRemoteEventListenerOnTradeRequestOpened()", events)
+            self.assertIn("### com.axlebolt.bolt.OpenRequest", events)
+            for page in [*(docs / "api").glob("*.md"), docs / "events-reference.md"]:
+                for snippet in re.findall(r"```python\n(.*?)```", page.read_text(), re.S):
+                    wrapped = "async def example():\n" + "\n".join("    " + line for line in snippet.splitlines()) + "\n    pass"
+                    compile(wrapped, str(page), "exec")
             hook["on_pre_build"]({"docs_dir": str(docs)})
             self.assertEqual(content, (docs / "raw.md").read_text())
 

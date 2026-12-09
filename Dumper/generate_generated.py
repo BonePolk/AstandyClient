@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import keyword
 import argparse
 import re
 import shutil
@@ -755,79 +756,193 @@ def docs_source(record: dict) -> str:
     return "dll"
 
 
-def generate_raw_docs(api_methods: list[dict], event_listeners: list[dict]) -> str:
-    # Render resolved records without consulting local extraction inputs.
-    service_records = api_methods
-    services: dict[str, list[dict]] = {}
-    for record in service_records:
-        services.setdefault(record["service"], []).append(record)
+class DocsSchemas:
+    """Read versioned protobuf descriptors without importing the client or game dumps."""
 
-    listeners: dict[str, list[dict]] = {}
+    def __init__(self):
+        import ast
+        from google.protobuf import descriptor_pb2
+
+        self.messages = {}
+        self.enums = {}
+        self.modules = {}
+        for path in sorted(PROTO_OUTPUT_DIR.glob("*_pb2.py")):
+            tree = ast.parse(path.read_text(encoding="utf-8"))
+            for node in ast.walk(tree):
+                if (isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
+                        and node.func.attr == "AddSerializedFile"):
+                    file = descriptor_pb2.FileDescriptorProto.FromString(ast.literal_eval(node.args[0]))
+                    self._collect(file.package, file.message_type, file.enum_type, path.stem)
+
+    def _collect(self, prefix, messages, enums, module):
+        for enum in enums:
+            name = prefix + "." + enum.name
+            self.enums[name] = enum
+            self.modules[name] = module
+        for message in messages:
+            name = prefix + "." + message.name
+            self.messages[name] = message
+            self.modules[name] = module
+            self._collect(name, message.nested_type, message.enum_type, module)
+
+    def name(self, record, kind):
+        name = record.get(kind + "_proto_full_name")
+        if name in self.messages:
+            return name
+        raise ValueError(f"Missing documentation schema: {record.get(kind + '_type')}")
+
+    def link(self, name):
+        name = name.lstrip(".")
+        return f"[{name.rsplit('.', 1)[-1]}](#{markdown_anchor(name)})"
+
+    def field_type(self, field):
+        scalar = {1: "float (double)", 2: "float", 3: "int (int64)", 4: "int (uint64)",
+                  5: "int (int32)", 6: "int (fixed64)", 7: "int (fixed32)",
+                  8: "bool", 9: "str", 12: "bytes", 13: "int (uint32)",
+                  15: "int (sfixed32)", 16: "int (sfixed64)",
+                  17: "int (sint32)", 18: "int (sint64)"}
+        name = field.type_name.lstrip(".")
+        message = self.messages.get(name)
+        if message is not None and message.options.map_entry:
+            return f"dict[{self.field_type(message.field[0])}, {self.field_type(message.field[1])}]"
+        value = self.link(name) if field.type in (11, 14) else scalar[field.type]
+        return f"list[{value}]" if field.label == 3 else value
+
+    def sample(self, field):
+        name = field.type_name.lstrip(".")
+        if field.label == 3:
+            return "{}" if name in self.messages and self.messages[name].options.map_entry else "[]"
+        if field.type == 11:
+            return "{}"
+        if field.type == 14:
+            return str(self.enums[name].value[0].number)
+        return {8: "False", 9: '"example"', 12: 'b"example"', 1: "0.0", 2: "0.0"}.get(field.type, "0")
+
+    def table(self, name, prefix=""):
+        fields = self.messages[name].field
+        if not fields:
+            return ["This message has no fields.", ""]
+        lines = ["| Field | Python type | Presence / default |", "| --- | --- | --- |"]
+        for field in fields:
+            if field.label == 3:
+                presence = "Empty collection by default"
+            elif field.HasField("oneof_index"):
+                group = self.messages[name].oneof_decl[field.oneof_index].name
+                presence = "Optional" if field.proto3_optional else f"One of `{group}`"
+            elif field.label == 2:
+                presence = "Required by protobuf"
+            elif field.type == 11:
+                presence = "Unset by default"
+            else:
+                presence = f"Default: `{field.default_value}`" if field.HasField("default_value") else f"Default: `{self.sample(field).replace('example', '')}`"
+            lines.append(f"| `{prefix}{field.name}` | {self.field_type(field)} | {presence} |")
+        return lines + [""]
+
+    def reference(self, roots):
+        pending = list(roots)
+        seen = set()
+        lines = ["## Message and enum fields", ""]
+        while pending:
+            name = pending.pop(0).lstrip(".")
+            if name in seen:
+                continue
+            seen.add(name)
+            if name in self.messages and self.messages[name].options.map_entry:
+                pending.extend(f.type_name for f in self.messages[name].field if f.type_name)
+                continue
+            lines.extend([f"### {name}", "", f"Module: `{self.modules[name]}`", ""])
+            if name in self.enums:
+                lines.extend(["| Value | Number |", "| --- | ---: |"])
+                lines.extend(f"| `{v.name}` | `{v.number}` |" for v in self.enums[name].value)
+                lines.append("")
+            else:
+                lines.extend(self.table(name))
+                pending.extend(f.type_name for f in self.messages[name].field if f.type_name)
+        return lines
+
+
+def generate_raw_docs(api_methods: list[dict], event_listeners: list[dict]) -> str:
+    schemas = DocsSchemas()
+    services = {}
+    listeners = {}
+    for record in api_methods:
+        services.setdefault(record["service"], []).append(record)
     for record in event_listeners:
         listeners.setdefault(record["listener"], []).append(record)
-
-    lines = [
-        "# Raw Generated API",
-        ""
-    ]
-
-    for service_name, records in services.items():
-        lines.append(f"## {service_name}")
+    lines = ["# Raw Generated API", ""]
+    for service, records in services.items():
+        lines.extend([f"## {service}", "",
+                      "Field names are case-sensitive. Examples show protobuf-compatible values; replace them with values for your operation. Schema defaults do not imply that the server accepts omitted fields.", ""])
+        roots = []
         for record in records:
-            req_proto_modules = proto_module_name(record['request_proto_file'])
-            res_proto_modules = proto_module_name(record['response_proto_file'])
-            imports = f"{req_proto_modules}, {res_proto_modules}" if req_proto_modules!=res_proto_modules else req_proto_modules
-            request_expr = message_expr(record.get("request_proto_file"), record.get("request_type"))
-            response_expr = message_expr(record.get("response_proto_file"), record.get("response_type"))
-            
-
-            lines.extend([
-                f"### {record['rpc_method']}",
-                "",
-                "```python",
-                f"from Astandy.generated.protos import {imports}",
-                "",
-                f"request: {request_expr} = {request_expr}(args_here)",
-                f"response: {response_expr} = await client.raw.{service_name}.{record['rpc_method']}(client, request)",
-                "```",
-                ""
-            ])
-
-    lines.extend(
-        [
-            "## Generated Events",
-            "",
-            "Generated events are resolved by exact `(listener, event)` first, then by numeric code.",
-            "",
-            "## Event Listener Index",
-            "",
-        ]
-    )
-
-    for listener_name, records in listeners.items():
-        lines.append(f"- [{listener_name}](#{markdown_anchor(listener_name)}) - `{len(records)}` events")
-    lines.append("")
-
-    for listener_name, records in listeners.items():
-        lines.extend(
-            [
-                f"## {listener_name}",
-                "",
-                "| Event Method | Code | Payload | Update Class |",
-                "| --- | ---: | --- | --- |",
-            ]
-        )
+            method = record['rpc_method']
+            request = message_expr(record.get('request_proto_file'), record.get('request_type'))
+            response = message_expr(record.get('response_proto_file'), record.get('response_type'))
+            primitives = primitive_parameters(record)
+            args = ['client'] + ([f'request: {request}'] if request else [f'value{i}' for i, _ in enumerate(primitives)]) + ['timeout=None']
+            lines.extend([f"### {method}", "", f"RPC code: `{record['rpc_code']}`", "", "```python", f"# {method}({', '.join(args)})", "```", "",
+                          "`client`: connected `StandClient`. `timeout`: optional RPC timeout in seconds.", ""])
+            call_args = ['client']
+            example = []
+            if request:
+                name = schemas.name(record, 'request')
+                roots.append(name)
+                lines.extend(["#### Request arguments", ""] + schemas.table(name))
+                example.extend([f"from Astandy.generated.protos import {proto_module_name(record['request_proto_file'])}", "", f"request = {request}("])
+                groups = set()
+                for field in schemas.messages[name].field:
+                    if field.HasField('oneof_index'):
+                        if field.oneof_index in groups:
+                            continue
+                        groups.add(field.oneof_index)
+                    if keyword.iskeyword(field.name):
+                        example.append(f"    **{{{field.name!r}: {schemas.sample(field)}}},")
+                    else:
+                        example.append(f"    {field.name}={schemas.sample(field)},")
+                example.append(")")
+                call_args.append('request')
+            elif primitives:
+                lines.extend(["#### Arguments", "", "| Argument | Type |", "| --- | --- |"])
+                for i, parameter in enumerate(primitives):
+                    lines.append(f"| `value{i}` | `{parameter['type']}` |")
+                    value = {'string': '"example"', 'byte[]': 'b"example"', 'bool': 'False', 'float': '0.0', 'double': '0.0'}.get(parameter['type'], '0')
+                    example.append(f"value{i} = {value}")
+                    call_args.append(f'value{i}')
+                lines.append('')
+            else:
+                lines.extend(["This method takes no request arguments.", ""])
+            example.append(f"response = await client.raw.{service}.{method}({', '.join(call_args)})")
+            lines.extend(["#### Example", "", "```python"] + example + ["```", ""])
+            if response:
+                name = schemas.name(record, 'response')
+                roots.append(name)
+                lines.extend([f"Returns: {schemas.link(name)}. Access fields through `response`.", ""])
+            else:
+                lines.extend(["Returns: `None`.", ""])
+        lines.extend(schemas.reference(roots))
+    lines.extend(["## Generated Events", "",
+                  "Generated events are resolved by exact `(listener, event)` first, then by numeric code.", "",
+                  "Decorators take no arguments. Handlers receive `(client, update)`; event fields are available on `update.data`. Use the listener-qualified decorator to select events with the same short name.", "",
+                  "## Event Listener Index", ""])
+    for listener, records in listeners.items():
+        lines.append(f"- [{listener}](#{markdown_anchor(listener)}) - `{len(records)}` events")
+    lines.append('')
+    roots = []
+    for listener, records in listeners.items():
+        lines.extend([f"## {listener}", ""])
         for record in records:
-            update_class = f"{pascal_identifier(record['listener'], record['event_method'])}Update"
-            lines.append(
-                "| "
-                f"`{record['event_method']}` | "
-                f"`{record['event_code']}` | "
-                f"{docs_type(record.get('payload_type'))} | "
-                f"`{update_class}` |"
-            )
-        lines.append("")
-
+            qualified = pascal_identifier(listener, record['event_method'])
+            update = qualified + 'Update'
+            lines.extend([f"### {listener}.{record['event_method']}", "", f"Code: `{record['event_code']}` · Update: `{update}`", "",
+                          "```python", f"from Astandy.generated.events import {update}", "", f"@client.{qualified}()", f"async def handle_event(client, update: {update}):", "    print(update.data)", "```", ""])
+            if record.get('payload_type'):
+                name = schemas.name(record, 'payload')
+                roots.append(name)
+                lines.extend([f"Payload: {schemas.link(name)}", ""] + schemas.table(name, 'update.data.'))
+            else:
+                lines.extend(["Payload is raw bytes in `update.data`.", ""])
+    if roots:
+        lines.extend(schemas.reference(roots))
     return "\n".join(lines)
 
 

@@ -44,7 +44,7 @@ def on_pre_build(config):
             index.append(f"| [{name}]({page}#{anchor}) | `{code}` | {aliases} |")
             overview.append(f"| [{name}](#{anchor}) | `{code}` | {aliases} |")
         index.append('')
-        overview.extend(['', 'Examples belong inside an async function with a connected client. Replace `args_here` with the fields required by your operation. Generated calls also accept `timeout=`.', ''])
+        overview.extend(['', 'Examples belong inside an async function with a connected client. Request tables list accepted protobuf fields, and linked message references describe nested objects and enums. Generated calls also accept `timeout=`.', ''])
         rendered = generator['generate_raw_docs'](records, [])
         body = rendered.split(f"## {service}\n", 1)[1].split('## Generated Events', 1)[0]
         (docs / page).write_text('\n'.join(overview) + '\n' + body, encoding='utf-8')
