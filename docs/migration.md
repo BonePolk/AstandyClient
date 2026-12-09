@@ -4,11 +4,7 @@ Use this guide to update code from 0.3 to 0.4. Read the connection limits first.
 
 ## Connection limitations
 
-`StandClient` calls `hello()`, then runs `_before_connected()`. This hook sends your token with `await self.handshake(self._handshake)`. After setup succeeds, the client sets its ready flag and runs `OnConnect` handlers.
-
-`rpc_call()` does not encrypt or decrypt request data itself. The name `encryptedHandshake` is the RPC method name. It does not mean that `rpc_call()` adds encryption.
-
-Use [SomniaClient](somnia.md) to bypass the latest game API restrictions and complete the Warden checks.
+Using `StandClient` may get your account banned. Use [SomniaClient](somnia.md) to bypass the latest game API restrictions and complete the Warden checks.
 
 ## Player profile and method names
 
