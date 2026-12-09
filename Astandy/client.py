@@ -218,7 +218,7 @@ class StandClient(Services, BaseEvents, Generated):
 
     async def _before_connected(self):
         """Await session setup after hello, before start() and OnConnect."""
-        pass
+        await self.handshake(self._handshake)
 
     async def _initialize(self):
         try:
