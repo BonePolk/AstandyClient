@@ -1,4 +1,4 @@
-version = "0.4"
+version = "0.4.0.1"
 
 from .client import StandClient
 from .somnia import SomniaClient
