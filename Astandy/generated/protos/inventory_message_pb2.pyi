@@ -1031,12 +1031,14 @@ class SetItemsModificationsByServerRequest(_message.Message):
     def __init__(self, requests: _Optional[_Iterable[_Union[SetPlayerItemsModifications, _Mapping]]] = ...) -> None: ...
 
 class SetPlayerItemsModifications(_message.Message):
-    __slots__ = ("gpid", "items")
+    __slots__ = ("gpid", "sets", "increments")
     GPID_FIELD_NUMBER: _ClassVar[int]
-    ITEMS_FIELD_NUMBER: _ClassVar[int]
+    SETS_FIELD_NUMBER: _ClassVar[int]
+    INCREMENTS_FIELD_NUMBER: _ClassVar[int]
     gpid: str
-    items: _containers.RepeatedCompositeFieldContainer[ItemModifications]
-    def __init__(self, gpid: _Optional[str] = ..., items: _Optional[_Iterable[_Union[ItemModifications, _Mapping]]] = ...) -> None: ...
+    sets: _containers.RepeatedCompositeFieldContainer[ItemModifications]
+    increments: _containers.RepeatedCompositeFieldContainer[ItemModificationsIncrement]
+    def __init__(self, gpid: _Optional[str] = ..., sets: _Optional[_Iterable[_Union[ItemModifications, _Mapping]]] = ..., increments: _Optional[_Iterable[_Union[ItemModificationsIncrement, _Mapping]]] = ...) -> None: ...
 
 class SetItemsModificationsByServerResponse(_message.Message):
     __slots__ = ("results",)
@@ -1051,6 +1053,23 @@ class SetPlayerItemsModificationsResult(_message.Message):
     gpid: str
     success: bool
     def __init__(self, gpid: _Optional[str] = ..., success: bool = ...) -> None: ...
+
+class ItemModificationsIncrement(_message.Message):
+    __slots__ = ("id", "itemDefinitionId", "increments")
+    class IncrementsEntry(_message.Message):
+        __slots__ = ("key", "value")
+        KEY_FIELD_NUMBER: _ClassVar[int]
+        VALUE_FIELD_NUMBER: _ClassVar[int]
+        key: str
+        value: int
+        def __init__(self, key: _Optional[str] = ..., value: _Optional[int] = ...) -> None: ...
+    ID_FIELD_NUMBER: _ClassVar[int]
+    ITEMDEFINITIONID_FIELD_NUMBER: _ClassVar[int]
+    INCREMENTS_FIELD_NUMBER: _ClassVar[int]
+    id: int
+    itemDefinitionId: int
+    increments: _containers.ScalarMap[str, int]
+    def __init__(self, id: _Optional[int] = ..., itemDefinitionId: _Optional[int] = ..., increments: _Optional[_Mapping[str, int]] = ...) -> None: ...
 
 class SetInventoryItemPublicityRequest(_message.Message):
     __slots__ = ("items",)

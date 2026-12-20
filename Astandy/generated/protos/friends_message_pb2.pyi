@@ -278,10 +278,12 @@ class OnFriendAddedEvent(_message.Message):
     def __init__(self, friend: _Optional[_Union[PlayerFriend, _Mapping]] = ...) -> None: ...
 
 class OnFriendRemovedEvent(_message.Message):
-    __slots__ = ("friendGpid",)
+    __slots__ = ("friendGpid", "friend")
     FRIENDGPID_FIELD_NUMBER: _ClassVar[int]
+    FRIEND_FIELD_NUMBER: _ClassVar[int]
     friendGpid: str
-    def __init__(self, friendGpid: _Optional[str] = ...) -> None: ...
+    friend: PlayerFriend
+    def __init__(self, friendGpid: _Optional[str] = ..., friend: _Optional[_Union[PlayerFriend, _Mapping]] = ...) -> None: ...
 
 class OnFriendAvatarChangedEvent(_message.Message):
     __slots__ = ("friendGpid", "avatarId")

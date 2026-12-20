@@ -2,11 +2,11 @@
   {
     "class_name": "IAchievementsRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x0200088C",
+    "class_token": "0x0200088B",
     "method_name": "OnAchievementsUpdatedEvent",
-    "method_token": "0x06005F55",
+    "method_token": "0x06005F5D",
     "old_method_id": 0,
-    "source_line": 144424,
+    "source_line": 144493,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -28,11 +28,11 @@
   {
     "class_name": "IAdsRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x0200088D",
+    "class_token": "0x0200088C",
     "method_name": "OnAdReward",
-    "method_token": "0x06005F56",
+    "method_token": "0x06005F5E",
     "old_method_id": 0,
-    "source_line": 144435,
+    "source_line": 144504,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -54,11 +54,11 @@
   {
     "class_name": "IClanMessagesRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000895",
+    "class_token": "0x02000894",
     "method_name": "OnIncomingClanChatMessage",
-    "method_token": "0x06005F69",
+    "method_token": "0x06005F71",
     "old_method_id": 0,
-    "source_line": 144544,
+    "source_line": 144613,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -80,11 +80,11 @@
   {
     "class_name": "IClansRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000898",
+    "class_token": "0x02000897",
     "method_name": "OnPlayerAvatarChangedEvent",
-    "method_token": "0x06005F95",
+    "method_token": "0x06005F9D",
     "old_method_id": 0,
-    "source_line": 144699,
+    "source_line": 144768,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -106,11 +106,11 @@
   {
     "class_name": "IClansRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000898",
+    "class_token": "0x02000897",
     "method_name": "OnKickedMember",
-    "method_token": "0x06005F96",
+    "method_token": "0x06005F9E",
     "old_method_id": 0,
-    "source_line": 144703,
+    "source_line": 144772,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -132,11 +132,11 @@
   {
     "class_name": "IClansRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000898",
+    "class_token": "0x02000897",
     "method_name": "OnInvitedToClanEvent",
-    "method_token": "0x06005F97",
+    "method_token": "0x06005F9F",
     "old_method_id": 0,
-    "source_line": 144707,
+    "source_line": 144776,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -158,11 +158,11 @@
   {
     "class_name": "IClansRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000898",
+    "class_token": "0x02000897",
     "method_name": "OnClanMemberDeclinedRequestEvent",
-    "method_token": "0x06005F98",
+    "method_token": "0x06005FA0",
     "old_method_id": 0,
-    "source_line": 144711,
+    "source_line": 144780,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -184,11 +184,11 @@
   {
     "class_name": "IClansRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000898",
+    "class_token": "0x02000897",
     "method_name": "OnAssignedLeaderRoleEvent",
-    "method_token": "0x06005F99",
+    "method_token": "0x06005FA1",
     "old_method_id": 0,
-    "source_line": 144715,
+    "source_line": 144784,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -210,11 +210,11 @@
   {
     "class_name": "IClansRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000898",
+    "class_token": "0x02000897",
     "method_name": "OnClanMembersCountIncreased",
-    "method_token": "0x06005F9A",
+    "method_token": "0x06005FA2",
     "old_method_id": 0,
-    "source_line": 144719,
+    "source_line": 144788,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -236,11 +236,11 @@
   {
     "class_name": "IClansRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000898",
+    "class_token": "0x02000897",
     "method_name": "OnLeftFromClan",
-    "method_token": "0x06005F9B",
+    "method_token": "0x06005FA3",
     "old_method_id": 0,
-    "source_line": 144723,
+    "source_line": 144792,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -262,11 +262,11 @@
   {
     "class_name": "IClansRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000898",
+    "class_token": "0x02000897",
     "method_name": "OnJoinedToClan",
-    "method_token": "0x06005F9C",
+    "method_token": "0x06005FA4",
     "old_method_id": 0,
-    "source_line": 144727,
+    "source_line": 144796,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -288,11 +288,11 @@
   {
     "class_name": "IClansRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000898",
+    "class_token": "0x02000897",
     "method_name": "OnOnlineStatusChangedEvent",
-    "method_token": "0x06005F9D",
+    "method_token": "0x06005FA5",
     "old_method_id": 0,
-    "source_line": 144731,
+    "source_line": 144800,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -314,11 +314,11 @@
   {
     "class_name": "IClansRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000898",
+    "class_token": "0x02000897",
     "method_name": "OnReadClosedInviteRequestEvent",
-    "method_token": "0x06005F9E",
+    "method_token": "0x06005FA6",
     "old_method_id": 0,
-    "source_line": 144735,
+    "source_line": 144804,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -340,11 +340,11 @@
   {
     "class_name": "IClansRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000898",
+    "class_token": "0x02000897",
     "method_name": "OnPlayerAttributesChanged",
-    "method_token": "0x06005F9F",
+    "method_token": "0x06005FA7",
     "old_method_id": 0,
-    "source_line": 144739,
+    "source_line": 144808,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -366,11 +366,11 @@
   {
     "class_name": "IClansRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000898",
+    "class_token": "0x02000897",
     "method_name": "OnClanAvatarChangedEvent",
-    "method_token": "0x06005FA0",
+    "method_token": "0x06005FA8",
     "old_method_id": 0,
-    "source_line": 144743,
+    "source_line": 144812,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -392,11 +392,11 @@
   {
     "class_name": "IClansRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000898",
+    "class_token": "0x02000897",
     "method_name": "OnPlayerNameChangedEvent",
-    "method_token": "0x06005FA1",
+    "method_token": "0x06005FA9",
     "old_method_id": 0,
-    "source_line": 144747,
+    "source_line": 144816,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -418,11 +418,11 @@
   {
     "class_name": "IClansRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000898",
+    "class_token": "0x02000897",
     "method_name": "OnJoinRequestDeclinedEvent",
-    "method_token": "0x06005FA2",
+    "method_token": "0x06005FAA",
     "old_method_id": 0,
-    "source_line": 144751,
+    "source_line": 144820,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -444,11 +444,11 @@
   {
     "class_name": "IClansRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000898",
+    "class_token": "0x02000897",
     "method_name": "OnJoinRequestTaken",
-    "method_token": "0x06005FA3",
+    "method_token": "0x06005FAB",
     "old_method_id": 0,
-    "source_line": 144755,
+    "source_line": 144824,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -470,11 +470,11 @@
   {
     "class_name": "IClansRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000898",
+    "class_token": "0x02000897",
     "method_name": "OnClanTypeChanged",
-    "method_token": "0x06005FA4",
+    "method_token": "0x06005FAC",
     "old_method_id": 0,
-    "source_line": 144759,
+    "source_line": 144828,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -496,11 +496,11 @@
   {
     "class_name": "IClansRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000898",
+    "class_token": "0x02000897",
     "method_name": "OnInviteRequestCancelledEvent",
-    "method_token": "0x06005FA5",
+    "method_token": "0x06005FAD",
     "old_method_id": 0,
-    "source_line": 144763,
+    "source_line": 144832,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -522,11 +522,11 @@
   {
     "class_name": "IClansRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000898",
+    "class_token": "0x02000897",
     "method_name": "OnClanTagAndNameChanged",
-    "method_token": "0x06005FA6",
+    "method_token": "0x06005FAE",
     "old_method_id": 0,
-    "source_line": 144767,
+    "source_line": 144836,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -548,11 +548,11 @@
   {
     "class_name": "IClansRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000898",
+    "class_token": "0x02000897",
     "method_name": "OnAssignedRoleEvent",
-    "method_token": "0x06005FA7",
+    "method_token": "0x06005FAF",
     "old_method_id": 0,
-    "source_line": 144771,
+    "source_line": 144840,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -574,11 +574,11 @@
   {
     "class_name": "IClansRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000898",
+    "class_token": "0x02000897",
     "method_name": "OnJoinRequestCancelledEvent",
-    "method_token": "0x06005FA8",
+    "method_token": "0x06005FB0",
     "old_method_id": 0,
-    "source_line": 144775,
+    "source_line": 144844,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -600,11 +600,11 @@
   {
     "class_name": "IClansRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000898",
+    "class_token": "0x02000897",
     "method_name": "OnInviteRequestDeclinedEvent",
-    "method_token": "0x06005FA9",
+    "method_token": "0x06005FB1",
     "old_method_id": 0,
-    "source_line": 144779,
+    "source_line": 144848,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -626,11 +626,11 @@
   {
     "class_name": "IClansRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000898",
+    "class_token": "0x02000897",
     "method_name": "OnKickedEvent",
-    "method_token": "0x06005FAA",
+    "method_token": "0x06005FB2",
     "old_method_id": 0,
-    "source_line": 144783,
+    "source_line": 144852,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -652,11 +652,11 @@
   {
     "class_name": "IClansRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000898",
+    "class_token": "0x02000897",
     "method_name": "OnClanDescriptionChangedEvent",
-    "method_token": "0x06005FAB",
+    "method_token": "0x06005FB3",
     "old_method_id": 0,
-    "source_line": 144787,
+    "source_line": 144856,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -678,11 +678,11 @@
   {
     "class_name": "IClansRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000898",
+    "class_token": "0x02000897",
     "method_name": "OnMemberJoinedToClan",
-    "method_token": "0x06005FAC",
+    "method_token": "0x06005FB4",
     "old_method_id": 0,
-    "source_line": 144791,
+    "source_line": 144860,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -704,11 +704,11 @@
   {
     "class_name": "IClanStatsRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000899",
+    "class_token": "0x02000898",
     "method_name": "OnClanStatsUpdated",
-    "method_token": "0x06005FAD",
+    "method_token": "0x06005FB5",
     "old_method_id": 0,
-    "source_line": 144802,
+    "source_line": 144871,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -730,11 +730,11 @@
   {
     "class_name": "ICustomRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x0200089E",
+    "class_token": "0x0200089D",
     "method_name": "OnCustomPlayerEvent",
-    "method_token": "0x06005FB2",
+    "method_token": "0x06005FBB",
     "old_method_id": 0,
-    "source_line": 144846,
+    "source_line": 144920,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -756,11 +756,11 @@
   {
     "class_name": "IFriendsRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008A2",
+    "class_token": "0x020008A1",
     "method_name": "OnFriendAddedEvent",
-    "method_token": "0x06005FBA",
+    "method_token": "0x06005FC3",
     "old_method_id": 0,
-    "source_line": 144898,
+    "source_line": 144972,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -782,11 +782,11 @@
   {
     "class_name": "IFriendsRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008A2",
+    "class_token": "0x020008A1",
     "method_name": "OnFriendNameChangedEvent",
-    "method_token": "0x06005FBB",
+    "method_token": "0x06005FC4",
     "old_method_id": 0,
-    "source_line": 144902,
+    "source_line": 144976,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -808,11 +808,11 @@
   {
     "class_name": "IFriendsRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008A2",
+    "class_token": "0x020008A1",
     "method_name": "OnPlayerAttributesChanged",
-    "method_token": "0x06005FBC",
+    "method_token": "0x06005FC5",
     "old_method_id": 0,
-    "source_line": 144906,
+    "source_line": 144980,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -834,11 +834,11 @@
   {
     "class_name": "IFriendsRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008A2",
+    "class_token": "0x020008A1",
     "method_name": "OnPlayerStatusChangedEvent",
-    "method_token": "0x06005FBD",
+    "method_token": "0x06005FC6",
     "old_method_id": 0,
-    "source_line": 144910,
+    "source_line": 144984,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -860,11 +860,11 @@
   {
     "class_name": "IFriendsRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008A2",
+    "class_token": "0x020008A1",
     "method_name": "OnFriendAvatarChangedEvent",
-    "method_token": "0x06005FBE",
+    "method_token": "0x06005FC7",
     "old_method_id": 0,
-    "source_line": 144914,
+    "source_line": 144988,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -886,11 +886,11 @@
   {
     "class_name": "IFriendsRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008A2",
+    "class_token": "0x020008A1",
     "method_name": "OnRevokeFriendshipRequestEvent",
-    "method_token": "0x06005FBF",
+    "method_token": "0x06005FC8",
     "old_method_id": 0,
-    "source_line": 144918,
+    "source_line": 144992,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -912,11 +912,11 @@
   {
     "class_name": "IFriendsRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008A2",
+    "class_token": "0x020008A1",
     "method_name": "OnNewFriendshipRequestEvent",
-    "method_token": "0x06005FC0",
+    "method_token": "0x06005FC9",
     "old_method_id": 0,
-    "source_line": 144922,
+    "source_line": 144996,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -938,11 +938,11 @@
   {
     "class_name": "IFriendsRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008A2",
+    "class_token": "0x020008A1",
     "method_name": "OnFriendRemovedEvent",
-    "method_token": "0x06005FC1",
+    "method_token": "0x06005FCA",
     "old_method_id": 0,
-    "source_line": 144926,
+    "source_line": 145000,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -964,11 +964,11 @@
   {
     "class_name": "IGameEventRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008A6",
+    "class_token": "0x020008A5",
     "method_name": "OnProgressChallengeEvent",
-    "method_token": "0x06005FD2",
+    "method_token": "0x06005FDB",
     "old_method_id": 0,
-    "source_line": 145005,
+    "source_line": 145079,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -990,11 +990,11 @@
   {
     "class_name": "IGameEventRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008A6",
+    "class_token": "0x020008A5",
     "method_name": "OnProgressGameEvent",
-    "method_token": "0x06005FD3",
+    "method_token": "0x06005FDC",
     "old_method_id": 0,
-    "source_line": 145009,
+    "source_line": 145083,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -1016,11 +1016,11 @@
   {
     "class_name": "IGameEventRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008A6",
+    "class_token": "0x020008A5",
     "method_name": "OnProgressSharedGameEvent",
-    "method_token": "0x06005FD4",
+    "method_token": "0x06005FDD",
     "old_method_id": 0,
-    "source_line": 145013,
+    "source_line": 145087,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -1042,11 +1042,11 @@
   {
     "class_name": "IGameEventRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008A6",
+    "class_token": "0x020008A5",
     "method_name": "OnGamePassChanged",
-    "method_token": "0x06005FD5",
+    "method_token": "0x06005FDE",
     "old_method_id": 0,
-    "source_line": 145017,
+    "source_line": 145091,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -1068,11 +1068,11 @@
   {
     "class_name": "IGameEventRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008A6",
+    "class_token": "0x020008A5",
     "method_name": "OnSharedGameEventLevelAchieved",
-    "method_token": "0x06005FD6",
+    "method_token": "0x06005FDF",
     "old_method_id": 0,
-    "source_line": 145021,
+    "source_line": 145095,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -1094,11 +1094,11 @@
   {
     "class_name": "IGlobalChatRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008AB",
+    "class_token": "0x020008AA",
     "method_name": "OnIncomingGlobalChatMessage",
-    "method_token": "0x06005FE1",
+    "method_token": "0x06005FEA",
     "old_method_id": 0,
-    "source_line": 145085,
+    "source_line": 145159,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -1120,11 +1120,11 @@
   {
     "class_name": "IInAppsRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008B3",
+    "class_token": "0x020008B2",
     "method_name": "OnInAppEvent",
-    "method_token": "0x06005FEC",
+    "method_token": "0x06005FF5",
     "old_method_id": 0,
-    "source_line": 145166,
+    "source_line": 145240,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -1146,11 +1146,11 @@
   {
     "class_name": "IInternalRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008B4",
+    "class_token": "0x020008B3",
     "method_name": "OnIpBanned",
-    "method_token": "0x06005FED",
+    "method_token": "0x06005FF6",
     "old_method_id": 0,
-    "source_line": 145177,
+    "source_line": 145251,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -1172,11 +1172,11 @@
   {
     "class_name": "IInternalRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008B4",
+    "class_token": "0x020008B3",
     "method_name": "OnGameDeactivated",
-    "method_token": "0x06005FEE",
+    "method_token": "0x06005FF7",
     "old_method_id": 0,
-    "source_line": 145181,
+    "source_line": 145255,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -1198,11 +1198,11 @@
   {
     "class_name": "IInternalRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008B4",
+    "class_token": "0x020008B3",
     "method_name": "OnDeviceBanned",
-    "method_token": "0x06005FEF",
+    "method_token": "0x06005FF8",
     "old_method_id": 0,
-    "source_line": 145185,
+    "source_line": 145259,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -1224,11 +1224,11 @@
   {
     "class_name": "IInternalRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008B4",
+    "class_token": "0x020008B3",
     "method_name": "OnPlayerBanned",
-    "method_token": "0x06005FF0",
+    "method_token": "0x06005FF9",
     "old_method_id": 0,
-    "source_line": 145189,
+    "source_line": 145263,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -1250,11 +1250,11 @@
   {
     "class_name": "IInternalRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008B4",
+    "class_token": "0x020008B3",
     "method_name": "OnPlayerKicked",
-    "method_token": "0x06005FF1",
+    "method_token": "0x06005FFA",
     "old_method_id": 0,
-    "source_line": 145193,
+    "source_line": 145267,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -1276,11 +1276,11 @@
   {
     "class_name": "IInventoryRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008B5",
+    "class_token": "0x020008B4",
     "method_name": "OnInventoryChanged",
-    "method_token": "0x06005FF2",
+    "method_token": "0x06005FFB",
     "old_method_id": 0,
-    "source_line": 145204,
+    "source_line": 145278,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -1302,11 +1302,11 @@
   {
     "class_name": "IInventoryRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008B5",
+    "class_token": "0x020008B4",
     "method_name": "OnCouponActivated",
-    "method_token": "0x06005FF3",
+    "method_token": "0x06005FFC",
     "old_method_id": 0,
-    "source_line": 145208,
+    "source_line": 145282,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -1328,11 +1328,11 @@
   {
     "class_name": "IMarketplaceRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008B8",
+    "class_token": "0x020008B7",
     "method_name": "OnPlayerRequestOpened",
-    "method_token": "0x06006003",
+    "method_token": "0x0600600B",
     "old_method_id": 0,
-    "source_line": 145277,
+    "source_line": 145348,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -1354,11 +1354,11 @@
   {
     "class_name": "IMarketplaceRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008B8",
+    "class_token": "0x020008B7",
     "method_name": "OnTradeRequestClosed",
-    "method_token": "0x06006004",
+    "method_token": "0x0600600C",
     "old_method_id": 0,
-    "source_line": 145281,
+    "source_line": 145352,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -1380,11 +1380,11 @@
   {
     "class_name": "IMarketplaceRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008B8",
+    "class_token": "0x020008B7",
     "method_name": "OnPlayerRequestClosed",
-    "method_token": "0x06006005",
+    "method_token": "0x0600600D",
     "old_method_id": 0,
-    "source_line": 145285,
+    "source_line": 145356,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -1406,11 +1406,11 @@
   {
     "class_name": "IMarketplaceRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008B8",
+    "class_token": "0x020008B7",
     "method_name": "OnTradeUpdated",
-    "method_token": "0x06006006",
+    "method_token": "0x0600600E",
     "old_method_id": 0,
-    "source_line": 145289,
+    "source_line": 145360,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -1432,11 +1432,11 @@
   {
     "class_name": "IMarketplaceRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008B8",
+    "class_token": "0x020008B7",
     "method_name": "OnTradeRequestOpened",
-    "method_token": "0x06006007",
+    "method_token": "0x0600600F",
     "old_method_id": 0,
-    "source_line": 145293,
+    "source_line": 145364,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -1458,11 +1458,11 @@
   {
     "class_name": "IMatchesRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008BA",
+    "class_token": "0x020008B9",
     "method_name": "OnMatchFinished",
-    "method_token": "0x06006014",
+    "method_token": "0x0600601C",
     "old_method_id": 0,
-    "source_line": 145347,
+    "source_line": 145418,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -1484,11 +1484,11 @@
   {
     "class_name": "IMatchmakingRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008BC",
+    "class_token": "0x020008BB",
     "method_name": "OnLobbyDataChangedEvent",
-    "method_token": "0x06006018",
+    "method_token": "0x06006020",
     "old_method_id": 0,
-    "source_line": 145374,
+    "source_line": 145445,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -1510,11 +1510,11 @@
   {
     "class_name": "IMatchmakingRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008BC",
+    "class_token": "0x020008BB",
     "method_name": "OnLobbyTypeChangedEvent",
-    "method_token": "0x06006019",
+    "method_token": "0x06006021",
     "old_method_id": 0,
-    "source_line": 145378,
+    "source_line": 145449,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -1536,11 +1536,11 @@
   {
     "class_name": "IMatchmakingRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008BC",
+    "class_token": "0x020008BB",
     "method_name": "OnLobbyPlayerTypeChangedEvent",
-    "method_token": "0x0600601A",
+    "method_token": "0x06006022",
     "old_method_id": 0,
-    "source_line": 145382,
+    "source_line": 145453,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -1562,11 +1562,11 @@
   {
     "class_name": "IMatchmakingRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008BC",
+    "class_token": "0x020008BB",
     "method_name": "OnLobbyGameServerChangedEvent",
-    "method_token": "0x0600601B",
+    "method_token": "0x06006023",
     "old_method_id": 0,
-    "source_line": 145386,
+    "source_line": 145457,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -1588,11 +1588,11 @@
   {
     "class_name": "IMatchmakingRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008BC",
+    "class_token": "0x020008BB",
     "method_name": "OnLobbyMaxSpectatorsChangedEvent",
-    "method_token": "0x0600601C",
+    "method_token": "0x06006024",
     "old_method_id": 0,
-    "source_line": 145390,
+    "source_line": 145461,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -1614,11 +1614,11 @@
   {
     "class_name": "IMatchmakingRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008BC",
+    "class_token": "0x020008BB",
     "method_name": "OnPlayerKickedFromLobbyEvent",
-    "method_token": "0x0600601D",
+    "method_token": "0x06006025",
     "old_method_id": 0,
-    "source_line": 145394,
+    "source_line": 145465,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -1640,11 +1640,11 @@
   {
     "class_name": "IMatchmakingRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008BC",
+    "class_token": "0x020008BB",
     "method_name": "OnLobbyOwnerChangedEvent",
-    "method_token": "0x0600601E",
+    "method_token": "0x06006026",
     "old_method_id": 0,
-    "source_line": 145398,
+    "source_line": 145469,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -1666,11 +1666,11 @@
   {
     "class_name": "IMatchmakingRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008BC",
+    "class_token": "0x020008BB",
     "method_name": "OnNewSpectatorJoinedLobbyEvent",
-    "method_token": "0x0600601F",
+    "method_token": "0x06006027",
     "old_method_id": 0,
-    "source_line": 145402,
+    "source_line": 145473,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -1692,11 +1692,11 @@
   {
     "class_name": "IMatchmakingRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008BC",
+    "class_token": "0x020008BB",
     "method_name": "OnLobbyChatMessageEvent",
-    "method_token": "0x06006020",
+    "method_token": "0x06006028",
     "old_method_id": 0,
-    "source_line": 145406,
+    "source_line": 145477,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -1718,11 +1718,11 @@
   {
     "class_name": "IMatchmakingRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008BC",
+    "class_token": "0x020008BB",
     "method_name": "OnNewPlayerInvitedToLobbyEvent",
-    "method_token": "0x06006021",
+    "method_token": "0x06006029",
     "old_method_id": 0,
-    "source_line": 145410,
+    "source_line": 145481,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -1744,11 +1744,11 @@
   {
     "class_name": "IMatchmakingRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008BC",
+    "class_token": "0x020008BB",
     "method_name": "OnLobbyPhotonGameChangedEvent",
-    "method_token": "0x06006022",
+    "method_token": "0x0600602A",
     "old_method_id": 0,
-    "source_line": 145414,
+    "source_line": 145485,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -1770,11 +1770,11 @@
   {
     "class_name": "IMatchmakingRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008BC",
+    "class_token": "0x020008BB",
     "method_name": "OnRevokeInviteToLobbyEvent",
-    "method_token": "0x06006023",
+    "method_token": "0x0600602B",
     "old_method_id": 0,
-    "source_line": 145418,
+    "source_line": 145489,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -1796,11 +1796,11 @@
   {
     "class_name": "IMatchmakingRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008BC",
+    "class_token": "0x020008BB",
     "method_name": "OnLobbyJoinableChangedEvent",
-    "method_token": "0x06006024",
+    "method_token": "0x0600602C",
     "old_method_id": 0,
-    "source_line": 145422,
+    "source_line": 145493,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -1822,11 +1822,11 @@
   {
     "class_name": "IMatchmakingRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008BC",
+    "class_token": "0x020008BB",
     "method_name": "OnNewPlayerJoinedLobbyEvent",
-    "method_token": "0x06006025",
+    "method_token": "0x0600602D",
     "old_method_id": 0,
-    "source_line": 145426,
+    "source_line": 145497,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -1848,11 +1848,11 @@
   {
     "class_name": "IMatchmakingRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008BC",
+    "class_token": "0x020008BB",
     "method_name": "OnRefuseInviteToLobbyEvent",
-    "method_token": "0x06006026",
+    "method_token": "0x0600602E",
     "old_method_id": 0,
-    "source_line": 145430,
+    "source_line": 145501,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -1874,11 +1874,11 @@
   {
     "class_name": "IMatchmakingRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008BC",
+    "class_token": "0x020008BB",
     "method_name": "OnLobbyNameChangedEvent",
-    "method_token": "0x06006027",
+    "method_token": "0x0600602F",
     "old_method_id": 0,
-    "source_line": 145434,
+    "source_line": 145505,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -1900,11 +1900,11 @@
   {
     "class_name": "IMatchmakingRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008BC",
+    "class_token": "0x020008BB",
     "method_name": "OnPlayerLeftLobbyEvent",
-    "method_token": "0x06006028",
+    "method_token": "0x06006030",
     "old_method_id": 0,
-    "source_line": 145438,
+    "source_line": 145509,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -1926,11 +1926,11 @@
   {
     "class_name": "IMatchmakingRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008BC",
+    "class_token": "0x020008BB",
     "method_name": "OnLobbyMaxMembersChangedEvent",
-    "method_token": "0x06006029",
+    "method_token": "0x06006031",
     "old_method_id": 0,
-    "source_line": 145442,
+    "source_line": 145513,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -1952,11 +1952,11 @@
   {
     "class_name": "IMatchmakingRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008BC",
+    "class_token": "0x020008BB",
     "method_name": "OnReceivedInviteToLobbyEvent",
-    "method_token": "0x0600602A",
+    "method_token": "0x06006032",
     "old_method_id": 0,
-    "source_line": 145446,
+    "source_line": 145517,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -1978,11 +1978,11 @@
   {
     "class_name": "IMatchmakingRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008BC",
+    "class_token": "0x020008BB",
     "method_name": "OnNewSpectatorInvitedToLobbyEvent",
-    "method_token": "0x0600602B",
+    "method_token": "0x06006033",
     "old_method_id": 0,
-    "source_line": 145450,
+    "source_line": 145521,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -2004,11 +2004,11 @@
   {
     "class_name": "IMatchmakingRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008BC",
+    "class_token": "0x020008BB",
     "method_name": "OnReceivedSpectatorInviteToLobbyEvent",
-    "method_token": "0x0600602C",
+    "method_token": "0x06006034",
     "old_method_id": 0,
-    "source_line": 145454,
+    "source_line": 145525,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -2030,11 +2030,11 @@
   {
     "class_name": "IMessagesRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008BE",
+    "class_token": "0x020008BD",
     "method_name": "OnMsgFromFriend",
-    "method_token": "0x0600603E",
+    "method_token": "0x06006047",
     "old_method_id": 0,
-    "source_line": 145523,
+    "source_line": 145597,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -2056,11 +2056,11 @@
   {
     "class_name": "IOfferRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008C3",
+    "class_token": "0x020008C2",
     "method_name": "OnOfferChanged",
-    "method_token": "0x06006050",
+    "method_token": "0x06006058",
     "old_method_id": 0,
-    "source_line": 145623,
+    "source_line": 145693,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -2082,11 +2082,11 @@
   {
     "class_name": "IOfferWallRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008C4",
+    "class_token": "0x020008C3",
     "method_name": "OnOfferWallRewarded",
-    "method_token": "0x06006051",
+    "method_token": "0x06006059",
     "old_method_id": 0,
-    "source_line": 145634,
+    "source_line": 145704,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -2108,11 +2108,11 @@
   {
     "class_name": "IPlayerRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008C5",
+    "class_token": "0x020008C4",
     "method_name": "OnPlayerAttributesChanged",
-    "method_token": "0x06006052",
+    "method_token": "0x0600605A",
     "old_method_id": 0,
-    "source_line": 145645,
+    "source_line": 145715,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -2134,11 +2134,37 @@
   {
     "class_name": "IPlayerStatsRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008C7",
-    "method_name": "OnStatsUpdated",
-    "method_token": "0x0600605C",
+    "class_token": "0x020008C6",
+    "method_name": "OnStatsUpdatedQueue",
+    "method_token": "0x06006064",
     "old_method_id": 0,
-    "source_line": 145690,
+    "source_line": 145760,
+    "return_type": "void",
+    "return_full_type": "void",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "OnStatsUpdatedQueueEvent",
+        "full_type": "Axlebolt.Bolt.Protobuf.OnStatsUpdatedQueueEvent"
+      }
+    ],
+    "listener": "PlayerStatsRemoteEventListener",
+    "event_code": 2123336607,
+    "payload_type": "OnStatsUpdatedQueueEvent",
+    "payload_full_type": "Axlebolt.Bolt.Protobuf.OnStatsUpdatedQueueEvent",
+    "event_method": "onStatsUpdatedQueue",
+    "payload_proto_file": "player_stats_message.proto",
+    "payload_proto_package": "com.axlebolt.bolt.stats",
+    "payload_proto_full_name": "com.axlebolt.bolt.stats.OnStatsUpdatedQueueEvent"
+  },
+  {
+    "class_name": "IPlayerStatsRemoteEventListener",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008C6",
+    "method_name": "OnStatsUpdated",
+    "method_token": "0x06006065",
+    "old_method_id": 0,
+    "source_line": 145764,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -2160,11 +2186,11 @@
   {
     "class_name": "IReferralRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008CA",
+    "class_token": "0x020008C9",
     "method_name": "OnOnPlayerStateChangedEvent",
-    "method_token": "0x06006063",
+    "method_token": "0x0600606C",
     "old_method_id": 0,
-    "source_line": 145732,
+    "source_line": 145806,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -2186,11 +2212,11 @@
   {
     "class_name": "IRentMarketRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008CD",
+    "class_token": "0x020008CC",
     "method_name": "OnPlayerRequestOpened",
-    "method_token": "0x0600606A",
+    "method_token": "0x06006073",
     "old_method_id": 0,
-    "source_line": 145775,
+    "source_line": 145849,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -2212,11 +2238,11 @@
   {
     "class_name": "IRentMarketRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008CD",
+    "class_token": "0x020008CC",
     "method_name": "OnTradeUpdated",
-    "method_token": "0x0600606B",
+    "method_token": "0x06006074",
     "old_method_id": 0,
-    "source_line": 145779,
+    "source_line": 145853,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -2238,11 +2264,11 @@
   {
     "class_name": "IRentMarketRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008CD",
+    "class_token": "0x020008CC",
     "method_name": "OnPlayerRequestClosed",
-    "method_token": "0x0600606C",
+    "method_token": "0x06006075",
     "old_method_id": 0,
-    "source_line": 145783,
+    "source_line": 145857,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -2264,11 +2290,11 @@
   {
     "class_name": "IRentMarketRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008CD",
+    "class_token": "0x020008CC",
     "method_name": "OnTradeRequestClosed",
-    "method_token": "0x0600606D",
+    "method_token": "0x06006076",
     "old_method_id": 0,
-    "source_line": 145787,
+    "source_line": 145861,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -2290,11 +2316,11 @@
   {
     "class_name": "IRentMarketRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008CD",
+    "class_token": "0x020008CC",
     "method_name": "OnTradeRequestOpened",
-    "method_token": "0x0600606E",
+    "method_token": "0x06006077",
     "old_method_id": 0,
-    "source_line": 145791,
+    "source_line": 145865,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [
@@ -2316,11 +2342,11 @@
   {
     "class_name": "ISystemMessagesRemoteEventListener",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008D2",
+    "class_token": "0x020008D1",
     "method_name": "OnSystemMessageReceived",
-    "method_token": "0x0600607B",
+    "method_token": "0x06006084",
     "old_method_id": 0,
-    "source_line": 145864,
+    "source_line": 145938,
     "return_type": "void",
     "return_full_type": "void",
     "parameters": [

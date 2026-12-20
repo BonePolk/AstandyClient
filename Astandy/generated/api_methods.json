@@ -2,11 +2,11 @@
   {
     "class_name": "AccountLinkRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x0200086B",
+    "class_token": "0x0200086A",
     "method_name": "GetLinkedAuth",
-    "method_token": "0x06005ECA",
+    "method_token": "0x06005ED1",
     "old_method_id": 0,
-    "source_line": 143661,
+    "source_line": 143726,
     "return_type": "Task<GetLinkedAuthResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetLinkedAuthResponse>",
     "parameters": [
@@ -40,11 +40,11 @@
   {
     "class_name": "AchievementRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x0200086C",
+    "class_token": "0x0200086B",
     "method_name": "GetCurrentPlayerAchievements",
-    "method_token": "0x06005ECC",
+    "method_token": "0x06005ED3",
     "old_method_id": 0,
-    "source_line": 143675,
+    "source_line": 143740,
     "return_type": "Task<GetCurrentPlayerAchievementsResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetCurrentPlayerAchievementsResponse>",
     "parameters": [
@@ -78,11 +78,11 @@
   {
     "class_name": "AppGalleryInAppRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x0200086D",
+    "class_token": "0x0200086C",
     "method_name": "BuyInApp",
-    "method_token": "0x06005ECE",
+    "method_token": "0x06005ED5",
     "old_method_id": 0,
-    "source_line": 143689,
+    "source_line": 143754,
     "return_type": "Task<AppGalleryBuyInappResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.AppGalleryBuyInappResponse>",
     "parameters": [
@@ -116,11 +116,11 @@
   {
     "class_name": "AppleIdAuthRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x0200086E",
+    "class_token": "0x0200086D",
     "method_name": "UnLinkAuth",
-    "method_token": "0x06005ED0",
+    "method_token": "0x06005ED7",
     "old_method_id": 0,
-    "source_line": 143703,
+    "source_line": 143768,
     "return_type": "Task<AppleIdUnLinkAuthResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.AppleIdUnLinkAuthResponse>",
     "parameters": [
@@ -154,11 +154,11 @@
   {
     "class_name": "AppleIdAuthRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x0200086E",
+    "class_token": "0x0200086D",
     "method_name": "EncryptedAuth2",
-    "method_token": "0x06005ED1",
+    "method_token": "0x06005ED8",
     "old_method_id": 0,
-    "source_line": 143707,
+    "source_line": 143772,
     "return_type": "Task<AppleIdAuthResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.AppleIdAuthResponse>",
     "parameters": [
@@ -194,11 +194,11 @@
   {
     "class_name": "AppleIdAuthRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x0200086E",
+    "class_token": "0x0200086D",
     "method_name": "LinkAuth",
-    "method_token": "0x06005ED2",
+    "method_token": "0x06005ED9",
     "old_method_id": 0,
-    "source_line": 143711,
+    "source_line": 143776,
     "return_type": "Task<AppleIdLinkAuthResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.AppleIdLinkAuthResponse>",
     "parameters": [
@@ -232,11 +232,11 @@
   {
     "class_name": "AppStoreInAppRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x0200086F",
+    "class_token": "0x0200086E",
     "method_name": "BuyInApp",
-    "method_token": "0x06005ED4",
+    "method_token": "0x06005EDB",
     "old_method_id": 0,
-    "source_line": 143725,
+    "source_line": 143790,
     "return_type": "Task<AppStoreBuyInappResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.AppStoreBuyInappResponse>",
     "parameters": [
@@ -272,11 +272,11 @@
   {
     "class_name": "AvatarRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000870",
+    "class_token": "0x0200086F",
     "method_name": "GetAvatars",
-    "method_token": "0x06005ED6",
+    "method_token": "0x06005EDD",
     "old_method_id": 0,
-    "source_line": 143740,
+    "source_line": 143805,
     "return_type": "Task<GetAvatarsResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetAvatarsResponse>",
     "parameters": [
@@ -312,11 +312,11 @@
   {
     "class_name": "AvatarRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000870",
+    "class_token": "0x0200086F",
     "method_name": "GetDefaultAvatars",
-    "method_token": "0x06005ED7",
+    "method_token": "0x06005EDE",
     "old_method_id": 0,
-    "source_line": 143744,
+    "source_line": 143809,
     "return_type": "Task<GetDefaultAvatarsResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetDefaultAvatarsResponse>",
     "parameters": [
@@ -350,11 +350,11 @@
   {
     "class_name": "BoltIdAuthRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000871",
+    "class_token": "0x02000870",
     "method_name": "LinkAuth",
-    "method_token": "0x06005ED9",
+    "method_token": "0x06005EE0",
     "old_method_id": 0,
-    "source_line": 143758,
+    "source_line": 143823,
     "return_type": "Task<BoltIdLinkAuthResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.BoltIdLinkAuthResponse>",
     "parameters": [
@@ -388,11 +388,11 @@
   {
     "class_name": "BoltIdAuthRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000871",
+    "class_token": "0x02000870",
     "method_name": "UnLinkAuth",
-    "method_token": "0x06005EDA",
+    "method_token": "0x06005EE1",
     "old_method_id": 0,
-    "source_line": 143762,
+    "source_line": 143827,
     "return_type": "Task<BoltIdUnLinkAuthResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.BoltIdUnLinkAuthResponse>",
     "parameters": [
@@ -426,11 +426,11 @@
   {
     "class_name": "BoltIdAuthRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000871",
+    "class_token": "0x02000870",
     "method_name": "EncryptedAuth2",
-    "method_token": "0x06005EDB",
+    "method_token": "0x06005EE2",
     "old_method_id": 0,
-    "source_line": 143766,
+    "source_line": 143831,
     "return_type": "Task<BoltIdAuthResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.BoltIdAuthResponse>",
     "parameters": [
@@ -466,11 +466,11 @@
   {
     "class_name": "BoltRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000872",
+    "class_token": "0x02000871",
     "method_name": "Subscribe",
-    "method_token": "0x06005EDD",
+    "method_token": "0x06005EE4",
     "old_method_id": 0,
-    "source_line": 143780,
+    "source_line": 143845,
     "return_type": "Task<SubscribeResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.SubscribeResponse>",
     "parameters": [
@@ -506,11 +506,11 @@
   {
     "class_name": "BoltRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000872",
+    "class_token": "0x02000871",
     "method_name": "Unsubscribe",
-    "method_token": "0x06005EDE",
+    "method_token": "0x06005EE5",
     "old_method_id": 0,
-    "source_line": 143784,
+    "source_line": 143849,
     "return_type": "Task<UnsubscribeResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.UnsubscribeResponse>",
     "parameters": [
@@ -546,11 +546,11 @@
   {
     "class_name": "ChatRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000873",
+    "class_token": "0x02000872",
     "method_name": "DeleteFriendMsgs",
-    "method_token": "0x06005EE0",
+    "method_token": "0x06005EE7",
     "old_method_id": 0,
-    "source_line": 143799,
+    "source_line": 143864,
     "return_type": "Task<DeleteFriendMsgsResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.DeleteFriendMsgsResponse>",
     "parameters": [
@@ -586,11 +586,11 @@
   {
     "class_name": "ChatRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000873",
+    "class_token": "0x02000872",
     "method_name": "GetChatUser",
-    "method_token": "0x06005EE1",
+    "method_token": "0x06005EE8",
     "old_method_id": 0,
-    "source_line": 143803,
+    "source_line": 143868,
     "return_type": "Task<GetChatUserResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetChatUserResponse>",
     "parameters": [
@@ -624,11 +624,11 @@
   {
     "class_name": "ChatRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000873",
+    "class_token": "0x02000872",
     "method_name": "GetChatUsersLite",
-    "method_token": "0x06005EE2",
+    "method_token": "0x06005EE9",
     "old_method_id": 0,
-    "source_line": 143807,
+    "source_line": 143872,
     "return_type": "Task<GetChatUsersLiteResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetChatUsersLiteResponse>",
     "parameters": [
@@ -662,11 +662,11 @@
   {
     "class_name": "ChatRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000873",
+    "class_token": "0x02000872",
     "method_name": "ReadFriendMsgs",
-    "method_token": "0x06005EE3",
+    "method_token": "0x06005EEA",
     "old_method_id": 0,
-    "source_line": 143811,
+    "source_line": 143876,
     "return_type": "Task<ReadFriendMsgsResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.ReadFriendMsgsResponse>",
     "parameters": [
@@ -702,11 +702,11 @@
   {
     "class_name": "ChatRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000873",
+    "class_token": "0x02000872",
     "method_name": "GetFriendMsgs",
-    "method_token": "0x06005EE4",
+    "method_token": "0x06005EEB",
     "old_method_id": 0,
-    "source_line": 143815,
+    "source_line": 143880,
     "return_type": "Task<GetFriendMsgsByOffsetResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetFriendMsgsByOffsetResponse>",
     "parameters": [
@@ -742,11 +742,11 @@
   {
     "class_name": "ChatRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000873",
+    "class_token": "0x02000872",
     "method_name": "SendFriendMsg",
-    "method_token": "0x06005EE5",
+    "method_token": "0x06005EEC",
     "old_method_id": 0,
-    "source_line": 143819,
+    "source_line": 143884,
     "return_type": "Task<SendFriendMsgResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.SendFriendMsgResponse>",
     "parameters": [
@@ -782,11 +782,11 @@
   {
     "class_name": "ClanMessagesRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000874",
+    "class_token": "0x02000873",
     "method_name": "GetClanLogMessages",
-    "method_token": "0x06005EE7",
+    "method_token": "0x06005EEE",
     "old_method_id": 0,
-    "source_line": 143834,
+    "source_line": 143899,
     "return_type": "Task<GetClanLogMessagesResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetClanLogMessagesResponse>",
     "parameters": [
@@ -822,11 +822,11 @@
   {
     "class_name": "ClanMessagesRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000874",
+    "class_token": "0x02000873",
     "method_name": "ReadClanLogMessages",
-    "method_token": "0x06005EE8",
+    "method_token": "0x06005EEF",
     "old_method_id": 0,
-    "source_line": 143838,
+    "source_line": 143903,
     "return_type": "Task<ReadClanLogMessagesResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.ReadClanLogMessagesResponse>",
     "parameters": [
@@ -862,11 +862,11 @@
   {
     "class_name": "ClanMessagesRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000874",
+    "class_token": "0x02000873",
     "method_name": "GetClanChatMessages",
-    "method_token": "0x06005EE9",
+    "method_token": "0x06005EF0",
     "old_method_id": 0,
-    "source_line": 143842,
+    "source_line": 143907,
     "return_type": "Task<GetClanChatMessagesResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetClanChatMessagesResponse>",
     "parameters": [
@@ -902,11 +902,11 @@
   {
     "class_name": "ClanMessagesRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000874",
+    "class_token": "0x02000873",
     "method_name": "SendClanChatMessage",
-    "method_token": "0x06005EEA",
+    "method_token": "0x06005EF1",
     "old_method_id": 0,
-    "source_line": 143846,
+    "source_line": 143911,
     "return_type": "Task<SendClanChatMessageResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.SendClanChatMessageResponse>",
     "parameters": [
@@ -942,11 +942,11 @@
   {
     "class_name": "ClanMessagesRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000874",
+    "class_token": "0x02000873",
     "method_name": "GetUnreadLogMessagesCount",
-    "method_token": "0x06005EEB",
+    "method_token": "0x06005EF2",
     "old_method_id": 0,
-    "source_line": 143850,
+    "source_line": 143915,
     "return_type": "Task<GetUnreadLogMessagesCountResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetUnreadLogMessagesCountResponse>",
     "parameters": [
@@ -982,11 +982,11 @@
   {
     "class_name": "ClanMessagesRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000874",
+    "class_token": "0x02000873",
     "method_name": "ReadClanChatMessages",
-    "method_token": "0x06005EEC",
+    "method_token": "0x06005EF3",
     "old_method_id": 0,
-    "source_line": 143854,
+    "source_line": 143919,
     "return_type": "Task<ReadClanChatMessagesResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.ReadClanChatMessagesResponse>",
     "parameters": [
@@ -1022,11 +1022,11 @@
   {
     "class_name": "ClanMessagesRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000874",
+    "class_token": "0x02000873",
     "method_name": "GetUnreadChatMessagesCount",
-    "method_token": "0x06005EED",
+    "method_token": "0x06005EF4",
     "old_method_id": 0,
-    "source_line": 143858,
+    "source_line": 143923,
     "return_type": "Task<GetUnreadChatMessagesCountResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetUnreadChatMessagesCountResponse>",
     "parameters": [
@@ -1062,11 +1062,11 @@
   {
     "class_name": "ClanRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000875",
+    "class_token": "0x02000874",
     "method_name": "GetRoles",
-    "method_token": "0x06005EEF",
+    "method_token": "0x06005EF6",
     "old_method_id": 0,
-    "source_line": 143873,
+    "source_line": 143938,
     "return_type": "Task<GetRolesResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetRolesResponse>",
     "parameters": [
@@ -1102,11 +1102,11 @@
   {
     "class_name": "ClanRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000875",
+    "class_token": "0x02000874",
     "method_name": "GetClanMembers",
-    "method_token": "0x06005EF0",
+    "method_token": "0x06005EF7",
     "old_method_id": 0,
-    "source_line": 143877,
+    "source_line": 143942,
     "return_type": "Task<GetClanMembersResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetClanMembersResponse>",
     "parameters": [
@@ -1142,11 +1142,11 @@
   {
     "class_name": "ClanRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000875",
+    "class_token": "0x02000874",
     "method_name": "RequestToJoinClan",
-    "method_token": "0x06005EF1",
+    "method_token": "0x06005EF8",
     "old_method_id": 0,
-    "source_line": 143881,
+    "source_line": 143946,
     "return_type": "Task<RequestToJoinClanResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.RequestToJoinClanResponse>",
     "parameters": [
@@ -1182,11 +1182,11 @@
   {
     "class_name": "ClanRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000875",
+    "class_token": "0x02000874",
     "method_name": "GetClanUnreadInviteRequestsCount",
-    "method_token": "0x06005EF2",
+    "method_token": "0x06005EF9",
     "old_method_id": 0,
-    "source_line": 143885,
+    "source_line": 143950,
     "return_type": "Task<GetClanClosedInviteRequestsCountResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetClanClosedInviteRequestsCountResponse>",
     "parameters": [
@@ -1222,11 +1222,11 @@
   {
     "class_name": "ClanRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000875",
+    "class_token": "0x02000874",
     "method_name": "DeclineJoinRequest",
-    "method_token": "0x06005EF3",
+    "method_token": "0x06005EFA",
     "old_method_id": 0,
-    "source_line": 143889,
+    "source_line": 143954,
     "return_type": "Task<DeclineJoinRequestResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.DeclineJoinRequestResponse>",
     "parameters": [
@@ -1262,11 +1262,11 @@
   {
     "class_name": "ClanRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000875",
+    "class_token": "0x02000874",
     "method_name": "GetClanByTag",
-    "method_token": "0x06005EF4",
+    "method_token": "0x06005EFB",
     "old_method_id": 0,
-    "source_line": 143893,
+    "source_line": 143958,
     "return_type": "Task<GetClanByTagResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetClanByTagResponse>",
     "parameters": [
@@ -1300,11 +1300,11 @@
   {
     "class_name": "ClanRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000875",
+    "class_token": "0x02000874",
     "method_name": "RenameClan",
-    "method_token": "0x06005EF5",
+    "method_token": "0x06005EFC",
     "old_method_id": 0,
-    "source_line": 143897,
+    "source_line": 143962,
     "return_type": "Task<RenameClanResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.RenameClanResponse>",
     "parameters": [
@@ -1340,11 +1340,11 @@
   {
     "class_name": "ClanRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000875",
+    "class_token": "0x02000874",
     "method_name": "GetClanJoinRequestsCount",
-    "method_token": "0x06005EF6",
+    "method_token": "0x06005EFD",
     "old_method_id": 0,
-    "source_line": 143901,
+    "source_line": 143966,
     "return_type": "Task<GetClanJoinRequestsCountResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetClanJoinRequestsCountResponse>",
     "parameters": [
@@ -1380,11 +1380,11 @@
   {
     "class_name": "ClanRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000875",
+    "class_token": "0x02000874",
     "method_name": "CreateClan",
-    "method_token": "0x06005EF7",
+    "method_token": "0x06005EFE",
     "old_method_id": 0,
-    "source_line": 143905,
+    "source_line": 143970,
     "return_type": "Task<CreateClanResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.CreateClanResponse>",
     "parameters": [
@@ -1420,11 +1420,11 @@
   {
     "class_name": "ClanRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000875",
+    "class_token": "0x02000874",
     "method_name": "SetClanAvatar",
-    "method_token": "0x06005EF8",
+    "method_token": "0x06005EFF",
     "old_method_id": 0,
-    "source_line": 143910,
+    "source_line": 143975,
     "return_type": "Task<SetClanAvatarResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.SetClanAvatarResponse>",
     "parameters": [
@@ -1460,11 +1460,11 @@
   {
     "class_name": "ClanRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000875",
+    "class_token": "0x02000874",
     "method_name": "GetClanMembersByClanId",
-    "method_token": "0x06005EF9",
+    "method_token": "0x06005F00",
     "old_method_id": 0,
-    "source_line": 143914,
+    "source_line": 143979,
     "return_type": "Task<GetClanMembersByIdResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetClanMembersByIdResponse>",
     "parameters": [
@@ -1500,11 +1500,11 @@
   {
     "class_name": "ClanRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000875",
+    "class_token": "0x02000874",
     "method_name": "GetClanSettings",
-    "method_token": "0x06005EFA",
+    "method_token": "0x06005F01",
     "old_method_id": 0,
-    "source_line": 143918,
+    "source_line": 143983,
     "return_type": "Task<GetClanSettingsResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetClanSettingsResponse>",
     "parameters": [
@@ -1540,11 +1540,11 @@
   {
     "class_name": "ClanRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000875",
+    "class_token": "0x02000874",
     "method_name": "GetPlayerInviteRequests",
-    "method_token": "0x06005EFB",
+    "method_token": "0x06005F02",
     "old_method_id": 0,
-    "source_line": 143922,
+    "source_line": 143987,
     "return_type": "Task<GetPlayerInviteRequestsResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetPlayerInviteRequestsResponse>",
     "parameters": [
@@ -1580,11 +1580,11 @@
   {
     "class_name": "ClanRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000875",
+    "class_token": "0x02000874",
     "method_name": "DeclineInviteRequest",
-    "method_token": "0x06005EFC",
+    "method_token": "0x06005F03",
     "old_method_id": 0,
-    "source_line": 143926,
+    "source_line": 143991,
     "return_type": "Task<DeclineInviteRequestResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.DeclineInviteRequestResponse>",
     "parameters": [
@@ -1620,11 +1620,11 @@
   {
     "class_name": "ClanRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000875",
+    "class_token": "0x02000874",
     "method_name": "AssignRoleToMember",
-    "method_token": "0x06005EFD",
+    "method_token": "0x06005F04",
     "old_method_id": 0,
-    "source_line": 143930,
+    "source_line": 143995,
     "return_type": "Task<AssignRoleToMemberResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.AssignRoleToMemberResponse>",
     "parameters": [
@@ -1660,11 +1660,11 @@
   {
     "class_name": "ClanRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000875",
+    "class_token": "0x02000874",
     "method_name": "DeleteClosedInviteRequest",
-    "method_token": "0x06005EFE",
+    "method_token": "0x06005F05",
     "old_method_id": 0,
-    "source_line": 143934,
+    "source_line": 143999,
     "return_type": "Task<DeleteClosedInviteRequestResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.DeleteClosedInviteRequestResponse>",
     "parameters": [
@@ -1700,11 +1700,11 @@
   {
     "class_name": "ClanRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000875",
+    "class_token": "0x02000874",
     "method_name": "DeleteClosedJoinRequest",
-    "method_token": "0x06005EFF",
+    "method_token": "0x06005F06",
     "old_method_id": 0,
-    "source_line": 143938,
+    "source_line": 144003,
     "return_type": "Task<DeleteClosedJoinRequestResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.DeleteClosedJoinRequestResponse>",
     "parameters": [
@@ -1740,11 +1740,11 @@
   {
     "class_name": "ClanRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000875",
+    "class_token": "0x02000874",
     "method_name": "GetPlayerUnreadJoinRequestsCount",
-    "method_token": "0x06005F00",
+    "method_token": "0x06005F07",
     "old_method_id": 0,
-    "source_line": 143942,
+    "source_line": 144007,
     "return_type": "Task<GetPlayerClosedJoinRequestsCountResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetPlayerClosedJoinRequestsCountResponse>",
     "parameters": [
@@ -1780,11 +1780,11 @@
   {
     "class_name": "ClanRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000875",
+    "class_token": "0x02000874",
     "method_name": "GetClanInviteRequests",
-    "method_token": "0x06005F01",
+    "method_token": "0x06005F08",
     "old_method_id": 0,
-    "source_line": 143946,
+    "source_line": 144011,
     "return_type": "Task<GetClanInviteRequestsResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetClanInviteRequestsResponse>",
     "parameters": [
@@ -1820,11 +1820,11 @@
   {
     "class_name": "ClanRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000875",
+    "class_token": "0x02000874",
     "method_name": "GetClanById",
-    "method_token": "0x06005F02",
+    "method_token": "0x06005F09",
     "old_method_id": 0,
-    "source_line": 143950,
+    "source_line": 144015,
     "return_type": "Task<GetClanByIdResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetClanByIdResponse>",
     "parameters": [
@@ -1860,11 +1860,11 @@
   {
     "class_name": "ClanRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000875",
+    "class_token": "0x02000874",
     "method_name": "GetClanJoinRequests",
-    "method_token": "0x06005F03",
+    "method_token": "0x06005F0A",
     "old_method_id": 0,
-    "source_line": 143954,
+    "source_line": 144019,
     "return_type": "Task<GetClanJoinRequestsResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetClanJoinRequestsResponse>",
     "parameters": [
@@ -1900,11 +1900,11 @@
   {
     "class_name": "ClanRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000875",
+    "class_token": "0x02000874",
     "method_name": "GetRecommendedClans",
-    "method_token": "0x06005F04",
+    "method_token": "0x06005F0B",
     "old_method_id": 0,
-    "source_line": 143958,
+    "source_line": 144023,
     "return_type": "Task<GetRecommendedClansResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetRecommendedClansResponse>",
     "parameters": [
@@ -1940,11 +1940,11 @@
   {
     "class_name": "ClanRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000875",
+    "class_token": "0x02000874",
     "method_name": "ChangeClanType",
-    "method_token": "0x06005F05",
+    "method_token": "0x06005F0C",
     "old_method_id": 0,
-    "source_line": 143962,
+    "source_line": 144027,
     "return_type": "Task<ChangeClanTypeResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.ChangeClanTypeResponse>",
     "parameters": [
@@ -1980,11 +1980,11 @@
   {
     "class_name": "ClanRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000875",
+    "class_token": "0x02000874",
     "method_name": "ValidateClanTag",
-    "method_token": "0x06005F06",
+    "method_token": "0x06005F0D",
     "old_method_id": 0,
-    "source_line": 143966,
+    "source_line": 144031,
     "return_type": "Task<ValidateClanTagResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.ValidateClanTagResponse>",
     "parameters": [
@@ -2020,11 +2020,11 @@
   {
     "class_name": "ClanRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000875",
+    "class_token": "0x02000874",
     "method_name": "IncreaseMaxMembersCount",
-    "method_token": "0x06005F07",
+    "method_token": "0x06005F0E",
     "old_method_id": 0,
-    "source_line": 143970,
+    "source_line": 144035,
     "return_type": "Task<IncreaseMaxMembersCountResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.IncreaseMaxMembersCountResponse>",
     "parameters": [
@@ -2060,11 +2060,11 @@
   {
     "class_name": "ClanRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000875",
+    "class_token": "0x02000874",
     "method_name": "AssignLeaderRole",
-    "method_token": "0x06005F08",
+    "method_token": "0x06005F0F",
     "old_method_id": 0,
-    "source_line": 143974,
+    "source_line": 144039,
     "return_type": "Task<AssignLeaderRoleResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.AssignLeaderRoleResponse>",
     "parameters": [
@@ -2100,11 +2100,11 @@
   {
     "class_name": "ClanRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000875",
+    "class_token": "0x02000874",
     "method_name": "LeaveClan",
-    "method_token": "0x06005F09",
+    "method_token": "0x06005F10",
     "old_method_id": 0,
-    "source_line": 143978,
+    "source_line": 144043,
     "return_type": "Task<LeaveClanResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.LeaveClanResponse>",
     "parameters": [
@@ -2140,11 +2140,11 @@
   {
     "class_name": "ClanRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000875",
+    "class_token": "0x02000874",
     "method_name": "KickMember",
-    "method_token": "0x06005F0A",
+    "method_token": "0x06005F11",
     "old_method_id": 0,
-    "source_line": 143982,
+    "source_line": 144047,
     "return_type": "Task<KickMemberResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.KickMemberResponse>",
     "parameters": [
@@ -2180,11 +2180,11 @@
   {
     "class_name": "ClanRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000875",
+    "class_token": "0x02000874",
     "method_name": "GetClan",
-    "method_token": "0x06005F0B",
+    "method_token": "0x06005F12",
     "old_method_id": 0,
-    "source_line": 143986,
+    "source_line": 144051,
     "return_type": "Task<GetClanResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetClanResponse>",
     "parameters": [
@@ -2220,11 +2220,11 @@
   {
     "class_name": "ClanRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000875",
+    "class_token": "0x02000874",
     "method_name": "FindClan",
-    "method_token": "0x06005F0C",
+    "method_token": "0x06005F13",
     "old_method_id": 0,
-    "source_line": 143990,
+    "source_line": 144055,
     "return_type": "Task<FindClanResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.FindClanResponse>",
     "parameters": [
@@ -2260,11 +2260,11 @@
   {
     "class_name": "ClanRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000875",
+    "class_token": "0x02000874",
     "method_name": "CancelInviteRequest",
-    "method_token": "0x06005F0D",
+    "method_token": "0x06005F14",
     "old_method_id": 0,
-    "source_line": 143994,
+    "source_line": 144059,
     "return_type": "Task<CancelInviteRequestResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.CancelInviteRequestResponse>",
     "parameters": [
@@ -2300,11 +2300,11 @@
   {
     "class_name": "ClanRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000875",
+    "class_token": "0x02000874",
     "method_name": "InviteToClan",
-    "method_token": "0x06005F0E",
+    "method_token": "0x06005F15",
     "old_method_id": 0,
-    "source_line": 143998,
+    "source_line": 144063,
     "return_type": "Task<InviteToClanResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.InviteToClanResponse>",
     "parameters": [
@@ -2340,11 +2340,11 @@
   {
     "class_name": "ClanRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000875",
+    "class_token": "0x02000874",
     "method_name": "GetPlayerInviteRequestsCount",
-    "method_token": "0x06005F0F",
+    "method_token": "0x06005F16",
     "old_method_id": 0,
-    "source_line": 144002,
+    "source_line": 144067,
     "return_type": "Task<GetPlayerInviteRequestsCountResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetPlayerInviteRequestsCountResponse>",
     "parameters": [
@@ -2380,11 +2380,11 @@
   {
     "class_name": "ClanRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000875",
+    "class_token": "0x02000874",
     "method_name": "ValidateClanName",
-    "method_token": "0x06005F10",
+    "method_token": "0x06005F17",
     "old_method_id": 0,
-    "source_line": 144006,
+    "source_line": 144071,
     "return_type": "Task<ValidateClanNameResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.ValidateClanNameResponse>",
     "parameters": [
@@ -2420,11 +2420,11 @@
   {
     "class_name": "ClanRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000875",
+    "class_token": "0x02000874",
     "method_name": "GetPlayerJoinRequests",
-    "method_token": "0x06005F11",
+    "method_token": "0x06005F18",
     "old_method_id": 0,
-    "source_line": 144010,
+    "source_line": 144075,
     "return_type": "Task<GetPlayerJoinRequestsResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetPlayerJoinRequestsResponse>",
     "parameters": [
@@ -2460,11 +2460,11 @@
   {
     "class_name": "ClanRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000875",
+    "class_token": "0x02000874",
     "method_name": "CancelJoinRequest",
-    "method_token": "0x06005F12",
+    "method_token": "0x06005F19",
     "old_method_id": 0,
-    "source_line": 144014,
+    "source_line": 144079,
     "return_type": "Task<CancelJoinRequestResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.CancelJoinRequestResponse>",
     "parameters": [
@@ -2500,11 +2500,11 @@
   {
     "class_name": "ClanStatsRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000876",
+    "class_token": "0x02000875",
     "method_name": "GetCurrentClanStats",
-    "method_token": "0x06005F14",
+    "method_token": "0x06005F1B",
     "old_method_id": 0,
-    "source_line": 144028,
+    "source_line": 144093,
     "return_type": "Task<GetCurrentClanStatsResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetCurrentClanStatsResponse>",
     "parameters": [
@@ -2536,13 +2536,51 @@
     "aliases": []
   },
   {
+    "class_name": "CloudCodeRemoteService",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x02000876",
+    "method_name": "Run",
+    "method_token": "0x06005F1D",
+    "old_method_id": 0,
+    "source_line": 144107,
+    "return_type": "Task<RunScriptResponse>",
+    "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.RunScriptResponse>",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "RunScriptRequest",
+        "full_type": "Axlebolt.Bolt.Protobuf.RunScriptRequest"
+      },
+      {
+        "name": "p",
+        "type": "CancellationToken",
+        "full_type": "System.Threading.CancellationToken"
+      }
+    ],
+    "service": "CloudCodeRemoteService",
+    "rpc_code": 777,
+    "encrypted": null,
+    "request_type": "RunScriptRequest",
+    "request_full_type": "Axlebolt.Bolt.Protobuf.RunScriptRequest",
+    "response_type": "RunScriptResponse",
+    "response_full_type": "Axlebolt.Bolt.Protobuf.RunScriptResponse",
+    "rpc_method": "run",
+    "request_proto_file": "cloud_code_message.proto",
+    "request_proto_package": "com.axlebolt.bolt",
+    "request_proto_full_name": "com.axlebolt.bolt.RunScriptRequest",
+    "response_proto_file": "cloud_code_message.proto",
+    "response_proto_package": "com.axlebolt.bolt",
+    "response_proto_full_name": "com.axlebolt.bolt.RunScriptResponse",
+    "aliases": []
+  },
+  {
     "class_name": "ContentCreatorRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000878",
+    "class_token": "0x02000877",
     "method_name": "UnsubscribeCreator",
-    "method_token": "0x06005F17",
+    "method_token": "0x06005F1F",
     "old_method_id": 0,
-    "source_line": 144053,
+    "source_line": 144122,
     "return_type": "Task<UnsubscribeCreatorResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.UnsubscribeCreatorResponse>",
     "parameters": [
@@ -2576,11 +2614,11 @@
   {
     "class_name": "ContentCreatorRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000878",
+    "class_token": "0x02000877",
     "method_name": "FindCreatorSubscription",
-    "method_token": "0x06005F18",
+    "method_token": "0x06005F20",
     "old_method_id": 0,
-    "source_line": 144057,
+    "source_line": 144126,
     "return_type": "Task<GetSubscribedCreatorResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetSubscribedCreatorResponse>",
     "parameters": [
@@ -2614,11 +2652,11 @@
   {
     "class_name": "ContentCreatorRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000878",
+    "class_token": "0x02000877",
     "method_name": "SubscribeCreator",
-    "method_token": "0x06005F19",
+    "method_token": "0x06005F21",
     "old_method_id": 0,
-    "source_line": 144061,
+    "source_line": 144130,
     "return_type": "Task<SubscribeCreatorResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.SubscribeCreatorResponse>",
     "parameters": [
@@ -2652,11 +2690,11 @@
   {
     "class_name": "DlcDefinitionRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x0200087A",
+    "class_token": "0x02000879",
     "method_name": "GetAllPreviewDlc",
-    "method_token": "0x06005F1C",
+    "method_token": "0x06005F24",
     "old_method_id": 0,
-    "source_line": 144085,
+    "source_line": 144154,
     "return_type": "Task<DlcResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.DlcResponse>",
     "parameters": [
@@ -2690,11 +2728,11 @@
   {
     "class_name": "DlcDefinitionRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x0200087A",
+    "class_token": "0x02000879",
     "method_name": "GetAllReleasedDlc",
-    "method_token": "0x06005F1D",
+    "method_token": "0x06005F25",
     "old_method_id": 0,
-    "source_line": 144089,
+    "source_line": 144158,
     "return_type": "Task<DlcResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.DlcResponse>",
     "parameters": [
@@ -2728,11 +2766,11 @@
   {
     "class_name": "FacebookAuthRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x0200087B",
+    "class_token": "0x0200087A",
     "method_name": "EncryptedAuth2",
-    "method_token": "0x06005F1F",
+    "method_token": "0x06005F27",
     "old_method_id": 0,
-    "source_line": 144103,
+    "source_line": 144172,
     "return_type": "Task<FacebookAuthResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.FacebookAuthResponse>",
     "parameters": [
@@ -2768,11 +2806,11 @@
   {
     "class_name": "FacebookAuthRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x0200087B",
+    "class_token": "0x0200087A",
     "method_name": "LinkAuth",
-    "method_token": "0x06005F20",
+    "method_token": "0x06005F28",
     "old_method_id": 0,
-    "source_line": 144107,
+    "source_line": 144176,
     "return_type": "Task<FacebookLinkAuthResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.FacebookLinkAuthResponse>",
     "parameters": [
@@ -2806,11 +2844,11 @@
   {
     "class_name": "FacebookAuthRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x0200087B",
+    "class_token": "0x0200087A",
     "method_name": "UnLinkAuth",
-    "method_token": "0x06005F21",
+    "method_token": "0x06005F29",
     "old_method_id": 0,
-    "source_line": 144111,
+    "source_line": 144180,
     "return_type": "Task<FacebookUnLinkAuthResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.FacebookUnLinkAuthResponse>",
     "parameters": [
@@ -2844,11 +2882,11 @@
   {
     "class_name": "FriendsRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x0200087C",
+    "class_token": "0x0200087B",
     "method_name": "BlockFriend",
-    "method_token": "0x06005F23",
+    "method_token": "0x06005F2B",
     "old_method_id": 0,
-    "source_line": 144125,
+    "source_line": 144194,
     "return_type": "Task<BlockFriendResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.BlockFriendResponse>",
     "parameters": [
@@ -2884,11 +2922,11 @@
   {
     "class_name": "FriendsRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x0200087C",
+    "class_token": "0x0200087B",
     "method_name": "SendFriendRequest",
-    "method_token": "0x06005F24",
+    "method_token": "0x06005F2C",
     "old_method_id": 0,
-    "source_line": 144129,
+    "source_line": 144198,
     "return_type": "Task<SendFriendRequestResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.SendFriendRequestResponse>",
     "parameters": [
@@ -2924,11 +2962,11 @@
   {
     "class_name": "FriendsRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x0200087C",
+    "class_token": "0x0200087B",
     "method_name": "RemoveFriend",
-    "method_token": "0x06005F25",
+    "method_token": "0x06005F2D",
     "old_method_id": 0,
-    "source_line": 144133,
+    "source_line": 144202,
     "return_type": "Task<RemoveFriendResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.RemoveFriendResponse>",
     "parameters": [
@@ -2964,11 +3002,11 @@
   {
     "class_name": "FriendsRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x0200087C",
+    "class_token": "0x0200087B",
     "method_name": "IgnoreAllFriendRequests",
-    "method_token": "0x06005F26",
+    "method_token": "0x06005F2E",
     "old_method_id": 0,
-    "source_line": 144137,
+    "source_line": 144206,
     "return_type": "Task<IgnoreAllFriendRequestsResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.IgnoreAllFriendRequestsResponse>",
     "parameters": [
@@ -3002,11 +3040,11 @@
   {
     "class_name": "FriendsRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x0200087C",
+    "class_token": "0x0200087B",
     "method_name": "GetPlayerFriend",
-    "method_token": "0x06005F27",
+    "method_token": "0x06005F2F",
     "old_method_id": 0,
-    "source_line": 144141,
+    "source_line": 144210,
     "return_type": "Task<GetPlayerFriendByIdResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetPlayerFriendByIdResponse>",
     "parameters": [
@@ -3042,11 +3080,11 @@
   {
     "class_name": "FriendsRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x0200087C",
+    "class_token": "0x0200087B",
     "method_name": "GetPlayerFriendsIds",
-    "method_token": "0x06005F28",
+    "method_token": "0x06005F30",
     "old_method_id": 0,
-    "source_line": 144146,
+    "source_line": 144215,
     "return_type": "Task<GetPlayerFriendsIdsResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetPlayerFriendsIdsResponse>",
     "parameters": [
@@ -3082,11 +3120,11 @@
   {
     "class_name": "FriendsRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x0200087C",
+    "class_token": "0x0200087B",
     "method_name": "AcceptFriendRequest",
-    "method_token": "0x06005F29",
+    "method_token": "0x06005F31",
     "old_method_id": 0,
-    "source_line": 144150,
+    "source_line": 144219,
     "return_type": "Task<AcceptFriendRequestResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.AcceptFriendRequestResponse>",
     "parameters": [
@@ -3122,11 +3160,11 @@
   {
     "class_name": "FriendsRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x0200087C",
+    "class_token": "0x0200087B",
     "method_name": "UnblockFriend",
-    "method_token": "0x06005F2A",
+    "method_token": "0x06005F32",
     "old_method_id": 0,
-    "source_line": 144154,
+    "source_line": 144223,
     "return_type": "Task<UnblockFriendResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.UnblockFriendResponse>",
     "parameters": [
@@ -3162,11 +3200,11 @@
   {
     "class_name": "FriendsRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x0200087C",
+    "class_token": "0x0200087B",
     "method_name": "SearchPlayers",
-    "method_token": "0x06005F2B",
+    "method_token": "0x06005F33",
     "old_method_id": 0,
-    "source_line": 144158,
+    "source_line": 144227,
     "return_type": "Task<SearchPlayersResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.SearchPlayersResponse>",
     "parameters": [
@@ -3202,11 +3240,11 @@
   {
     "class_name": "FriendsRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x0200087C",
+    "class_token": "0x0200087B",
     "method_name": "GetPlayerFriends",
-    "method_token": "0x06005F2C",
+    "method_token": "0x06005F34",
     "old_method_id": 0,
-    "source_line": 144163,
+    "source_line": 144232,
     "return_type": "Task<GetPlayerFriendsResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetPlayerFriendsResponse>",
     "parameters": [
@@ -3242,11 +3280,11 @@
   {
     "class_name": "FriendsRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x0200087C",
+    "class_token": "0x0200087B",
     "method_name": "RevokeFriendRequest",
-    "method_token": "0x06005F2D",
+    "method_token": "0x06005F35",
     "old_method_id": 0,
-    "source_line": 144167,
+    "source_line": 144236,
     "return_type": "Task<RevokeFriendRequestResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.RevokeFriendRequestResponse>",
     "parameters": [
@@ -3282,11 +3320,11 @@
   {
     "class_name": "FriendsRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x0200087C",
+    "class_token": "0x0200087B",
     "method_name": "IgnoreFriendRequest",
-    "method_token": "0x06005F2E",
+    "method_token": "0x06005F36",
     "old_method_id": 0,
-    "source_line": 144171,
+    "source_line": 144240,
     "return_type": "Task<IgnoreFriendRequestResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.IgnoreFriendRequestResponse>",
     "parameters": [
@@ -3322,11 +3360,11 @@
   {
     "class_name": "GameAnnouncementRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x0200087D",
+    "class_token": "0x0200087C",
     "method_name": "GetAllAnnouncements",
-    "method_token": "0x06005F30",
+    "method_token": "0x06005F38",
     "old_method_id": 0,
-    "source_line": 144185,
+    "source_line": 144254,
     "return_type": "Task<GetAllGameAnnouncementsResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetAllGameAnnouncementsResponse>",
     "parameters": [
@@ -3360,11 +3398,11 @@
   {
     "class_name": "GameCenterAuthRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x0200087E",
+    "class_token": "0x0200087D",
     "method_name": "EncryptedAuth2",
-    "method_token": "0x06005F32",
+    "method_token": "0x06005F3A",
     "old_method_id": 0,
-    "source_line": 144199,
+    "source_line": 144268,
     "return_type": "Task<GameCenterAuthResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GameCenterAuthResponse>",
     "parameters": [
@@ -3400,11 +3438,11 @@
   {
     "class_name": "GameCenterAuthRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x0200087E",
+    "class_token": "0x0200087D",
     "method_name": "UnLinkAuth",
-    "method_token": "0x06005F33",
+    "method_token": "0x06005F3B",
     "old_method_id": 0,
-    "source_line": 144203,
+    "source_line": 144272,
     "return_type": "Task<GameCenterUnLinkAuthResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GameCenterUnLinkAuthResponse>",
     "parameters": [
@@ -3438,11 +3476,11 @@
   {
     "class_name": "GameCenterAuthRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x0200087E",
+    "class_token": "0x0200087D",
     "method_name": "LinkAuth",
-    "method_token": "0x06005F34",
+    "method_token": "0x06005F3C",
     "old_method_id": 0,
-    "source_line": 144207,
+    "source_line": 144276,
     "return_type": "Task<GameCenterLinkAuthResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GameCenterLinkAuthResponse>",
     "parameters": [
@@ -3476,11 +3514,11 @@
   {
     "class_name": "GameEventRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x0200087F",
+    "class_token": "0x0200087E",
     "method_name": "GetCachedPlayerGameEvents",
-    "method_token": "0x06005F36",
+    "method_token": "0x06005F3E",
     "old_method_id": 0,
-    "source_line": 144222,
+    "source_line": 144291,
     "return_type": "Task<GetCachedPlayerGameEventsResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetCachedPlayerGameEventsResponse>",
     "parameters": [
@@ -3514,11 +3552,11 @@
   {
     "class_name": "GameEventRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x0200087F",
+    "class_token": "0x0200087E",
     "method_name": "SetChallengeProgress",
-    "method_token": "0x06005F37",
+    "method_token": "0x06005F3F",
     "old_method_id": 0,
-    "source_line": 144226,
+    "source_line": 144295,
     "return_type": "Task<ProgressChallengeResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.ProgressChallengeResponse>",
     "parameters": [
@@ -3554,11 +3592,11 @@
   {
     "class_name": "GameEventRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x0200087F",
+    "class_token": "0x0200087E",
     "method_name": "ClaimAllRewardsOfSpecificPasses",
-    "method_token": "0x06005F38",
+    "method_token": "0x06005F40",
     "old_method_id": 0,
-    "source_line": 144230,
+    "source_line": 144299,
     "return_type": "Task<ClaimRewardsResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.ClaimRewardsResponse>",
     "parameters": [
@@ -3592,11 +3630,11 @@
   {
     "class_name": "GameEventRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x0200087F",
+    "class_token": "0x0200087E",
     "method_name": "ClaimSpecificLevelReward",
-    "method_token": "0x06005F39",
+    "method_token": "0x06005F41",
     "old_method_id": 0,
-    "source_line": 144234,
+    "source_line": 144303,
     "return_type": "Task<ClaimRewardsResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.ClaimRewardsResponse>",
     "parameters": [
@@ -3630,11 +3668,11 @@
   {
     "class_name": "GameEventRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x0200087F",
+    "class_token": "0x0200087E",
     "method_name": "GetPlayerGameEventsProgresses",
-    "method_token": "0x06005F3A",
+    "method_token": "0x06005F42",
     "old_method_id": 0,
-    "source_line": 144238,
+    "source_line": 144307,
     "return_type": "Task<GetPlayerGameEventsProgressesResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetPlayerGameEventsProgressesResponse>",
     "parameters": [
@@ -3668,11 +3706,11 @@
   {
     "class_name": "GameEventRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x0200087F",
+    "class_token": "0x0200087E",
     "method_name": "GetAllChallenges",
-    "method_token": "0x06005F3B",
+    "method_token": "0x06005F43",
     "old_method_id": 0,
-    "source_line": 144242,
+    "source_line": 144311,
     "return_type": "Task<GetAllChallengesResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetAllChallengesResponse>",
     "parameters": [
@@ -3706,11 +3744,11 @@
   {
     "class_name": "GameServerRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000880",
+    "class_token": "0x0200087F",
     "method_name": "ServerHandshake2",
-    "method_token": "0x06005F3C",
+    "method_token": "0x06005F44",
     "old_method_id": 0,
-    "source_line": 144253,
+    "source_line": 144322,
     "return_type": "Task<ServerHandshakeResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.ServerHandshakeResponse>",
     "parameters": [
@@ -3744,11 +3782,11 @@
   {
     "class_name": "GameSettingsRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000881",
+    "class_token": "0x02000880",
     "method_name": "GetGameSettingsEncrypted",
-    "method_token": "0x06005F3E",
+    "method_token": "0x06005F46",
     "old_method_id": 0,
-    "source_line": 144267,
+    "source_line": 144336,
     "return_type": "Task<GetGameSettingsEncryptedResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetGameSettingsEncryptedResponse>",
     "parameters": [
@@ -3784,11 +3822,11 @@
   {
     "class_name": "GdprRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000882",
+    "class_token": "0x02000881",
     "method_name": "RecoverAccount",
-    "method_token": "0x06005F40",
+    "method_token": "0x06005F48",
     "old_method_id": 0,
-    "source_line": 144281,
+    "source_line": 144350,
     "return_type": "Task<RecoverAccountResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.RecoverAccountResponse>",
     "parameters": [
@@ -3822,11 +3860,11 @@
   {
     "class_name": "GdprRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000882",
+    "class_token": "0x02000881",
     "method_name": "DeleteAccount",
-    "method_token": "0x06005F41",
+    "method_token": "0x06005F49",
     "old_method_id": 0,
-    "source_line": 144285,
+    "source_line": 144354,
     "return_type": "Task<DeleteAccountResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.DeleteAccountResponse>",
     "parameters": [
@@ -3860,11 +3898,11 @@
   {
     "class_name": "GdprRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000882",
+    "class_token": "0x02000881",
     "method_name": "CreateRequestEncrypted",
-    "method_token": "0x06005F42",
+    "method_token": "0x06005F4A",
     "old_method_id": 0,
-    "source_line": 144289,
+    "source_line": 144358,
     "return_type": "Task<CreateRequestEncryptedResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.CreateRequestEncryptedResponse>",
     "parameters": [
@@ -3898,11 +3936,11 @@
   {
     "class_name": "GoogleAuthRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000885",
+    "class_token": "0x02000884",
     "method_name": "EncryptedAuth2",
-    "method_token": "0x06005F46",
+    "method_token": "0x06005F4E",
     "old_method_id": 0,
-    "source_line": 144323,
+    "source_line": 144392,
     "return_type": "Task<GoogleAuthResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GoogleAuthResponse>",
     "parameters": [
@@ -3938,11 +3976,11 @@
   {
     "class_name": "GoogleAuthRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000885",
+    "class_token": "0x02000884",
     "method_name": "LinkAuth",
-    "method_token": "0x06005F47",
+    "method_token": "0x06005F4F",
     "old_method_id": 0,
-    "source_line": 144327,
+    "source_line": 144396,
     "return_type": "Task<GoogleLinkAuthResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GoogleLinkAuthResponse>",
     "parameters": [
@@ -3976,11 +4014,11 @@
   {
     "class_name": "GoogleAuthRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000885",
+    "class_token": "0x02000884",
     "method_name": "UnLinkAuth",
-    "method_token": "0x06005F48",
+    "method_token": "0x06005F50",
     "old_method_id": 0,
-    "source_line": 144331,
+    "source_line": 144400,
     "return_type": "Task<GoogleUnLinkAuthResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GoogleUnLinkAuthResponse>",
     "parameters": [
@@ -4014,11 +4052,11 @@
   {
     "class_name": "GoogleInAppRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000886",
+    "class_token": "0x02000885",
     "method_name": "BuyInApp",
-    "method_token": "0x06005F4A",
+    "method_token": "0x06005F52",
     "old_method_id": 0,
-    "source_line": 144345,
+    "source_line": 144414,
     "return_type": "Task<GoogleBuyInappResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GoogleBuyInappResponse>",
     "parameters": [
@@ -4054,11 +4092,11 @@
   {
     "class_name": "GuestAuthRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000887",
+    "class_token": "0x02000886",
     "method_name": "EncryptedAuth2",
-    "method_token": "0x06005F4C",
+    "method_token": "0x06005F54",
     "old_method_id": 0,
-    "source_line": 144359,
+    "source_line": 144428,
     "return_type": "Task<GuestAuthResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GuestAuthResponse>",
     "parameters": [
@@ -4094,11 +4132,11 @@
   {
     "class_name": "HandshakeRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000888",
+    "class_token": "0x02000887",
     "method_name": "EncryptedHandshake",
-    "method_token": "0x06005F4E",
+    "method_token": "0x06005F56",
     "old_method_id": 0,
-    "source_line": 144373,
+    "source_line": 144442,
     "return_type": "Task<HandshakeResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.HandshakeResponse>",
     "parameters": [
@@ -4132,11 +4170,11 @@
   {
     "class_name": "HuaweiAuthRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000889",
+    "class_token": "0x02000888",
     "method_name": "UnLinkAuth",
-    "method_token": "0x06005F50",
+    "method_token": "0x06005F58",
     "old_method_id": 0,
-    "source_line": 144387,
+    "source_line": 144456,
     "return_type": "Task<HuaweiUnLinkAuthResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.HuaweiUnLinkAuthResponse>",
     "parameters": [
@@ -4170,11 +4208,11 @@
   {
     "class_name": "HuaweiAuthRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000889",
+    "class_token": "0x02000888",
     "method_name": "LinkAuth",
-    "method_token": "0x06005F51",
+    "method_token": "0x06005F59",
     "old_method_id": 0,
-    "source_line": 144391,
+    "source_line": 144460,
     "return_type": "Task<HuaweiLinkAuthResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.HuaweiLinkAuthResponse>",
     "parameters": [
@@ -4208,11 +4246,11 @@
   {
     "class_name": "HuaweiAuthRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x02000889",
+    "class_token": "0x02000888",
     "method_name": "EncryptedAuth2",
-    "method_token": "0x06005F52",
+    "method_token": "0x06005F5A",
     "old_method_id": 0,
-    "source_line": 144395,
+    "source_line": 144464,
     "return_type": "Task<HuaweiAuthResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.HuaweiAuthResponse>",
     "parameters": [
@@ -4248,11 +4286,11 @@
   {
     "class_name": "IdTokenRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008A0",
+    "class_token": "0x0200089F",
     "method_name": "GetIdToken",
-    "method_token": "0x06005FB6",
+    "method_token": "0x06005FBF",
     "old_method_id": 0,
-    "source_line": 144872,
+    "source_line": 144946,
     "return_type": "Task<GetIdTokenResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetIdTokenResponse>",
     "parameters": [
@@ -4286,51 +4324,11 @@
   {
     "class_name": "InventoryRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008C0",
-    "method_name": "SetItemsModificationsEncrypted",
-    "method_token": "0x06006041",
-    "old_method_id": 0,
-    "source_line": 145547,
-    "return_type": "Task<SetItemsModificationsResponse>",
-    "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.SetItemsModificationsResponse>",
-    "parameters": [
-      {
-        "name": "p",
-        "type": "SetItemsModificationsRequest",
-        "full_type": "Axlebolt.Bolt.Protobuf.SetItemsModificationsRequest"
-      },
-      {
-        "name": "p",
-        "type": "CancellationToken",
-        "full_type": "System.Threading.CancellationToken"
-      }
-    ],
-    "service": "InventoryRemoteService",
-    "rpc_code": 51,
-    "encrypted": null,
-    "request_type": "SetItemsModificationsRequest",
-    "request_full_type": "Axlebolt.Bolt.Protobuf.SetItemsModificationsRequest",
-    "response_type": "SetItemsModificationsResponse",
-    "response_full_type": "Axlebolt.Bolt.Protobuf.SetItemsModificationsResponse",
-    "rpc_method": "setItemsModificationsEncrypted",
-    "request_proto_file": "inventory_message.proto",
-    "request_proto_package": "com.axlebolt.bolt",
-    "request_proto_full_name": "com.axlebolt.bolt.SetItemsModificationsRequest",
-    "response_proto_file": "inventory_message.proto",
-    "response_proto_package": "com.axlebolt.bolt",
-    "response_proto_full_name": "com.axlebolt.bolt.SetItemsModificationsResponse",
-    "aliases": [
-      "setInventoryItemsPropertiesEncrypted"
-    ]
-  },
-  {
-    "class_name": "InventoryRemoteService",
-    "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008C0",
+    "class_token": "0x020008BF",
     "method_name": "GetPlayerInventoryEncrypted",
-    "method_token": "0x06006042",
+    "method_token": "0x0600604A",
     "old_method_id": 0,
-    "source_line": 145551,
+    "source_line": 145621,
     "return_type": "Task<GetPlayerInventoryResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetPlayerInventoryResponse>",
     "parameters": [
@@ -4364,11 +4362,11 @@
   {
     "class_name": "InventoryRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008C0",
+    "class_token": "0x020008BF",
     "method_name": "GetInventoryItemDefinitionsEncrypted",
-    "method_token": "0x06006043",
+    "method_token": "0x0600604B",
     "old_method_id": 0,
-    "source_line": 145555,
+    "source_line": 145625,
     "return_type": "Task<GetInventoryItemDefinitionsResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetInventoryItemDefinitionsResponse>",
     "parameters": [
@@ -4402,11 +4400,11 @@
   {
     "class_name": "InventoryRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008C0",
+    "class_token": "0x020008BF",
     "method_name": "GetInventoryItemPropertyDefinitionsEncrypted",
-    "method_token": "0x06006044",
+    "method_token": "0x0600604C",
     "old_method_id": 0,
-    "source_line": 145559,
+    "source_line": 145629,
     "return_type": "Task<GetInventoryItemPropertyDefinitionsResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetInventoryItemPropertyDefinitionsResponse>",
     "parameters": [
@@ -4440,11 +4438,11 @@
   {
     "class_name": "InventoryRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008C0",
+    "class_token": "0x020008BF",
     "method_name": "SetInventoryItemPublicity",
-    "method_token": "0x06006045",
+    "method_token": "0x0600604D",
     "old_method_id": 0,
-    "source_line": 145563,
+    "source_line": 145633,
     "return_type": "Task<SetInventoryItemPublicityResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.SetInventoryItemPublicityResponse>",
     "parameters": [
@@ -4478,11 +4476,11 @@
   {
     "class_name": "InventoryRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008C0",
+    "class_token": "0x020008BF",
     "method_name": "UnmountInventoryItemEncrypted",
-    "method_token": "0x06006046",
+    "method_token": "0x0600604E",
     "old_method_id": 0,
-    "source_line": 145567,
+    "source_line": 145637,
     "return_type": "Task<UnmountInventoryItemResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.UnmountInventoryItemResponse>",
     "parameters": [
@@ -4516,11 +4514,11 @@
   {
     "class_name": "InventoryRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008C0",
+    "class_token": "0x020008BF",
     "method_name": "ActivateCouponEncrypted",
-    "method_token": "0x06006047",
+    "method_token": "0x0600604F",
     "old_method_id": 0,
-    "source_line": 145571,
+    "source_line": 145641,
     "return_type": "Task<ActivateCouponResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.ActivateCouponResponse>",
     "parameters": [
@@ -4554,11 +4552,11 @@
   {
     "class_name": "InventoryRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008C0",
+    "class_token": "0x020008BF",
     "method_name": "SetInventoryItemFlagsEncrypted",
-    "method_token": "0x06006048",
+    "method_token": "0x06006050",
     "old_method_id": 0,
-    "source_line": 145575,
+    "source_line": 145645,
     "return_type": "Task<SetInventoryItemFlagsResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.SetInventoryItemFlagsResponse>",
     "parameters": [
@@ -4592,11 +4590,11 @@
   {
     "class_name": "InventoryRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008C0",
+    "class_token": "0x020008BF",
     "method_name": "ExecuteRecipeEncrypted2",
-    "method_token": "0x06006049",
+    "method_token": "0x06006051",
     "old_method_id": 0,
-    "source_line": 145579,
+    "source_line": 145649,
     "return_type": "Task<ExecuteRecipeEncrypted2Response>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.ExecuteRecipeEncrypted2Response>",
     "parameters": [
@@ -4630,11 +4628,11 @@
   {
     "class_name": "InventoryRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008C0",
+    "class_token": "0x020008BF",
     "method_name": "BuyInventoryItemEncrypted",
-    "method_token": "0x0600604A",
+    "method_token": "0x06006052",
     "old_method_id": 0,
-    "source_line": 145583,
+    "source_line": 145653,
     "return_type": "Task<BuyInventoryItemResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.BuyInventoryItemResponse>",
     "parameters": [
@@ -4668,11 +4666,11 @@
   {
     "class_name": "InventoryRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008C0",
+    "class_token": "0x020008BF",
     "method_name": "GetRecipeStatuses",
-    "method_token": "0x0600604B",
+    "method_token": "0x06006053",
     "old_method_id": 0,
-    "source_line": 145587,
+    "source_line": 145657,
     "return_type": "Task<GetRecipeStatusesResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetRecipeStatusesResponse>",
     "parameters": [
@@ -4706,11 +4704,11 @@
   {
     "class_name": "InventoryRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008C0",
+    "class_token": "0x020008BF",
     "method_name": "GetRecipeInfo",
-    "method_token": "0x0600604C",
+    "method_token": "0x06006054",
     "old_method_id": 0,
-    "source_line": 145591,
+    "source_line": 145661,
     "return_type": "Task<GetRecipeInfoResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetRecipeInfoResponse>",
     "parameters": [
@@ -4744,11 +4742,11 @@
   {
     "class_name": "InventoryRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008C0",
+    "class_token": "0x020008BF",
     "method_name": "GetOtherPlayerPublicItemsEncrypted",
-    "method_token": "0x0600604D",
+    "method_token": "0x06006055",
     "old_method_id": 0,
-    "source_line": 145595,
+    "source_line": 145665,
     "return_type": "Task<GetAllOtherPlayerPublicItemsResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetAllOtherPlayerPublicItemsResponse>",
     "parameters": [
@@ -4782,11 +4780,11 @@
   {
     "class_name": "InventoryRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008C0",
+    "class_token": "0x020008BF",
     "method_name": "MountInventoryItemEncrypted",
-    "method_token": "0x0600604E",
+    "method_token": "0x06006056",
     "old_method_id": 0,
-    "source_line": 145599,
+    "source_line": 145669,
     "return_type": "Task<MountInventoryItemResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.MountInventoryItemResponse>",
     "parameters": [
@@ -4820,11 +4818,11 @@
   {
     "class_name": "LeaderboardRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008D9",
+    "class_token": "0x020008D8",
     "method_name": "GetPlayersLeaderboard",
-    "method_token": "0x0600608B",
+    "method_token": "0x06006094",
     "old_method_id": 0,
-    "source_line": 145956,
+    "source_line": 146030,
     "return_type": "Task<GetPlayersLeaderboardResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetPlayersLeaderboardResponse>",
     "parameters": [
@@ -4858,11 +4856,11 @@
   {
     "class_name": "MarketplaceRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008DA",
+    "class_token": "0x020008D9",
     "method_name": "GetTrades",
-    "method_token": "0x0600608D",
+    "method_token": "0x06006096",
     "old_method_id": 0,
-    "source_line": 145971,
+    "source_line": 146045,
     "return_type": "Task<GetTradesResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetTradesResponse>",
     "parameters": [
@@ -4898,11 +4896,11 @@
   {
     "class_name": "MarketplaceRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008DA",
+    "class_token": "0x020008D9",
     "method_name": "GetFilteredTradeOpenSaleRequests",
-    "method_token": "0x0600608E",
+    "method_token": "0x06006097",
     "old_method_id": 0,
-    "source_line": 145975,
+    "source_line": 146049,
     "return_type": "Task<GetTradeOpenSaleRequestsResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetTradeOpenSaleRequestsResponse>",
     "parameters": [
@@ -4938,11 +4936,11 @@
   {
     "class_name": "MarketplaceRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008DA",
+    "class_token": "0x020008D9",
     "method_name": "GetMarketplaceSettings",
-    "method_token": "0x0600608F",
+    "method_token": "0x06006098",
     "old_method_id": 0,
-    "source_line": 145979,
+    "source_line": 146053,
     "return_type": "Task<GetMarketplaceSettingsResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetMarketplaceSettingsResponse>",
     "parameters": [
@@ -4978,11 +4976,11 @@
   {
     "class_name": "MarketplaceRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008DA",
+    "class_token": "0x020008D9",
     "method_name": "GetPlayerOpenRequests",
-    "method_token": "0x06006090",
+    "method_token": "0x06006099",
     "old_method_id": 0,
-    "source_line": 145983,
+    "source_line": 146057,
     "return_type": "Task<GetPlayerOpenRequestsResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetPlayerOpenRequestsResponse>",
     "parameters": [
@@ -5018,11 +5016,11 @@
   {
     "class_name": "MarketplaceRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008DA",
+    "class_token": "0x020008D9",
     "method_name": "CreatePurchaseRequest",
-    "method_token": "0x06006091",
+    "method_token": "0x0600609A",
     "old_method_id": 0,
-    "source_line": 145987,
+    "source_line": 146061,
     "return_type": "Task<CreatePurchaseRequestResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.CreatePurchaseRequestResponse>",
     "parameters": [
@@ -5058,11 +5056,11 @@
   {
     "class_name": "MarketplaceRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008DA",
+    "class_token": "0x020008D9",
     "method_name": "CreateMultipleSales",
-    "method_token": "0x06006092",
+    "method_token": "0x0600609B",
     "old_method_id": 0,
-    "source_line": 145991,
+    "source_line": 146065,
     "return_type": "Task<CreateMultipleSalesResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.CreateMultipleSalesResponse>",
     "parameters": [
@@ -5096,11 +5094,11 @@
   {
     "class_name": "MarketplaceRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008DA",
+    "class_token": "0x020008D9",
     "method_name": "GetPlayerClosedRequests",
-    "method_token": "0x06006093",
+    "method_token": "0x0600609C",
     "old_method_id": 0,
-    "source_line": 145995,
+    "source_line": 146069,
     "return_type": "Task<GetPlayerClosedRequestsResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetPlayerClosedRequestsResponse>",
     "parameters": [
@@ -5136,11 +5134,11 @@
   {
     "class_name": "MarketplaceRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008DA",
+    "class_token": "0x020008D9",
     "method_name": "GetTrade",
-    "method_token": "0x06006094",
+    "method_token": "0x0600609D",
     "old_method_id": 0,
-    "source_line": 145999,
+    "source_line": 146073,
     "return_type": "Task<GetTradeResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetTradeResponse>",
     "parameters": [
@@ -5176,11 +5174,11 @@
   {
     "class_name": "MarketplaceRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008DA",
+    "class_token": "0x020008D9",
     "method_name": "GetPriceHistory",
-    "method_token": "0x06006095",
+    "method_token": "0x0600609E",
     "old_method_id": 0,
-    "source_line": 146003,
+    "source_line": 146077,
     "return_type": "Task<GetPriceHistoryResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetPriceHistoryResponse>",
     "parameters": [
@@ -5214,11 +5212,11 @@
   {
     "class_name": "MarketplaceRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008DA",
+    "class_token": "0x020008D9",
     "method_name": "CancelRequest",
-    "method_token": "0x06006096",
+    "method_token": "0x0600609F",
     "old_method_id": 0,
-    "source_line": 146007,
+    "source_line": 146081,
     "return_type": "Task<CancelRequestResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.CancelRequestResponse>",
     "parameters": [
@@ -5254,11 +5252,11 @@
   {
     "class_name": "MarketplaceRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008DA",
+    "class_token": "0x020008D9",
     "method_name": "GetPlayerProcessingRequests",
-    "method_token": "0x06006097",
+    "method_token": "0x060060A0",
     "old_method_id": 0,
-    "source_line": 146011,
+    "source_line": 146085,
     "return_type": "Task<GetPlayerProcessingRequestResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetPlayerProcessingRequestResponse>",
     "parameters": [
@@ -5294,11 +5292,11 @@
   {
     "class_name": "MarketplaceRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008DA",
+    "class_token": "0x020008D9",
     "method_name": "CreatePurchaseRequestBySale",
-    "method_token": "0x06006098",
+    "method_token": "0x060060A1",
     "old_method_id": 0,
-    "source_line": 146015,
+    "source_line": 146089,
     "return_type": "Task<CreatePurchaseRequestBySaleResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.CreatePurchaseRequestBySaleResponse>",
     "parameters": [
@@ -5334,11 +5332,11 @@
   {
     "class_name": "MatchesRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008DB",
+    "class_token": "0x020008DA",
     "method_name": "GetMatch",
-    "method_token": "0x0600609A",
+    "method_token": "0x060060A3",
     "old_method_id": 0,
-    "source_line": 146030,
+    "source_line": 146104,
     "return_type": "Task<GetMatchResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetMatchResponse>",
     "parameters": [
@@ -5372,11 +5370,11 @@
   {
     "class_name": "MatchesRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008DB",
+    "class_token": "0x020008DA",
     "method_name": "GetCurrentPlayerLastMatch",
-    "method_token": "0x0600609B",
+    "method_token": "0x060060A4",
     "old_method_id": 0,
-    "source_line": 146034,
+    "source_line": 146108,
     "return_type": "Task<GetCurrentPlayerLastMatchResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetCurrentPlayerLastMatchResponse>",
     "parameters": [
@@ -5410,11 +5408,11 @@
   {
     "class_name": "MatchesRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008DB",
+    "class_token": "0x020008DA",
     "method_name": "GetPlayerMatches",
-    "method_token": "0x0600609C",
+    "method_token": "0x060060A5",
     "old_method_id": 0,
-    "source_line": 146038,
+    "source_line": 146112,
     "return_type": "Task<GetPlayerMatchesResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetPlayerMatchesResponse>",
     "parameters": [
@@ -5448,11 +5446,11 @@
   {
     "class_name": "MatchmakingRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008DC",
+    "class_token": "0x020008DB",
     "method_name": "SendLobbyChatMsg",
-    "method_token": "0x0600609E",
+    "method_token": "0x060060A7",
     "old_method_id": 0,
-    "source_line": 146053,
+    "source_line": 146127,
     "return_type": "Task<SendLobbyChatMsgResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.SendLobbyChatMsgResponse>",
     "parameters": [
@@ -5488,11 +5486,11 @@
   {
     "class_name": "MatchmakingRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008DC",
+    "class_token": "0x020008DB",
     "method_name": "SetLobbyMaxMembers",
-    "method_token": "0x0600609F",
+    "method_token": "0x060060A8",
     "old_method_id": 0,
-    "source_line": 146057,
+    "source_line": 146131,
     "return_type": "Task<SetLobbyMaxMembersResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.SetLobbyMaxMembersResponse>",
     "parameters": [
@@ -5528,11 +5526,11 @@
   {
     "class_name": "MatchmakingRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008DC",
+    "class_token": "0x020008DB",
     "method_name": "SetLobbyJoinable",
-    "method_token": "0x060060A0",
+    "method_token": "0x060060A9",
     "old_method_id": 0,
-    "source_line": 146061,
+    "source_line": 146135,
     "return_type": "Task<SetLobbyJoinableResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.SetLobbyJoinableResponse>",
     "parameters": [
@@ -5568,11 +5566,51 @@
   {
     "class_name": "MatchmakingRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008DC",
-    "method_name": "SetLobbyData",
-    "method_token": "0x060060A1",
+    "class_token": "0x020008DB",
+    "method_name": "GetLobby",
+    "method_token": "0x060060AA",
     "old_method_id": 0,
-    "source_line": 146065,
+    "source_line": 146139,
+    "return_type": "Task<GetLobbyResponse>",
+    "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetLobbyResponse>",
+    "parameters": [
+      {
+        "name": "p",
+        "type": "GetLobbyRequest",
+        "full_type": "Axlebolt.Bolt.Protobuf.GetLobbyRequest"
+      },
+      {
+        "name": "p",
+        "type": "CancellationToken",
+        "full_type": "System.Threading.CancellationToken"
+      }
+    ],
+    "service": "MatchmakingRemoteService",
+    "rpc_code": 82,
+    "encrypted": null,
+    "request_type": "GetLobbyRequest",
+    "request_full_type": "Axlebolt.Bolt.Protobuf.GetLobbyRequest",
+    "response_type": "GetLobbyResponse",
+    "response_full_type": "Axlebolt.Bolt.Protobuf.GetLobbyResponse",
+    "rpc_method": "getLobby",
+    "request_proto_file": "matchmaking_message.proto",
+    "request_proto_package": "com.axlebolt.bolt",
+    "request_proto_full_name": "com.axlebolt.bolt.GetLobbyRequest",
+    "response_proto_file": "matchmaking_message.proto",
+    "response_proto_package": "com.axlebolt.bolt",
+    "response_proto_full_name": "com.axlebolt.bolt.GetLobbyResponse",
+    "aliases": [
+      "getLobby2"
+    ]
+  },
+  {
+    "class_name": "MatchmakingRemoteService",
+    "class_namespace": "Axlebolt.Bolt.Api",
+    "class_token": "0x020008DB",
+    "method_name": "SetLobbyData",
+    "method_token": "0x060060AB",
+    "old_method_id": 0,
+    "source_line": 146143,
     "return_type": "Task<SetLobbyDataResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.SetLobbyDataResponse>",
     "parameters": [
@@ -5608,11 +5646,11 @@
   {
     "class_name": "MatchmakingRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008DC",
+    "class_token": "0x020008DB",
     "method_name": "JoinLobbyAs",
-    "method_token": "0x060060A2",
+    "method_token": "0x060060AC",
     "old_method_id": 0,
-    "source_line": 146069,
+    "source_line": 146147,
     "return_type": "Task<JoinLobbyAsResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.JoinLobbyAsResponse>",
     "parameters": [
@@ -5648,11 +5686,11 @@
   {
     "class_name": "MatchmakingRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008DC",
+    "class_token": "0x020008DB",
     "method_name": "RevokePlayerInvitationToLobby",
-    "method_token": "0x060060A3",
+    "method_token": "0x060060AD",
     "old_method_id": 0,
-    "source_line": 146073,
+    "source_line": 146151,
     "return_type": "Task<RevokePlayerInvitationToLobbyResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.RevokePlayerInvitationToLobbyResponse>",
     "parameters": [
@@ -5688,11 +5726,11 @@
   {
     "class_name": "MatchmakingRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008DC",
+    "class_token": "0x020008DB",
     "method_name": "InvitePlayerToLobby",
-    "method_token": "0x060060A4",
+    "method_token": "0x060060AE",
     "old_method_id": 0,
-    "source_line": 146077,
+    "source_line": 146155,
     "return_type": "Task<InvitePlayerToLobbyAsResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.InvitePlayerToLobbyAsResponse>",
     "parameters": [
@@ -5728,11 +5766,11 @@
   {
     "class_name": "MatchmakingRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008DC",
+    "class_token": "0x020008DB",
     "method_name": "RefuseInvitationToLobby",
-    "method_token": "0x060060A5",
+    "method_token": "0x060060AF",
     "old_method_id": 0,
-    "source_line": 146081,
+    "source_line": 146159,
     "return_type": "Task<RefuseInvitationToLobbyResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.RefuseInvitationToLobbyResponse>",
     "parameters": [
@@ -5768,11 +5806,11 @@
   {
     "class_name": "MatchmakingRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008DC",
+    "class_token": "0x020008DB",
     "method_name": "SetLobbyName",
-    "method_token": "0x060060A6",
+    "method_token": "0x060060B0",
     "old_method_id": 0,
-    "source_line": 146085,
+    "source_line": 146163,
     "return_type": "Task<SetLobbyNameResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.SetLobbyNameResponse>",
     "parameters": [
@@ -5808,11 +5846,11 @@
   {
     "class_name": "MatchmakingRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008DC",
+    "class_token": "0x020008DB",
     "method_name": "ChangeLobbyPlayerType",
-    "method_token": "0x060060A7",
+    "method_token": "0x060060B1",
     "old_method_id": 0,
-    "source_line": 146089,
+    "source_line": 146167,
     "return_type": "Task<ChangeLobbyOtherPlayerTypeResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.ChangeLobbyOtherPlayerTypeResponse>",
     "parameters": [
@@ -5848,11 +5886,11 @@
   {
     "class_name": "MatchmakingRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008DC",
+    "class_token": "0x020008DB",
     "method_name": "SetLobbyMaxSpectators",
-    "method_token": "0x060060A8",
+    "method_token": "0x060060B2",
     "old_method_id": 0,
-    "source_line": 146093,
+    "source_line": 146171,
     "return_type": "Task<SetLobbyMaxSpectatorsResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.SetLobbyMaxSpectatorsResponse>",
     "parameters": [
@@ -5888,11 +5926,11 @@
   {
     "class_name": "MatchmakingRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008DC",
+    "class_token": "0x020008DB",
     "method_name": "SetLobbyType",
-    "method_token": "0x060060A9",
+    "method_token": "0x060060B3",
     "old_method_id": 0,
-    "source_line": 146097,
+    "source_line": 146175,
     "return_type": "Task<SetLobbyTypeResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.SetLobbyTypeResponse>",
     "parameters": [
@@ -5928,11 +5966,11 @@
   {
     "class_name": "MatchmakingRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008DC",
+    "class_token": "0x020008DB",
     "method_name": "GetInvitesToLobby",
-    "method_token": "0x060060AA",
+    "method_token": "0x060060B4",
     "old_method_id": 0,
-    "source_line": 146101,
+    "source_line": 146179,
     "return_type": "Task<GetInvitesToLobbyResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetInvitesToLobbyResponse>",
     "parameters": [
@@ -5968,11 +6006,11 @@
   {
     "class_name": "MatchmakingRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008DC",
+    "class_token": "0x020008DB",
     "method_name": "LeaveLobby",
-    "method_token": "0x060060AB",
+    "method_token": "0x060060B5",
     "old_method_id": 0,
-    "source_line": 146105,
+    "source_line": 146183,
     "return_type": "Task<LeaveLobbyResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.LeaveLobbyResponse>",
     "parameters": [
@@ -6008,11 +6046,11 @@
   {
     "class_name": "MatchmakingRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008DC",
+    "class_token": "0x020008DB",
     "method_name": "CreateLobby",
-    "method_token": "0x060060AC",
+    "method_token": "0x060060B6",
     "old_method_id": 0,
-    "source_line": 146109,
+    "source_line": 146187,
     "return_type": "Task<CreateLobbyWithSpectatorsResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.CreateLobbyWithSpectatorsResponse>",
     "parameters": [
@@ -6048,11 +6086,11 @@
   {
     "class_name": "MatchmakingRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008DC",
+    "class_token": "0x020008DB",
     "method_name": "KickPlayerFromLobby",
-    "method_token": "0x060060AD",
+    "method_token": "0x060060B7",
     "old_method_id": 0,
-    "source_line": 146113,
+    "source_line": 146191,
     "return_type": "Task<KickPlayerFromLobbyResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.KickPlayerFromLobbyResponse>",
     "parameters": [
@@ -6088,11 +6126,11 @@
   {
     "class_name": "MatchmakingRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008DC",
+    "class_token": "0x020008DB",
     "method_name": "SetLobbyOwner",
-    "method_token": "0x060060AE",
+    "method_token": "0x060060B8",
     "old_method_id": 0,
-    "source_line": 146117,
+    "source_line": 146195,
     "return_type": "Task<SetLobbyOwnerResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.SetLobbyOwnerResponse>",
     "parameters": [
@@ -6128,11 +6166,11 @@
   {
     "class_name": "NewsFeedRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008DD",
+    "class_token": "0x020008DC",
     "method_name": "GetItems",
-    "method_token": "0x060060B0",
+    "method_token": "0x060060BA",
     "old_method_id": 0,
-    "source_line": 146132,
+    "source_line": 146210,
     "return_type": "Task<GetItemsResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetItemsResponse>",
     "parameters": [
@@ -6168,11 +6206,11 @@
   {
     "class_name": "OctAuthRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008DE",
+    "class_token": "0x020008DD",
     "method_name": "EncryptedAuth",
-    "method_token": "0x060060B2",
+    "method_token": "0x060060BC",
     "old_method_id": 0,
-    "source_line": 146146,
+    "source_line": 146224,
     "return_type": "Task<OctAuthResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.OctAuthResponse>",
     "parameters": [
@@ -6206,11 +6244,11 @@
   {
     "class_name": "PlayerRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008E0",
+    "class_token": "0x020008DF",
     "method_name": "SetPlayerSettings",
-    "method_token": "0x060060B5",
+    "method_token": "0x060060BF",
     "old_method_id": 0,
-    "source_line": 146170,
+    "source_line": 146248,
     "return_type": "Task<SetPlayerSettingsResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.SetPlayerSettingsResponse>",
     "parameters": [
@@ -6246,11 +6284,11 @@
   {
     "class_name": "PlayerRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008E0",
+    "class_token": "0x020008DF",
     "method_name": "GetCurrentPlayer",
-    "method_token": "0x060060B6",
+    "method_token": "0x060060C0",
     "old_method_id": 0,
-    "source_line": 146174,
+    "source_line": 146252,
     "return_type": "Task<GetPlayerResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetPlayerResponse>",
     "parameters": [
@@ -6286,11 +6324,11 @@
   {
     "class_name": "PlayerRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008E0",
+    "class_token": "0x020008DF",
     "method_name": "SetPlayerName",
-    "method_token": "0x060060B7",
+    "method_token": "0x060060C1",
     "old_method_id": 0,
-    "source_line": 146178,
+    "source_line": 146256,
     "return_type": "Task<SetPlayerNameResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.SetPlayerNameResponse>",
     "parameters": [
@@ -6326,11 +6364,11 @@
   {
     "class_name": "PlayerRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008E0",
+    "class_token": "0x020008DF",
     "method_name": "SetPlayerAvatar",
-    "method_token": "0x060060B8",
+    "method_token": "0x060060C2",
     "old_method_id": 0,
-    "source_line": 146183,
+    "source_line": 146261,
     "return_type": "Task<SetPlayerAvatarResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.SetPlayerAvatarResponse>",
     "parameters": [
@@ -6366,11 +6404,11 @@
   {
     "class_name": "PlayerRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008E0",
+    "class_token": "0x020008DF",
     "method_name": "SetAwayStatus",
-    "method_token": "0x060060B9",
+    "method_token": "0x060060C3",
     "old_method_id": 0,
-    "source_line": 146187,
+    "source_line": 146265,
     "return_type": "Task<SetAwayStatusResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.SetAwayStatusResponse>",
     "parameters": [
@@ -6406,11 +6444,11 @@
   {
     "class_name": "PlayerRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008E0",
+    "class_token": "0x020008DF",
     "method_name": "GetPlayerSettings",
-    "method_token": "0x060060BA",
+    "method_token": "0x060060C4",
     "old_method_id": 0,
-    "source_line": 146191,
+    "source_line": 146269,
     "return_type": "Task<GetPlayerSettingsResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetPlayerSettingsResponse>",
     "parameters": [
@@ -6446,11 +6484,11 @@
   {
     "class_name": "PlayerRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008E0",
+    "class_token": "0x020008DF",
     "method_name": "SetDefaultAvatar",
-    "method_token": "0x060060BB",
+    "method_token": "0x060060C5",
     "old_method_id": 0,
-    "source_line": 146195,
+    "source_line": 146273,
     "return_type": "Task<SetDefaultAvatarResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.SetDefaultAvatarResponse>",
     "parameters": [
@@ -6484,11 +6522,11 @@
   {
     "class_name": "PlayerRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008E0",
+    "class_token": "0x020008DF",
     "method_name": "SetOnlineStatus",
-    "method_token": "0x060060BC",
+    "method_token": "0x060060C6",
     "old_method_id": 0,
-    "source_line": 146199,
+    "source_line": 146277,
     "return_type": "Task<SetOnlineStatusResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.SetOnlineStatusResponse>",
     "parameters": [
@@ -6524,11 +6562,11 @@
   {
     "class_name": "PlayerRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008E0",
+    "class_token": "0x020008DF",
     "method_name": "SetPlayerFirebaseToken",
-    "method_token": "0x060060BD",
+    "method_token": "0x060060C7",
     "old_method_id": 0,
-    "source_line": 146203,
+    "source_line": 146281,
     "return_type": "Task<SetPlayerFirebaseTokenResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.SetPlayerFirebaseTokenResponse>",
     "parameters": [
@@ -6564,11 +6602,11 @@
   {
     "class_name": "PlayerStatsRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008E1",
+    "class_token": "0x020008E0",
     "method_name": "GetCurrentStats",
-    "method_token": "0x060060BF",
+    "method_token": "0x060060C9",
     "old_method_id": 0,
-    "source_line": 146217,
+    "source_line": 146295,
     "return_type": "Task<GetCurrentStatsResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetCurrentStatsResponse>",
     "parameters": [
@@ -6602,11 +6640,11 @@
   {
     "class_name": "PlayerStatsRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008E1",
+    "class_token": "0x020008E0",
     "method_name": "GetPlayerStats",
-    "method_token": "0x060060C0",
+    "method_token": "0x060060CA",
     "old_method_id": 0,
-    "source_line": 146221,
+    "source_line": 146299,
     "return_type": "Task<GetPlayerStatsResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetPlayerStatsResponse>",
     "parameters": [
@@ -6642,11 +6680,11 @@
   {
     "class_name": "RateGameRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008E2",
+    "class_token": "0x020008E1",
     "method_name": "GetLastRateGame",
-    "method_token": "0x060060C2",
+    "method_token": "0x060060CC",
     "old_method_id": 0,
-    "source_line": 146236,
+    "source_line": 146314,
     "return_type": "Task<GetLastRateGameResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetLastRateGameResponse>",
     "parameters": [
@@ -6680,11 +6718,11 @@
   {
     "class_name": "RateGameRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008E2",
+    "class_token": "0x020008E1",
     "method_name": "AskLater",
-    "method_token": "0x060060C3",
+    "method_token": "0x060060CD",
     "old_method_id": 0,
-    "source_line": 146240,
+    "source_line": 146318,
     "return_type": "Task<AskLaterResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.AskLaterResponse>",
     "parameters": [
@@ -6718,11 +6756,11 @@
   {
     "class_name": "RateGameRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008E2",
+    "class_token": "0x020008E1",
     "method_name": "RateGame",
-    "method_token": "0x060060C4",
+    "method_token": "0x060060CE",
     "old_method_id": 0,
-    "source_line": 146244,
+    "source_line": 146322,
     "return_type": "Task<RateGameResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.RateGameResponse>",
     "parameters": [
@@ -6756,11 +6794,11 @@
   {
     "class_name": "RateGameRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008E2",
+    "class_token": "0x020008E1",
     "method_name": "DontAskLater",
-    "method_token": "0x060060C5",
+    "method_token": "0x060060CF",
     "old_method_id": 0,
-    "source_line": 146248,
+    "source_line": 146326,
     "return_type": "Task<DontAskLaterResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.DontAskLaterResponse>",
     "parameters": [
@@ -6794,11 +6832,11 @@
   {
     "class_name": "ReferralRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008E3",
+    "class_token": "0x020008E2",
     "method_name": "GetPlayerState",
-    "method_token": "0x060060C7",
+    "method_token": "0x060060D1",
     "old_method_id": 0,
-    "source_line": 146263,
+    "source_line": 146341,
     "return_type": "Task<GetReferralPlayerStateResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetReferralPlayerStateResponse>",
     "parameters": [
@@ -6832,11 +6870,11 @@
   {
     "class_name": "ReferralRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008E3",
+    "class_token": "0x020008E2",
     "method_name": "GetRecruits",
-    "method_token": "0x060060C8",
+    "method_token": "0x060060D2",
     "old_method_id": 0,
-    "source_line": 146267,
+    "source_line": 146345,
     "return_type": "Task<GetRecruitsByOffsetResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetRecruitsByOffsetResponse>",
     "parameters": [
@@ -6870,11 +6908,11 @@
   {
     "class_name": "ReferralRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008E3",
+    "class_token": "0x020008E2",
     "method_name": "SubscribeToCommander",
-    "method_token": "0x060060C9",
+    "method_token": "0x060060D3",
     "old_method_id": 0,
-    "source_line": 146271,
+    "source_line": 146349,
     "return_type": "Task<SubscribeToCommanderResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.SubscribeToCommanderResponse>",
     "parameters": [
@@ -6908,11 +6946,11 @@
   {
     "class_name": "ReferralRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008E3",
+    "class_token": "0x020008E2",
     "method_name": "GetSettings",
-    "method_token": "0x060060CA",
+    "method_token": "0x060060D4",
     "old_method_id": 0,
-    "source_line": 146275,
+    "source_line": 146353,
     "return_type": "Task<GetReferralSystemSettingsResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetReferralSystemSettingsResponse>",
     "parameters": [
@@ -6946,11 +6984,11 @@
   {
     "class_name": "ReferralRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008E3",
+    "class_token": "0x020008E2",
     "method_name": "GetRecruitById",
-    "method_token": "0x060060CB",
+    "method_token": "0x060060D5",
     "old_method_id": 0,
-    "source_line": 146279,
+    "source_line": 146357,
     "return_type": "Task<GetRecruitByIdResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetRecruitByIdResponse>",
     "parameters": [
@@ -6984,11 +7022,11 @@
   {
     "class_name": "RelayRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008E4",
+    "class_token": "0x020008E3",
     "method_name": "Execute",
-    "method_token": "0x060060CD",
+    "method_token": "0x060060D7",
     "old_method_id": 0,
-    "source_line": 146294,
+    "source_line": 146372,
     "return_type": "Task<ExecuteResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.ExecuteResponse>",
     "parameters": [
@@ -7022,11 +7060,11 @@
   {
     "class_name": "RentMarketRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008E5",
+    "class_token": "0x020008E4",
     "method_name": "GetRentMarketSettings",
-    "method_token": "0x060060CF",
+    "method_token": "0x060060D9",
     "old_method_id": 0,
-    "source_line": 146309,
+    "source_line": 146387,
     "return_type": "Task<GetRentMarketSettingsResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetRentMarketSettingsResponse>",
     "parameters": [
@@ -7060,11 +7098,11 @@
   {
     "class_name": "RentMarketRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008E5",
+    "class_token": "0x020008E4",
     "method_name": "GetPlayerRentOpenRequests",
-    "method_token": "0x060060D0",
+    "method_token": "0x060060DA",
     "old_method_id": 0,
-    "source_line": 146313,
+    "source_line": 146391,
     "return_type": "Task<GetPlayerRentOpenRequestsResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetPlayerRentOpenRequestsResponse>",
     "parameters": [
@@ -7098,11 +7136,11 @@
   {
     "class_name": "RentMarketRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008E5",
+    "class_token": "0x020008E4",
     "method_name": "GetPlayerRentProcessingRequests",
-    "method_token": "0x060060D1",
+    "method_token": "0x060060DB",
     "old_method_id": 0,
-    "source_line": 146317,
+    "source_line": 146395,
     "return_type": "Task<GetPlayerRentProcessingRequestsResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetPlayerRentProcessingRequestsResponse>",
     "parameters": [
@@ -7136,11 +7174,11 @@
   {
     "class_name": "SeasonalStatsRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008E6",
+    "class_token": "0x020008E5",
     "method_name": "GetPlayerStatsForSeason",
-    "method_token": "0x060060D3",
+    "method_token": "0x060060DD",
     "old_method_id": 0,
-    "source_line": 146331,
+    "source_line": 146409,
     "return_type": "Task<GetPlayerStatsForSeasonResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetPlayerStatsForSeasonResponse>",
     "parameters": [
@@ -7174,11 +7212,11 @@
   {
     "class_name": "SeasonalStatsRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008E6",
+    "class_token": "0x020008E5",
     "method_name": "GetStatsForSeason",
-    "method_token": "0x060060D4",
+    "method_token": "0x060060DE",
     "old_method_id": 0,
-    "source_line": 146335,
+    "source_line": 146413,
     "return_type": "Task<GetPlayerStatsForSeasonResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetPlayerStatsForSeasonResponse>",
     "parameters": [
@@ -7212,11 +7250,11 @@
   {
     "class_name": "SpecialOffersRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008E7",
+    "class_token": "0x020008E6",
     "method_name": "GetSpecialOffers",
-    "method_token": "0x060060D6",
+    "method_token": "0x060060E0",
     "old_method_id": 0,
-    "source_line": 146350,
+    "source_line": 146428,
     "return_type": "Task<GetSpecialOffersResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetSpecialOffersResponse>",
     "parameters": [
@@ -7250,11 +7288,11 @@
   {
     "class_name": "StorageRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008E8",
+    "class_token": "0x020008E7",
     "method_name": "ChangeFileAccessMode",
-    "method_token": "0x060060D8",
+    "method_token": "0x060060E2",
     "old_method_id": 0,
-    "source_line": 146364,
+    "source_line": 146442,
     "return_type": "Task<ChangeFileAccessModeResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.ChangeFileAccessModeResponse>",
     "parameters": [
@@ -7288,11 +7326,11 @@
   {
     "class_name": "StorageRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008E8",
+    "class_token": "0x020008E7",
     "method_name": "GetSharedFile",
-    "method_token": "0x060060D9",
+    "method_token": "0x060060E3",
     "old_method_id": 0,
-    "source_line": 146368,
+    "source_line": 146446,
     "return_type": "Task<GetSharedFileResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetSharedFileResponse>",
     "parameters": [
@@ -7326,11 +7364,11 @@
   {
     "class_name": "StorageRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008E8",
+    "class_token": "0x020008E7",
     "method_name": "ReadFiles",
-    "method_token": "0x060060DA",
+    "method_token": "0x060060E4",
     "old_method_id": 0,
-    "source_line": 146372,
+    "source_line": 146450,
     "return_type": "Task<ReadFilesResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.ReadFilesResponse>",
     "parameters": [
@@ -7364,11 +7402,11 @@
   {
     "class_name": "StorageRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008E8",
+    "class_token": "0x020008E7",
     "method_name": "ReadPublicFile",
-    "method_token": "0x060060DB",
+    "method_token": "0x060060E5",
     "old_method_id": 0,
-    "source_line": 146376,
+    "source_line": 146454,
     "return_type": "Task<ReadPublicFileResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.ReadPublicFileResponse>",
     "parameters": [
@@ -7402,11 +7440,11 @@
   {
     "class_name": "StorageRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008E8",
+    "class_token": "0x020008E7",
     "method_name": "DeleteFile",
-    "method_token": "0x060060DC",
+    "method_token": "0x060060E6",
     "old_method_id": 0,
-    "source_line": 146380,
+    "source_line": 146458,
     "return_type": "Task<DeleteFileResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.DeleteFileResponse>",
     "parameters": [
@@ -7442,11 +7480,11 @@
   {
     "class_name": "StorageRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008E8",
+    "class_token": "0x020008E7",
     "method_name": "WriteFile",
-    "method_token": "0x060060DD",
+    "method_token": "0x060060E7",
     "old_method_id": 0,
-    "source_line": 146384,
+    "source_line": 146462,
     "return_type": "Task<WriteFileResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.WriteFileResponse>",
     "parameters": [
@@ -7482,11 +7520,11 @@
   {
     "class_name": "SystemMessagesRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008E9",
+    "class_token": "0x020008E8",
     "method_name": "DeleteSystemMessages",
-    "method_token": "0x060060DF",
+    "method_token": "0x060060E9",
     "old_method_id": 0,
-    "source_line": 146399,
+    "source_line": 146477,
     "return_type": "Task<DeleteSystemMessagesResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.DeleteSystemMessagesResponse>",
     "parameters": [
@@ -7520,11 +7558,11 @@
   {
     "class_name": "SystemMessagesRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008E9",
+    "class_token": "0x020008E8",
     "method_name": "ReadSystemMessages",
-    "method_token": "0x060060E0",
+    "method_token": "0x060060EA",
     "old_method_id": 0,
-    "source_line": 146403,
+    "source_line": 146481,
     "return_type": "Task<ReadSystemMessagesResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.ReadSystemMessagesResponse>",
     "parameters": [
@@ -7558,11 +7596,11 @@
   {
     "class_name": "SystemMessagesRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008E9",
+    "class_token": "0x020008E8",
     "method_name": "GetSystemMessages",
-    "method_token": "0x060060E1",
+    "method_token": "0x060060EB",
     "old_method_id": 0,
-    "source_line": 146407,
+    "source_line": 146485,
     "return_type": "Task<GetSystemMessagesResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetSystemMessagesResponse>",
     "parameters": [
@@ -7596,11 +7634,11 @@
   {
     "class_name": "SystemMessagesRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008E9",
+    "class_token": "0x020008E8",
     "method_name": "CountUnreadSystemMessages",
-    "method_token": "0x060060E2",
+    "method_token": "0x060060EC",
     "old_method_id": 0,
-    "source_line": 146411,
+    "source_line": 146489,
     "return_type": "Task<CountUnreadSystemMessagesResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.CountUnreadSystemMessagesResponse>",
     "parameters": [
@@ -7634,11 +7672,11 @@
   {
     "class_name": "SystemMessagesRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008E9",
+    "class_token": "0x020008E8",
     "method_name": "GetSystemMessageDetails",
-    "method_token": "0x060060E3",
+    "method_token": "0x060060ED",
     "old_method_id": 0,
-    "source_line": 146415,
+    "source_line": 146493,
     "return_type": "Task<GetSystemMessageDetailsResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.GetSystemMessageDetailsResponse>",
     "parameters": [
@@ -7672,11 +7710,11 @@
   {
     "class_name": "TestAuthRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008EA",
+    "class_token": "0x020008E9",
     "method_name": "EncryptedAuth2",
-    "method_token": "0x060060E5",
+    "method_token": "0x060060EF",
     "old_method_id": 0,
-    "source_line": 146429,
+    "source_line": 146507,
     "return_type": "Task<TestAuthResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.TestAuthResponse>",
     "parameters": [
@@ -7712,11 +7750,11 @@
   {
     "class_name": "TwitchAuthRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008EB",
+    "class_token": "0x020008EA",
     "method_name": "UnLinkAuth",
-    "method_token": "0x060060E7",
+    "method_token": "0x060060F1",
     "old_method_id": 0,
-    "source_line": 146443,
+    "source_line": 146521,
     "return_type": "Task<TwitchUnLinkAuthResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.TwitchUnLinkAuthResponse>",
     "parameters": [
@@ -7750,11 +7788,11 @@
   {
     "class_name": "TwitchAuthRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008EB",
+    "class_token": "0x020008EA",
     "method_name": "LinkAuth",
-    "method_token": "0x060060E8",
+    "method_token": "0x060060F2",
     "old_method_id": 0,
-    "source_line": 146447,
+    "source_line": 146525,
     "return_type": "Task<TwitchLinkAuthResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.TwitchLinkAuthResponse>",
     "parameters": [
@@ -7788,11 +7826,11 @@
   {
     "class_name": "VkAuthRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008ED",
+    "class_token": "0x020008EC",
     "method_name": "EncryptedAuth2",
-    "method_token": "0x060060EB",
+    "method_token": "0x060060F5",
     "old_method_id": 0,
-    "source_line": 146471,
+    "source_line": 146549,
     "return_type": "Task<VkAuthResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.VkAuthResponse>",
     "parameters": [
@@ -7828,11 +7866,11 @@
   {
     "class_name": "VkAuthRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008ED",
+    "class_token": "0x020008EC",
     "method_name": "UnLinkAuth",
-    "method_token": "0x060060EC",
+    "method_token": "0x060060F6",
     "old_method_id": 0,
-    "source_line": 146475,
+    "source_line": 146553,
     "return_type": "Task<VkUnLinkAuthResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.VkUnLinkAuthResponse>",
     "parameters": [
@@ -7866,11 +7904,11 @@
   {
     "class_name": "VkAuthRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008ED",
+    "class_token": "0x020008EC",
     "method_name": "LinkAuth",
-    "method_token": "0x060060ED",
+    "method_token": "0x060060F7",
     "old_method_id": 0,
-    "source_line": 146479,
+    "source_line": 146557,
     "return_type": "Task<VkLinkAuthResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.VkLinkAuthResponse>",
     "parameters": [
@@ -7904,11 +7942,11 @@
   {
     "class_name": "YandexAuthRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008EE",
+    "class_token": "0x020008ED",
     "method_name": "Auth",
-    "method_token": "0x060060EF",
+    "method_token": "0x060060F9",
     "old_method_id": 0,
-    "source_line": 146493,
+    "source_line": 146571,
     "return_type": "Task<YandexAuthResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.YandexAuthResponse>",
     "parameters": [
@@ -7942,11 +7980,11 @@
   {
     "class_name": "YandexAuthRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008EE",
+    "class_token": "0x020008ED",
     "method_name": "LinkAuth",
-    "method_token": "0x060060F0",
+    "method_token": "0x060060FA",
     "old_method_id": 0,
-    "source_line": 146497,
+    "source_line": 146575,
     "return_type": "Task<YandexLinkAuthResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.YandexLinkAuthResponse>",
     "parameters": [
@@ -7980,11 +8018,11 @@
   {
     "class_name": "YandexAuthRemoteService",
     "class_namespace": "Axlebolt.Bolt.Api",
-    "class_token": "0x020008EE",
+    "class_token": "0x020008ED",
     "method_name": "UnLinkAuth",
-    "method_token": "0x060060F1",
+    "method_token": "0x060060FB",
     "old_method_id": 0,
-    "source_line": 146501,
+    "source_line": 146579,
     "return_type": "Task<YandexUnLinkAuthResponse>",
     "return_full_type": "System.Threading.Tasks.Task<Axlebolt.Bolt.Protobuf.YandexUnLinkAuthResponse>",
     "parameters": [

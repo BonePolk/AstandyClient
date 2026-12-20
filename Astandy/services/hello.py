@@ -24,7 +24,7 @@ class HelloRemoteService(Service):
 
     async def hello(self: 'Astandy.StandClient'):
         request = hello.HelloRequestV2(
-            sdkVersion = "0.27.1"
+            sdkVersion = "0.27.3"
         )
 
         target = RpcTarget(2, 'HelloRemoteService', "helloV2", request.SerializeToString(), secure=False)

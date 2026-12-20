@@ -2,7 +2,7 @@
 
 An async Python client for Standoff 2. Call game methods, get events, and use SOCKS5 proxies.
 
-Last game update: Standoff 2 1.1.0.
+Last game update: Standoff 2 1.2.0f1.
 
 ## Find what you need
 

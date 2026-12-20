@@ -1,21 +1,30 @@
+import asyncio
 import unittest
 from types import SimpleNamespace
-from unittest.mock import AsyncMock, patch
+from unittest.mock import AsyncMock, MagicMock, patch
 
 from aiohttp import web
 
 from Astandy import SomniaClient, StandClient
+from Astandy.errors import AstandyConnectionError, SomniaAPIError
 
 
 class SomniaTests(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
         self.requests = []
+        self.response_overrides = {}
 
         async def handler(request):
             self.assertEqual(request.headers.get("Authorization"), "Bearer smn_test")
             self.assertNotIn("Cookie", request.headers)
             payload = await request.json() if request.method == "POST" else None
             self.requests.append((request.path, payload))
+            if request.path in self.response_overrides:
+                override = self.response_overrides[request.path]
+                if callable(override):
+                    result = override(request)
+                    return await result if asyncio.iscoroutine(result) else result
+                return override
             responses = {
                 "/api/v1/handshake": {"handshake": "ticket", "proxy": "(SOMNIA PROXY)"},
                 "/api/v1/device/run": {"result": "answer"},
@@ -163,3 +172,336 @@ class SomniaTests(unittest.IsolatedAsyncioTestCase):
                     with self.assertRaises(ValueError):
                         await self.client._connect()
                     connect.assert_not_awaited()
+
+    @staticmethod
+    def _fake_transport():
+        closed = asyncio.Event()
+        writer = MagicMock()
+        writer.close = MagicMock(side_effect=closed.set)
+        writer.wait_closed = AsyncMock()
+
+        async def readexactly(size):
+            await closed.wait()
+            raise asyncio.IncompleteReadError(b"", size)
+
+        reader = MagicMock()
+        reader.readexactly = readexactly
+        return reader, writer
+
+    async def test_api_error_details_and_types(self):
+        self.response_overrides["/api/v1/me"] = web.json_response(
+            {"detail": "subscription expired"}, status=403
+        )
+        with self.assertRaises(SomniaAPIError) as caught:
+            await self.client.somnia_me()
+        self.assertIsInstance(caught.exception, RuntimeError)
+        self.assertEqual(caught.exception.status, 403)
+        self.assertEqual(caught.exception.path, "/me")
+        self.assertEqual(caught.exception.detail, "subscription expired")
+        self.assertIn("subscription expired", str(caught.exception))
+        self.assertFalse(self.client._stopped)
+
+        self.response_overrides["/api/v1/me"] = web.Response(status=302, headers={"Location": "https://example.com"})
+        with self.assertRaises(SomniaAPIError) as caught:
+            await self.client.somnia_me()
+        self.assertEqual(caught.exception.status, 302)
+
+        self.response_overrides["/api/v1/me"] = web.Response(text="not json", content_type="application/json")
+        with self.assertRaises(SomniaAPIError):
+            await self.client.somnia_me()
+
+        self.response_overrides["/api/v1/me"] = web.json_response(["not", "dict"])
+        with self.assertRaises(SomniaAPIError):
+            await self.client.somnia_me()
+
+        self.response_overrides["/api/v1/me"] = web.Response(text="gateway down", status=502)
+        with self.assertRaises(SomniaAPIError) as caught:
+            await self.client.somnia_me()
+        self.assertEqual(caught.exception.status, 502)
+        self.assertEqual(caught.exception.detail, "gateway down")
+
+        async def slow(request):
+            await asyncio.sleep(0.2)
+            return web.json_response({"subscription_active": True})
+
+        self.client.api_timeout = 0.05
+        self.response_overrides["/api/v1/me"] = slow
+        with self.assertRaises(SomniaAPIError) as caught:
+            await self.client.somnia_me()
+        self.assertIn("timed out", str(caught.exception))
+
+        dead_client = SomniaClient("smn_test", base_url="http://127.0.0.1:1/api/v1", api_timeout=1.0)
+        with self.assertRaises(SomniaAPIError):
+            await dead_client.somnia_me()
+
+    async def test_handshake_api_error_closes_and_raises_after_retries(self):
+        self.response_overrides["/api/v1/handshake"] = lambda _: web.json_response(
+            {"error": "invalid key"}, status=401
+        )
+        client = SomniaClient(
+            "smn_test",
+            base_url=self.client.base_url,
+            reconnect_enable=True,
+            max_retry_count=3,
+        )
+        with patch.object(StandClient, "_connect", new_callable=AsyncMock) as connect:
+            with self.assertRaises(SomniaAPIError) as caught:
+                await client.start("user@gmail.com")
+            connect.assert_not_awaited()
+        self.assertEqual(caught.exception.status, 401)
+        self.assertEqual(len(self.requests), 3)
+        self.assertFalse(client._running)
+        self.assertTrue(client._disconnected.is_set())
+        self.assertFalse(client._connected.is_set())
+        self.assertFalse(client._authenticated.is_set())
+
+    async def test_data4_api_error_closes_each_attempt_and_raises_after_retries(self):
+        self.response_overrides["/api/v1/device/run"] = lambda _: web.json_response(
+            {"message": "data4 failed"}, status=500
+        )
+        client = SomniaClient(
+            "smn_test",
+            base_url=self.client.base_url,
+            reconnect_enable=True,
+            max_retry_count=3,
+        )
+        transports = [self._fake_transport() for _ in range(3)]
+        client.hello = AsyncMock()
+        client.handshake = AsyncMock()
+        client.me = AsyncMock()
+        client._warden = AsyncMock(side_effect=[
+            SimpleNamespace(values=SimpleNamespace(items={"token": "nonce"})),
+            SimpleNamespace(values=SimpleNamespace(items={"data4": "challenge"})),
+        ] * 3)
+        pending = asyncio.get_running_loop().create_future()
+        client._pending_requests["req-1"] = pending
+
+        with patch("Astandy.client.asyncio.open_connection", new_callable=AsyncMock, side_effect=transports):
+            with self.assertRaises(SomniaAPIError) as caught:
+                await client.start("user@gmail.com")
+
+        self.assertEqual(caught.exception.status, 500)
+        self.assertEqual(caught.exception.path, "/device/run")
+        self.assertEqual(caught.exception.detail, "data4 failed")
+        self.assertEqual([path for path, _ in self.requests], [
+            "/api/v1/handshake",
+            "/api/v1/device/run",
+        ] * 3)
+        for _, writer in transports:
+            writer.close.assert_called()
+            writer.wait_closed.assert_awaited_once()
+        self.assertIsNone(client._writer)
+        self.assertIsNone(client._reader)
+        self.assertIsNone(client._sock)
+        self.assertFalse(client._running)
+        self.assertTrue(client._disconnected.is_set())
+        self.assertFalse(client._connected.is_set())
+        self.assertFalse(client._authenticated.is_set())
+        self.assertIsInstance(pending.exception(), AstandyConnectionError)
+        client.me.assert_not_awaited()
+
+    async def test_data4_error_retries_and_succeeds_on_next_attempt(self):
+        attempts = {"count": 0}
+
+        async def device_run(request):
+            attempts["count"] += 1
+            if attempts["count"] == 1:
+                return web.json_response({"detail": "temporary"}, status=502)
+            return web.json_response({"result": "answer"})
+
+        self.response_overrides["/api/v1/device/run"] = device_run
+        client = SomniaClient(
+            "smn_test",
+            base_url=self.client.base_url,
+            reconnect_enable=True,
+            max_retry_count=3,
+        )
+        reader1, writer1 = self._fake_transport()
+        reader2, writer2 = self._fake_transport()
+        client.hello = AsyncMock()
+        client.handshake = AsyncMock()
+        client.me = AsyncMock()
+        client._ping_loop = AsyncMock()
+        client._warden = AsyncMock(side_effect=[
+            SimpleNamespace(values=SimpleNamespace(items={"token": "nonce1"})),
+            SimpleNamespace(values=SimpleNamespace(items={"data4": "challenge1"})),
+            SimpleNamespace(values=SimpleNamespace(items={"token": "nonce2"})),
+            SimpleNamespace(values=SimpleNamespace(items={"data4": "challenge2"})),
+            SimpleNamespace(values=SimpleNamespace(items={})),
+        ])
+        with patch(
+            "Astandy.client.asyncio.open_connection",
+            new_callable=AsyncMock,
+            side_effect=[(reader1, writer1), (reader2, writer2)],
+        ):
+            await client.start("user@gmail.com")
+            self.assertTrue(client._authenticated.is_set())
+            self.assertTrue(client._running)
+            writer1.close.assert_called()
+            writer1.wait_closed.assert_awaited_once()
+            self.assertEqual(client._connect_attempts_number, 0)
+            await client.stop()
+        writer2.close.assert_called()
+        writer2.wait_closed.assert_awaited_once()
+        self.assertEqual(sum(1 for path, _ in self.requests if path == "/api/v1/handshake"), 2)
+
+    async def test_data4_missing_and_invalid_result_close_connection(self):
+        cases = [
+            (
+                "missing data4",
+                [
+                    SimpleNamespace(values=SimpleNamespace(items={"token": "nonce"})),
+                    SimpleNamespace(values=SimpleNamespace(items={})),
+                ] * 2,
+                None,
+                RuntimeError,
+                "data4 challenge",
+            ),
+            (
+                "missing result",
+                [
+                    SimpleNamespace(values=SimpleNamespace(items={"token": "nonce"})),
+                    SimpleNamespace(values=SimpleNamespace(items={"data4": "challenge"})),
+                ] * 2,
+                lambda _: web.json_response({"ok": True}),
+                SomniaAPIError,
+                "result",
+            ),
+            (
+                "warden feature error",
+                [
+                    SimpleNamespace(values=SimpleNamespace(items={"token": "nonce"})),
+                    SimpleNamespace(values=SimpleNamespace(items={"data4": "challenge"})),
+                    RuntimeError("warden rejected data4"),
+                ] * 2,
+                lambda _: web.json_response({"result": "answer"}),
+                RuntimeError,
+                "warden rejected data4",
+            ),
+        ]
+        for label, warden_effects, override, exc_type, pattern in cases:
+            with self.subTest(label=label):
+                self.requests.clear()
+                if override is not None:
+                    self.response_overrides["/api/v1/device/run"] = override
+                else:
+                    self.response_overrides.pop("/api/v1/device/run", None)
+                client = SomniaClient(
+                    "smn_test",
+                    base_url=self.client.base_url,
+                    reconnect_enable=True,
+                    max_retry_count=2,
+                )
+                transports = [self._fake_transport() for _ in range(2)]
+                client.hello = AsyncMock()
+                client.handshake = AsyncMock()
+                client.me = AsyncMock()
+                client._warden = AsyncMock(side_effect=warden_effects)
+                with patch("Astandy.client.asyncio.open_connection", new_callable=AsyncMock, side_effect=transports):
+                    with self.assertRaisesRegex(exc_type, pattern):
+                        await client.start("user@gmail.com")
+                for _, writer in transports:
+                    writer.close.assert_called()
+                    writer.wait_closed.assert_awaited_once()
+                self.assertFalse(client._running)
+                self.assertTrue(client._disconnected.is_set())
+                self.assertEqual(sum(1 for path, _ in self.requests if path == "/api/v1/handshake"), 2)
+
+    async def test_api_error_while_connected_closes_connection_and_retries(self):
+        client = SomniaClient(
+            "smn_test",
+            base_url=self.client.base_url,
+            reconnect_enable=True,
+            max_retry_count=2,
+        )
+        reader1, writer1 = self._fake_transport()
+        reader2, writer2 = self._fake_transport()
+        client.hello = AsyncMock()
+        client.handshake = AsyncMock()
+        client.me = AsyncMock()
+        client._ping_loop = AsyncMock()
+        client._warden = AsyncMock(side_effect=[
+            SimpleNamespace(values=SimpleNamespace(items={"token": "nonce"})),
+            SimpleNamespace(values=SimpleNamespace(items={"data4": "challenge"})),
+            SimpleNamespace(values=SimpleNamespace(items={})),
+            SimpleNamespace(values=SimpleNamespace(items={"token": "nonce2"})),
+            SimpleNamespace(values=SimpleNamespace(items={"data4": "challenge2"})),
+            SimpleNamespace(values=SimpleNamespace(items={})),
+        ])
+        with patch(
+            "Astandy.client.asyncio.open_connection",
+            new_callable=AsyncMock,
+            side_effect=[(reader1, writer1), (reader2, writer2)],
+        ):
+            await client.start("user@gmail.com")
+            self.assertTrue(client._running)
+            self.response_overrides["/api/v1/me"] = web.json_response({"detail": "banned"}, status=403)
+            with self.assertRaises(SomniaAPIError):
+                await client.somnia_me()
+            await asyncio.sleep(0.05)
+            writer1.close.assert_called()
+            writer1.wait_closed.assert_awaited_once()
+            self.assertTrue(client._running)
+            self.assertEqual(sum(1 for path, _ in self.requests if path == "/api/v1/handshake"), 2)
+            await client.stop()
+        writer2.close.assert_called()
+        writer2.wait_closed.assert_awaited_once()
+        self.assertIsNone(client._writer)
+        self.assertTrue(client._stopped)
+        self.assertFalse(client._running)
+        self.assertTrue(client._disconnected.is_set())
+
+    async def test_restart_works_after_pre_connect_api_error(self):
+        self.response_overrides["/api/v1/me"] = web.json_response({"detail": "temp"}, status=500)
+        client = SomniaClient("smn_test", base_url=self.client.base_url)
+        with self.assertRaises(SomniaAPIError):
+            await client.somnia_me()
+        self.assertFalse(client._stopped)
+        with patch.object(StandClient, "start", new_callable=AsyncMock) as start:
+            await client.start("user@gmail.com")
+            start.assert_awaited_once()
+
+    async def test_data4_error_during_reconnect_closes_and_raises_after_retries(self):
+        client = SomniaClient(
+            "smn_test",
+            base_url=self.client.base_url,
+            reconnect_enable=True,
+            max_retry_count=2,
+        )
+        reader1, writer1 = self._fake_transport()
+        reader2, writer2 = self._fake_transport()
+        reader3, writer3 = self._fake_transport()
+        client.hello = AsyncMock()
+        client.handshake = AsyncMock()
+        client.me = AsyncMock()
+        client._ping_loop = AsyncMock()
+        client._warden = AsyncMock(side_effect=[
+            SimpleNamespace(values=SimpleNamespace(items={"token": "nonce"})),
+            SimpleNamespace(values=SimpleNamespace(items={"data4": "challenge"})),
+            SimpleNamespace(values=SimpleNamespace(items={})),
+            SimpleNamespace(values=SimpleNamespace(items={"token": "nonce2"})),
+            SimpleNamespace(values=SimpleNamespace(items={"data4": "challenge2"})),
+            SimpleNamespace(values=SimpleNamespace(items={"token": "nonce3"})),
+            SimpleNamespace(values=SimpleNamespace(items={"data4": "challenge3"})),
+        ])
+        with patch(
+            "Astandy.client.asyncio.open_connection",
+            new_callable=AsyncMock,
+            side_effect=[(reader1, writer1), (reader2, writer2), (reader3, writer3)],
+        ):
+            await client.start("user@gmail.com")
+            self.response_overrides["/api/v1/device/run"] = lambda _: web.json_response(
+                {"detail": "device error"}, status=422
+            )
+            client._running = False
+            writer1.close()
+            with self.assertRaises(SomniaAPIError) as caught:
+                await client._run_task
+        self.assertEqual(caught.exception.status, 422)
+        writer2.close.assert_called()
+        writer2.wait_closed.assert_awaited_once()
+        writer3.close.assert_called()
+        writer3.wait_closed.assert_awaited_once()
+        self.assertFalse(client._running)
+        self.assertTrue(client._disconnected.is_set())
+        self.assertEqual(sum(1 for path, _ in self.requests if path == "/api/v1/handshake"), 3)

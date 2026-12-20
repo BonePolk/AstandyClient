@@ -78,18 +78,16 @@ LOBBY_CHAT: BanScope
 MATCH_CHAT: BanScope
 
 class PlayInGame(_message.Message):
-    __slots__ = ("gameCode", "gameVersion", "lobbyId", "photonGame", "lobbyName")
+    __slots__ = ("gameCode", "gameVersion", "lobbyId", "photonGame")
     GAMECODE_FIELD_NUMBER: _ClassVar[int]
     GAMEVERSION_FIELD_NUMBER: _ClassVar[int]
     LOBBYID_FIELD_NUMBER: _ClassVar[int]
     PHOTONGAME_FIELD_NUMBER: _ClassVar[int]
-    LOBBYNAME_FIELD_NUMBER: _ClassVar[int]
     gameCode: str
     gameVersion: str
     lobbyId: str
     photonGame: _common_message_pb2.PhotonGame
-    lobbyName: str
-    def __init__(self, gameCode: _Optional[str] = ..., gameVersion: _Optional[str] = ..., lobbyId: _Optional[str] = ..., photonGame: _Optional[_Union[_common_message_pb2.PhotonGame, _Mapping]] = ..., lobbyName: _Optional[str] = ...) -> None: ...
+    def __init__(self, gameCode: _Optional[str] = ..., gameVersion: _Optional[str] = ..., lobbyId: _Optional[str] = ..., photonGame: _Optional[_Union[_common_message_pb2.PhotonGame, _Mapping]] = ...) -> None: ...
 
 class PlayerStatus(_message.Message):
     __slots__ = ("gpid", "playInGame", "onlineStatus")
@@ -256,18 +254,6 @@ class GetPlayerByIdRequest(_message.Message):
     def __init__(self, gpid: _Optional[str] = ...) -> None: ...
 
 class GetPlayerByIdResponse(_message.Message):
-    __slots__ = ("player",)
-    PLAYER_FIELD_NUMBER: _ClassVar[int]
-    player: Player
-    def __init__(self, player: _Optional[_Union[Player, _Mapping]] = ...) -> None: ...
-
-class GetPlayerByUidRequest(_message.Message):
-    __slots__ = ("uid",)
-    UID_FIELD_NUMBER: _ClassVar[int]
-    uid: str
-    def __init__(self, uid: _Optional[str] = ...) -> None: ...
-
-class GetPlayerByUidResponse(_message.Message):
     __slots__ = ("player",)
     PLAYER_FIELD_NUMBER: _ClassVar[int]
     player: Player

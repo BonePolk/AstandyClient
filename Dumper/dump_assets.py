@@ -16,8 +16,38 @@ from api_methods_dumper import (
 )
 
 
+def index_dump_types(source: Path) -> dict[str, set[str]]:
+    types: dict[str, set[str]] = {}
+    namespace = None
+    with source.open() as stream:
+        for line in stream:
+            if line.startswith('// Namespace: '):
+                namespace = line.strip().removeprefix('// Namespace: ')
+                continue
+            match = re.match(r'^public (?:sealed )?(?:class|struct|interface) (\w+)\b', line)
+            if match and namespace:
+                types.setdefault(match[1], set()).add(f'{namespace}.{match[1]}')
+    return types
+
+
+def resolve_task_response(line: str, method_name: str, payload, dump_types: dict[str, set[str]]):
+    match = re.search(rf'public (?:abstract )?Task<([^>]+)> {re.escape(method_name)}\(', line)
+    if not match:
+        return None, None
+    short = match[1].strip()
+    candidates = dump_types.get(short, set())
+    if len(candidates) > 1 and payload and payload.namespace:
+        preferred = f'{payload.namespace}.{short}'
+        if preferred in candidates:
+            return short, preferred
+    if len(candidates) != 1:
+        raise ValueError(f'Ambiguous or missing response type for {method_name}: {short} -> {sorted(candidates)}')
+    return short, next(iter(candidates))
+
+
 def extract(dll: Path, source: Path):
     dn = dnfile.dnPE(str(dll))
+    dump_types = index_dump_types(source)
     classes = {}
     method_ids = {id(row): n for n, row in enumerate(dn.net.mdtables.MethodDef, 1)}
     for n, row in enumerate(dn.net.mdtables.TypeDef, 1):
@@ -69,11 +99,18 @@ def extract(dll: Path, source: Path):
             payload = first_request_parameter(params)
             if kind == 'Rpc':
                 response = task_response_type(signature['return_type'])
+                response_short = response.short() if response else None
+                response_full = response.full() if response else None
+                if response is None and signature['return_type'].full() == 'object':
+                    response_short, response_full = resolve_task_response(line, match[1], payload, dump_types)
+                    if response_short and response_full:
+                        record['return_type'] = f'Task<{response_short}>'
+                        record['return_full_type'] = f'System.Threading.Tasks.Task<{response_full}>'
                 record.update(service=owner, rpc_code=code, encrypted=None,
                               request_type=payload.short() if payload else None,
                               request_full_type=payload.full() if payload else None,
-                              response_type=response.short() if response else None,
-                              response_full_type=response.full() if response else None)
+                              response_type=response_short,
+                              response_full_type=response_full)
                 methods.append(record)
             else:
                 record.update(listener=owner, event_code=code,

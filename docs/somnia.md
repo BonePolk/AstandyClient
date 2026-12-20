@@ -67,7 +67,7 @@ If the proxy address is missing, empty, or `(SOMNIA PROXY)`, the client connects
 - `await client.me()` gets your player profile from the game.
 - `await client.idle()` keeps the client running; `await client.stop()` stops it.
 
-Add `@client.OnConnect()` handlers before `start()`. During setup, the client gets a handshake, a Warden token, and a data4 challenge. It calls `/device/run`, sends the result to Warden, and gets the player profile. If an HTTP request fails, including with code 403 or 422, the connection attempt fails. The client retries up to the connection attempt limit.
+Add `@client.OnConnect()` handlers before `start()`. During setup, the client gets a handshake, a Warden token, and a data4 challenge. It calls `/device/run`, sends the result to Warden, and gets the player profile. If a Somnia API request fails (including HTTP errors, timeouts, or invalid responses) or `data4`/initialization fails, the client immediately closes the current connection completely, retries up to `max_retry_count`, and raises `SomniaAPIError` (or the underlying error) once retries are exhausted.
 
 ## Python reference
 

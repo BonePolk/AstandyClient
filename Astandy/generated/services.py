@@ -13,6 +13,7 @@ from .protos import chat_message_pb2
 from .protos import clan_actions_message_pb2
 from .protos import clan_messages_message_pb2
 from .protos import clan_stats_message_pb2
+from .protos import cloud_code_message_pb2
 from .protos import common_message_pb2
 from .protos import content_creator_message_pb2
 from .protos import dlc_message_pb2
@@ -1484,6 +1485,29 @@ class ClanStatsRemoteService:
 
 
 
+class CloudCodeRemoteService:
+    _run_CODE = 777
+    _run_METHOD = 'run'
+
+    @staticmethod
+    def runRequest(request: cloud_code_message_pb2.RunScriptRequest):
+        return RpcTarget(CloudCodeRemoteService._run_CODE, 'CloudCodeRemoteService', CloudCodeRemoteService._run_METHOD, request.SerializeToString(), secure=None)
+
+    @staticmethod
+    def runResponse(response) -> cloud_code_message_pb2.RunScriptResponse:
+        return Parser.parse_rpc_response(response, cloud_code_message_pb2.RunScriptResponse)
+
+    @staticmethod
+    async def run(client, request: cloud_code_message_pb2.RunScriptRequest, timeout=None):
+        target = CloudCodeRemoteService.runRequest(request)
+        if timeout is None:
+            response = await client.rpc_call(target)
+        else:
+            response = await client.rpc_call(target, timeout=timeout)
+        return CloudCodeRemoteService.runResponse(response)
+
+
+
 class ContentCreatorRemoteService:
     _unsubscribeCreator_CODE = 293
     _unsubscribeCreator_METHOD = 'unsubscribeCreator'
@@ -2461,8 +2485,6 @@ class IdTokenRemoteService:
 
 
 class InventoryRemoteService:
-    _setItemsModificationsEncrypted_CODE = 51
-    _setItemsModificationsEncrypted_METHOD = 'setItemsModificationsEncrypted'
     _getPlayerInventoryEncrypted_CODE = 53
     _getPlayerInventoryEncrypted_METHOD = 'getPlayerInventoryEncrypted'
     _getInventoryItemDefinitionsEncrypted_CODE = 54
@@ -2489,23 +2511,6 @@ class InventoryRemoteService:
     _getOtherPlayerPublicItemsEncrypted_METHOD = 'getOtherPlayerPublicItemsEncrypted'
     _mountInventoryItemEncrypted_CODE = 58
     _mountInventoryItemEncrypted_METHOD = 'mountInventoryItemEncrypted'
-
-    @staticmethod
-    def setItemsModificationsEncryptedRequest(request: inventory_message_pb2.SetItemsModificationsRequest):
-        return RpcTarget(InventoryRemoteService._setItemsModificationsEncrypted_CODE, 'InventoryRemoteService', InventoryRemoteService._setItemsModificationsEncrypted_METHOD, request.SerializeToString(), secure=None)
-
-    @staticmethod
-    def setItemsModificationsEncryptedResponse(response) -> inventory_message_pb2.SetItemsModificationsResponse:
-        return Parser.parse_rpc_response(response, inventory_message_pb2.SetItemsModificationsResponse)
-
-    @staticmethod
-    async def setItemsModificationsEncrypted(client, request: inventory_message_pb2.SetItemsModificationsRequest, timeout=None):
-        target = InventoryRemoteService.setItemsModificationsEncryptedRequest(request)
-        if timeout is None:
-            response = await client.rpc_call(target)
-        else:
-            response = await client.rpc_call(target, timeout=timeout)
-        return InventoryRemoteService.setItemsModificationsEncryptedResponse(response)
 
     @staticmethod
     def getPlayerInventoryEncryptedRequest(request: inventory_message_pb2.GetPlayerInventoryRequest):
@@ -2728,9 +2733,6 @@ class InventoryRemoteService:
             response = await client.rpc_call(target, timeout=timeout)
         return InventoryRemoteService.mountInventoryItemEncryptedResponse(response)
 
-    setInventoryItemsPropertiesEncrypted = setItemsModificationsEncrypted
-    setInventoryItemsPropertiesEncryptedRequest = setItemsModificationsEncryptedRequest
-    setInventoryItemsPropertiesEncryptedResponse = setItemsModificationsEncryptedResponse
 
 
 class LeaderboardRemoteService:
@@ -3086,6 +3088,8 @@ class MatchmakingRemoteService:
     _setLobbyMaxMembers_METHOD = 'setLobbyMaxMembers'
     _setLobbyJoinable_CODE = 71
     _setLobbyJoinable_METHOD = 'setLobbyJoinable'
+    _getLobby_CODE = 82
+    _getLobby_METHOD = 'getLobby'
     _setLobbyData_CODE = 70
     _setLobbyData_METHOD = 'setLobbyData'
     _joinLobbyAs_CODE = 76
@@ -3165,6 +3169,23 @@ class MatchmakingRemoteService:
         else:
             response = await client.rpc_call(target, timeout=timeout)
         return MatchmakingRemoteService.setLobbyJoinableResponse(response)
+
+    @staticmethod
+    def getLobbyRequest(request: matchmaking_message_pb2.GetLobbyRequest):
+        return RpcTarget(MatchmakingRemoteService._getLobby_CODE, 'MatchmakingRemoteService', MatchmakingRemoteService._getLobby_METHOD, request.SerializeToString(), secure=None)
+
+    @staticmethod
+    def getLobbyResponse(response) -> matchmaking_message_pb2.GetLobbyResponse:
+        return Parser.parse_rpc_response(response, matchmaking_message_pb2.GetLobbyResponse)
+
+    @staticmethod
+    async def getLobby(client, request: matchmaking_message_pb2.GetLobbyRequest, timeout=None):
+        target = MatchmakingRemoteService.getLobbyRequest(request)
+        if timeout is None:
+            response = await client.rpc_call(target)
+        else:
+            response = await client.rpc_call(target, timeout=timeout)
+        return MatchmakingRemoteService.getLobbyResponse(response)
 
     @staticmethod
     def setLobbyDataRequest(request: matchmaking_message_pb2.SetLobbyDataRequest):
@@ -3413,6 +3434,9 @@ class MatchmakingRemoteService:
     setLobbyJoinable2 = setLobbyJoinable
     setLobbyJoinable2Request = setLobbyJoinableRequest
     setLobbyJoinable2Response = setLobbyJoinableResponse
+    getLobby2 = getLobby
+    getLobby2Request = getLobbyRequest
+    getLobby2Response = getLobbyResponse
     setLobbyData2 = setLobbyData
     setLobbyData2Request = setLobbyDataRequest
     setLobbyData2Response = setLobbyDataResponse
@@ -4508,6 +4532,7 @@ class services:
     ClanMessagesRemoteService = ClanMessagesRemoteService
     ClanRemoteService = ClanRemoteService
     ClanStatsRemoteService = ClanStatsRemoteService
+    CloudCodeRemoteService = CloudCodeRemoteService
     ContentCreatorRemoteService = ContentCreatorRemoteService
     DlcDefinitionRemoteService = DlcDefinitionRemoteService
     FacebookAuthRemoteService = FacebookAuthRemoteService
@@ -4561,6 +4586,7 @@ __all__ = [
     'ClanMessagesRemoteService',
     'ClanRemoteService',
     'ClanStatsRemoteService',
+    'CloudCodeRemoteService',
     'ContentCreatorRemoteService',
     'DlcDefinitionRemoteService',
     'FacebookAuthRemoteService',

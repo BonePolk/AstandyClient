@@ -13,7 +13,11 @@ for i in range(n):
   for off in range(s[4],s[4]+s[5],s[9]):
    a,info,v=struct.unpack_from('<QQq',binary,off)
    if info & 0xffffffff==1027:relocs[a]=v
-literals={int(a,16):s for s in json.load(open('assets/stringliteral.json')) for a in s['addresses']}
+literals={}
+for idx,s in enumerate(json.load(open('assets/stringliteral.json'))):
+ entry={**s,'index':s.get('index',idx)}
+ for a in s['addresses'] if 'addresses' in s else [s['address']]:
+  literals[int(a,16)]=entry
 def read(a):
  if a in literals:return ('string',a)
  if a in relocs:return relocs[a]

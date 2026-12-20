@@ -151,8 +151,10 @@ class SendFriendMsgRequest(_message.Message):
     def __init__(self, friendGpid: _Optional[str] = ..., msg: _Optional[str] = ...) -> None: ...
 
 class SendFriendMsgResponse(_message.Message):
-    __slots__ = ()
-    def __init__(self) -> None: ...
+    __slots__ = ("msg",)
+    MSG_FIELD_NUMBER: _ClassVar[int]
+    msg: str
+    def __init__(self, msg: _Optional[str] = ...) -> None: ...
 
 class ReadFriendMsgsRequest(_message.Message):
     __slots__ = ("friendGpid",)

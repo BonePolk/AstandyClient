@@ -147,8 +147,12 @@ class StandClient(Services, BaseEvents, Generated):
             
             if self._sock:
                 self._sock.close()
-        except ssl.SSLError:
+        except (ssl.SSLError, OSError):
             self.logger.warning('Server sent data after connection closed!')
+        finally:
+            self._writer = None
+            self._reader = None
+            self._sock = None
 
         self._disconnected.set()
         self._authenticated.clear()
@@ -178,8 +182,11 @@ class StandClient(Services, BaseEvents, Generated):
         )
 
         if self._run_task in done:
-            self._authenticated.set()
-            await wait_task
+            wait_task.cancel()
+            try:
+                await wait_task
+            except asyncio.CancelledError:
+                pass
             if self._run_task.exception(): raise self._run_task.exception()
 
     async def idle(self):

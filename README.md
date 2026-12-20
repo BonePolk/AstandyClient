@@ -1,12 +1,12 @@
 # Astandy
 
-An async Python client for Standoff 2, updated for game version **1.1.0**. Call game methods, receive events, and use SOCKS5 proxies.
+An async Python client for Standoff 2, updated for game version **1.2.0f1**. Call game methods, receive events, and use SOCKS5 proxies.
 
 [Documentation](https://astandyclient.readthedocs.io/en/latest/) · [Telegram channel](https://t.me/astandy_api)
 
 - Open source
 - Async
-- Full 1.1.0 support
+- Full 1.2.0f1 support
 - Method dumper
 
 Use [SomniaClient](https://astandyclient.readthedocs.io/en/latest/somnia/) for full access to the game API. It handles the handshake and Warden checks to avoid bans caused by missing checks.

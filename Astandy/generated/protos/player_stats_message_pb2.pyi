@@ -185,3 +185,11 @@ class OnStatsUpdatedEvent(_message.Message):
     updatedStats: _containers.RepeatedCompositeFieldContainer[PlayerStat]
     updatedDate: int
     def __init__(self, updatedStats: _Optional[_Iterable[_Union[PlayerStat, _Mapping]]] = ..., updatedDate: _Optional[int] = ...) -> None: ...
+
+class OnStatsUpdatedQueueEvent(_message.Message):
+    __slots__ = ("updatedStats", "updatedDate")
+    UPDATEDSTATS_FIELD_NUMBER: _ClassVar[int]
+    UPDATEDDATE_FIELD_NUMBER: _ClassVar[int]
+    updatedStats: _containers.RepeatedCompositeFieldContainer[PlayerStat]
+    updatedDate: int
+    def __init__(self, updatedStats: _Optional[_Iterable[_Union[PlayerStat, _Mapping]]] = ..., updatedDate: _Optional[int] = ...) -> None: ...

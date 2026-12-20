@@ -44,3 +44,13 @@ class AstandyConnectionError(ConnectionError):
         self.request_id = request_id
         self.service = service
         self.method = method
+
+
+class SomniaAPIError(RuntimeError):
+    """A Somnia API request failed or returned an invalid response."""
+
+    def __init__(self, message, *, status=None, path=None, detail=None):
+        super().__init__(message)
+        self.status = status
+        self.path = path
+        self.detail = detail

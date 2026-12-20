@@ -17,7 +17,7 @@ import groups_message_pb2 as groups__message__pb2
 import friends_message_pb2 as friends__message__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x12\x63hat_message.proto\x12\x11\x63om.axlebolt.bolt\x1a\x14\x63ommon_message.proto\x1a\x14groups_message.proto\x1a\x15\x66riends_message.proto\"\xa1\x01\n\x08\x43hatUser\x12/\n\x06player\x18\x01 \x01(\x0b\x32\x1f.com.axlebolt.bolt.PlayerFriend\x12\'\n\x05group\x18\x02 \x01(\x0b\x32\x18.com.axlebolt.bolt.Group\x12\x0f\n\x07message\x18\x03 \x01(\t\x12\x11\n\ttimestamp\x18\x04 \x01(\x03\x12\x17\n\x0funreadMsgsCount\x18\x05 \x01(\x05\"p\n\x0c\x43hatUserLite\x12\x12\n\nfriendGpid\x18\x01 \x01(\t\x12\x0f\n\x07groupId\x18\x02 \x01(\t\x12\x0f\n\x07message\x18\x03 \x01(\t\x12\x11\n\ttimestamp\x18\x04 \x01(\x03\x12\x17\n\x0funreadMsgsCount\x18\x05 \x01(\x05\"U\n\x0bUserMessage\x12\x12\n\nsenderGpid\x18\x01 \x01(\t\x12\x0f\n\x07message\x18\x02 \x01(\t\x12\x11\n\ttimestamp\x18\x03 \x01(\x03\x12\x0e\n\x06isRead\x18\x04 \x01(\x08\"O\n\x15GlobalChatUserMessage\x12\x0f\n\x07message\x18\x01 \x01(\t\x12\x12\n\nsenderGpid\x18\x02 \x01(\t\x12\x11\n\ttimestamp\x18\x03 \x01(\x03\"\x19\n\x17GetChatUsersLiteRequest\"N\n\x18GetChatUsersLiteResponse\x12\x32\n\tchatUsers\x18\x01 \x03(\x0b\x32\x1f.com.axlebolt.bolt.ChatUserLite\"B\n\x19GetChatUsersByPageRequest\x12%\n\x04page\x18\x01 \x01(\x0b\x32\x17.com.axlebolt.bolt.Page\"L\n\x1aGetChatUsersByPageResponse\x12.\n\tchatUsers\x18\x01 \x03(\x0b\x32\x1b.com.axlebolt.bolt.ChatUser\"H\n\x1bGetChatUsersByOffsetRequest\x12)\n\x06offset\x18\x01 \x01(\x0b\x32\x19.com.axlebolt.bolt.Offset\"N\n\x1cGetChatUsersByOffsetResponse\x12.\n\tchatUsers\x18\x01 \x03(\x0b\x32\x1b.com.axlebolt.bolt.ChatUser\" \n\x1eGetUnreadChatUsersCountRequest\"0\n\x1fGetUnreadChatUsersCountResponse\x12\r\n\x05\x63ount\x18\x01 \x01(\x05\"W\n\x1aGetFriendMsgsByPageRequest\x12\x12\n\nfriendGpid\x18\x01 \x01(\t\x12%\n\x04page\x18\x02 \x01(\x0b\x32\x17.com.axlebolt.bolt.Page\"(\n\x12GetChatUserRequest\x12\x12\n\nfriendGpid\x18\x01 \x01(\t\"D\n\x13GetChatUserResponse\x12-\n\x08\x63hatUser\x18\x01 \x01(\x0b\x32\x1b.com.axlebolt.bolt.ChatUser\"O\n\x1bGetFriendMsgsByPageResponse\x12\x30\n\x08messages\x18\x01 \x03(\x0b\x32\x1e.com.axlebolt.bolt.UserMessage\"]\n\x1cGetFriendMsgsByOffsetRequest\x12\x12\n\nfriendGpid\x18\x01 \x01(\t\x12)\n\x06offset\x18\x02 \x01(\x0b\x32\x19.com.axlebolt.bolt.Offset\"Q\n\x1dGetFriendMsgsByOffsetResponse\x12\x30\n\x08messages\x18\x01 \x03(\x0b\x32\x1e.com.axlebolt.bolt.UserMessage\"7\n\x14SendFriendMsgRequest\x12\x12\n\nfriendGpid\x18\x01 \x01(\t\x12\x0b\n\x03msg\x18\x02 \x01(\t\"\x17\n\x15SendFriendMsgResponse\"+\n\x15ReadFriendMsgsRequest\x12\x12\n\nfriendGpid\x18\x01 \x01(\t\"\x18\n\x16ReadFriendMsgsResponse\"-\n\x17\x44\x65leteFriendMsgsRequest\x12\x12\n\nfriendGpid\x18\x01 \x01(\t\"\x1a\n\x18\x44\x65leteFriendMsgsResponse\"F\n\x13GetGroupMsgsRequest\x12\x0f\n\x07groupId\x18\x01 \x01(\t\x12\x0c\n\x04page\x18\x02 \x01(\x05\x12\x10\n\x08pageSize\x18\x03 \x01(\x05\"H\n\x14GetGroupMsgsResponse\x12\x30\n\x08messages\x18\x01 \x03(\x0b\x32\x1e.com.axlebolt.bolt.UserMessage\"3\n\x13SendGroupMsgRequest\x12\x0f\n\x07groupId\x18\x01 \x01(\t\x12\x0b\n\x03msg\x18\x02 \x01(\t\"\x16\n\x14SendGroupMsgResponse\"I\n\x15GetGlobalMsgsResponse\x12\x30\n\x08messages\x18\x01 \x03(\x0b\x32\x1e.com.axlebolt.bolt.UserMessage\"6\n\x14SendGlobalMsgRequest\x12\r\n\x05topic\x18\x01 \x01(\t\x12\x0f\n\x07message\x18\x02 \x01(\t\"\'\n\x14ReadGroupMsgsRequest\x12\x0f\n\x07groupId\x18\x01 \x01(\t\"\x17\n\x15ReadGroupMsgsResponse\")\n\x16\x44\x65leteGroupMsgsRequest\x12\x0f\n\x07groupId\x18\x01 \x01(\t\"\x19\n\x17\x44\x65leteGroupMsgsResponse\">\n\x1cSendGlobalChatMessageRequest\x12\r\n\x05topic\x18\x01 \x01(\t\x12\x0f\n\x07message\x18\x02 \x01(\t\"\x1f\n\x1dSendGlobalChatMessageResponse\"]\n OnIncomingGlobalChatMessageEvent\x12\x39\n\x07message\x18\x01 \x01(\x0b\x32(.com.axlebolt.bolt.GlobalChatUserMessage\"G\n\x14OnMsgFromFriendEvent\x12/\n\x07message\x18\x01 \x01(\x0b\x32\x1e.com.axlebolt.bolt.UserMessageB5\n\x1a\x63om.axlebolt.bolt.protobuf\xaa\x02\x16\x41xlebolt.Bolt.Protobufb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x12\x63hat_message.proto\x12\x11\x63om.axlebolt.bolt\x1a\x14\x63ommon_message.proto\x1a\x14groups_message.proto\x1a\x15\x66riends_message.proto\"\xa1\x01\n\x08\x43hatUser\x12/\n\x06player\x18\x01 \x01(\x0b\x32\x1f.com.axlebolt.bolt.PlayerFriend\x12\'\n\x05group\x18\x02 \x01(\x0b\x32\x18.com.axlebolt.bolt.Group\x12\x0f\n\x07message\x18\x03 \x01(\t\x12\x11\n\ttimestamp\x18\x04 \x01(\x03\x12\x17\n\x0funreadMsgsCount\x18\x05 \x01(\x05\"p\n\x0c\x43hatUserLite\x12\x12\n\nfriendGpid\x18\x01 \x01(\t\x12\x0f\n\x07groupId\x18\x02 \x01(\t\x12\x0f\n\x07message\x18\x03 \x01(\t\x12\x11\n\ttimestamp\x18\x04 \x01(\x03\x12\x17\n\x0funreadMsgsCount\x18\x05 \x01(\x05\"U\n\x0bUserMessage\x12\x12\n\nsenderGpid\x18\x01 \x01(\t\x12\x0f\n\x07message\x18\x02 \x01(\t\x12\x11\n\ttimestamp\x18\x03 \x01(\x03\x12\x0e\n\x06isRead\x18\x04 \x01(\x08\"O\n\x15GlobalChatUserMessage\x12\x0f\n\x07message\x18\x01 \x01(\t\x12\x12\n\nsenderGpid\x18\x02 \x01(\t\x12\x11\n\ttimestamp\x18\x03 \x01(\x03\"\x19\n\x17GetChatUsersLiteRequest\"N\n\x18GetChatUsersLiteResponse\x12\x32\n\tchatUsers\x18\x01 \x03(\x0b\x32\x1f.com.axlebolt.bolt.ChatUserLite\"B\n\x19GetChatUsersByPageRequest\x12%\n\x04page\x18\x01 \x01(\x0b\x32\x17.com.axlebolt.bolt.Page\"L\n\x1aGetChatUsersByPageResponse\x12.\n\tchatUsers\x18\x01 \x03(\x0b\x32\x1b.com.axlebolt.bolt.ChatUser\"H\n\x1bGetChatUsersByOffsetRequest\x12)\n\x06offset\x18\x01 \x01(\x0b\x32\x19.com.axlebolt.bolt.Offset\"N\n\x1cGetChatUsersByOffsetResponse\x12.\n\tchatUsers\x18\x01 \x03(\x0b\x32\x1b.com.axlebolt.bolt.ChatUser\" \n\x1eGetUnreadChatUsersCountRequest\"0\n\x1fGetUnreadChatUsersCountResponse\x12\r\n\x05\x63ount\x18\x01 \x01(\x05\"W\n\x1aGetFriendMsgsByPageRequest\x12\x12\n\nfriendGpid\x18\x01 \x01(\t\x12%\n\x04page\x18\x02 \x01(\x0b\x32\x17.com.axlebolt.bolt.Page\"(\n\x12GetChatUserRequest\x12\x12\n\nfriendGpid\x18\x01 \x01(\t\"D\n\x13GetChatUserResponse\x12-\n\x08\x63hatUser\x18\x01 \x01(\x0b\x32\x1b.com.axlebolt.bolt.ChatUser\"O\n\x1bGetFriendMsgsByPageResponse\x12\x30\n\x08messages\x18\x01 \x03(\x0b\x32\x1e.com.axlebolt.bolt.UserMessage\"]\n\x1cGetFriendMsgsByOffsetRequest\x12\x12\n\nfriendGpid\x18\x01 \x01(\t\x12)\n\x06offset\x18\x02 \x01(\x0b\x32\x19.com.axlebolt.bolt.Offset\"Q\n\x1dGetFriendMsgsByOffsetResponse\x12\x30\n\x08messages\x18\x01 \x03(\x0b\x32\x1e.com.axlebolt.bolt.UserMessage\"7\n\x14SendFriendMsgRequest\x12\x12\n\nfriendGpid\x18\x01 \x01(\t\x12\x0b\n\x03msg\x18\x02 \x01(\t\"$\n\x15SendFriendMsgResponse\x12\x0b\n\x03msg\x18\x01 \x01(\t\"+\n\x15ReadFriendMsgsRequest\x12\x12\n\nfriendGpid\x18\x01 \x01(\t\"\x18\n\x16ReadFriendMsgsResponse\"-\n\x17\x44\x65leteFriendMsgsRequest\x12\x12\n\nfriendGpid\x18\x01 \x01(\t\"\x1a\n\x18\x44\x65leteFriendMsgsResponse\"F\n\x13GetGroupMsgsRequest\x12\x0f\n\x07groupId\x18\x01 \x01(\t\x12\x0c\n\x04page\x18\x02 \x01(\x05\x12\x10\n\x08pageSize\x18\x03 \x01(\x05\"H\n\x14GetGroupMsgsResponse\x12\x30\n\x08messages\x18\x01 \x03(\x0b\x32\x1e.com.axlebolt.bolt.UserMessage\"3\n\x13SendGroupMsgRequest\x12\x0f\n\x07groupId\x18\x01 \x01(\t\x12\x0b\n\x03msg\x18\x02 \x01(\t\"\x16\n\x14SendGroupMsgResponse\"I\n\x15GetGlobalMsgsResponse\x12\x30\n\x08messages\x18\x01 \x03(\x0b\x32\x1e.com.axlebolt.bolt.UserMessage\"6\n\x14SendGlobalMsgRequest\x12\r\n\x05topic\x18\x01 \x01(\t\x12\x0f\n\x07message\x18\x02 \x01(\t\"\'\n\x14ReadGroupMsgsRequest\x12\x0f\n\x07groupId\x18\x01 \x01(\t\"\x17\n\x15ReadGroupMsgsResponse\")\n\x16\x44\x65leteGroupMsgsRequest\x12\x0f\n\x07groupId\x18\x01 \x01(\t\"\x19\n\x17\x44\x65leteGroupMsgsResponse\">\n\x1cSendGlobalChatMessageRequest\x12\r\n\x05topic\x18\x01 \x01(\t\x12\x0f\n\x07message\x18\x02 \x01(\t\"\x1f\n\x1dSendGlobalChatMessageResponse\"]\n OnIncomingGlobalChatMessageEvent\x12\x39\n\x07message\x18\x01 \x01(\x0b\x32(.com.axlebolt.bolt.GlobalChatUserMessage\"G\n\x14OnMsgFromFriendEvent\x12/\n\x07message\x18\x01 \x01(\x0b\x32\x1e.com.axlebolt.bolt.UserMessageB5\n\x1a\x63om.axlebolt.bolt.protobuf\xaa\x02\x16\x41xlebolt.Bolt.Protobufb\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -64,41 +64,41 @@ if _descriptor._USE_C_DESCRIPTORS == False:
   _globals['_SENDFRIENDMSGREQUEST']._serialized_start=1505
   _globals['_SENDFRIENDMSGREQUEST']._serialized_end=1560
   _globals['_SENDFRIENDMSGRESPONSE']._serialized_start=1562
-  _globals['_SENDFRIENDMSGRESPONSE']._serialized_end=1585
-  _globals['_READFRIENDMSGSREQUEST']._serialized_start=1587
-  _globals['_READFRIENDMSGSREQUEST']._serialized_end=1630
-  _globals['_READFRIENDMSGSRESPONSE']._serialized_start=1632
-  _globals['_READFRIENDMSGSRESPONSE']._serialized_end=1656
-  _globals['_DELETEFRIENDMSGSREQUEST']._serialized_start=1658
-  _globals['_DELETEFRIENDMSGSREQUEST']._serialized_end=1703
-  _globals['_DELETEFRIENDMSGSRESPONSE']._serialized_start=1705
-  _globals['_DELETEFRIENDMSGSRESPONSE']._serialized_end=1731
-  _globals['_GETGROUPMSGSREQUEST']._serialized_start=1733
-  _globals['_GETGROUPMSGSREQUEST']._serialized_end=1803
-  _globals['_GETGROUPMSGSRESPONSE']._serialized_start=1805
-  _globals['_GETGROUPMSGSRESPONSE']._serialized_end=1877
-  _globals['_SENDGROUPMSGREQUEST']._serialized_start=1879
-  _globals['_SENDGROUPMSGREQUEST']._serialized_end=1930
-  _globals['_SENDGROUPMSGRESPONSE']._serialized_start=1932
-  _globals['_SENDGROUPMSGRESPONSE']._serialized_end=1954
-  _globals['_GETGLOBALMSGSRESPONSE']._serialized_start=1956
-  _globals['_GETGLOBALMSGSRESPONSE']._serialized_end=2029
-  _globals['_SENDGLOBALMSGREQUEST']._serialized_start=2031
-  _globals['_SENDGLOBALMSGREQUEST']._serialized_end=2085
-  _globals['_READGROUPMSGSREQUEST']._serialized_start=2087
-  _globals['_READGROUPMSGSREQUEST']._serialized_end=2126
-  _globals['_READGROUPMSGSRESPONSE']._serialized_start=2128
-  _globals['_READGROUPMSGSRESPONSE']._serialized_end=2151
-  _globals['_DELETEGROUPMSGSREQUEST']._serialized_start=2153
-  _globals['_DELETEGROUPMSGSREQUEST']._serialized_end=2194
-  _globals['_DELETEGROUPMSGSRESPONSE']._serialized_start=2196
-  _globals['_DELETEGROUPMSGSRESPONSE']._serialized_end=2221
-  _globals['_SENDGLOBALCHATMESSAGEREQUEST']._serialized_start=2223
-  _globals['_SENDGLOBALCHATMESSAGEREQUEST']._serialized_end=2285
-  _globals['_SENDGLOBALCHATMESSAGERESPONSE']._serialized_start=2287
-  _globals['_SENDGLOBALCHATMESSAGERESPONSE']._serialized_end=2318
-  _globals['_ONINCOMINGGLOBALCHATMESSAGEEVENT']._serialized_start=2320
-  _globals['_ONINCOMINGGLOBALCHATMESSAGEEVENT']._serialized_end=2413
-  _globals['_ONMSGFROMFRIENDEVENT']._serialized_start=2415
-  _globals['_ONMSGFROMFRIENDEVENT']._serialized_end=2486
+  _globals['_SENDFRIENDMSGRESPONSE']._serialized_end=1598
+  _globals['_READFRIENDMSGSREQUEST']._serialized_start=1600
+  _globals['_READFRIENDMSGSREQUEST']._serialized_end=1643
+  _globals['_READFRIENDMSGSRESPONSE']._serialized_start=1645
+  _globals['_READFRIENDMSGSRESPONSE']._serialized_end=1669
+  _globals['_DELETEFRIENDMSGSREQUEST']._serialized_start=1671
+  _globals['_DELETEFRIENDMSGSREQUEST']._serialized_end=1716
+  _globals['_DELETEFRIENDMSGSRESPONSE']._serialized_start=1718
+  _globals['_DELETEFRIENDMSGSRESPONSE']._serialized_end=1744
+  _globals['_GETGROUPMSGSREQUEST']._serialized_start=1746
+  _globals['_GETGROUPMSGSREQUEST']._serialized_end=1816
+  _globals['_GETGROUPMSGSRESPONSE']._serialized_start=1818
+  _globals['_GETGROUPMSGSRESPONSE']._serialized_end=1890
+  _globals['_SENDGROUPMSGREQUEST']._serialized_start=1892
+  _globals['_SENDGROUPMSGREQUEST']._serialized_end=1943
+  _globals['_SENDGROUPMSGRESPONSE']._serialized_start=1945
+  _globals['_SENDGROUPMSGRESPONSE']._serialized_end=1967
+  _globals['_GETGLOBALMSGSRESPONSE']._serialized_start=1969
+  _globals['_GETGLOBALMSGSRESPONSE']._serialized_end=2042
+  _globals['_SENDGLOBALMSGREQUEST']._serialized_start=2044
+  _globals['_SENDGLOBALMSGREQUEST']._serialized_end=2098
+  _globals['_READGROUPMSGSREQUEST']._serialized_start=2100
+  _globals['_READGROUPMSGSREQUEST']._serialized_end=2139
+  _globals['_READGROUPMSGSRESPONSE']._serialized_start=2141
+  _globals['_READGROUPMSGSRESPONSE']._serialized_end=2164
+  _globals['_DELETEGROUPMSGSREQUEST']._serialized_start=2166
+  _globals['_DELETEGROUPMSGSREQUEST']._serialized_end=2207
+  _globals['_DELETEGROUPMSGSRESPONSE']._serialized_start=2209
+  _globals['_DELETEGROUPMSGSRESPONSE']._serialized_end=2234
+  _globals['_SENDGLOBALCHATMESSAGEREQUEST']._serialized_start=2236
+  _globals['_SENDGLOBALCHATMESSAGEREQUEST']._serialized_end=2298
+  _globals['_SENDGLOBALCHATMESSAGERESPONSE']._serialized_start=2300
+  _globals['_SENDGLOBALCHATMESSAGERESPONSE']._serialized_end=2331
+  _globals['_ONINCOMINGGLOBALCHATMESSAGEEVENT']._serialized_start=2333
+  _globals['_ONINCOMINGGLOBALCHATMESSAGEEVENT']._serialized_end=2426
+  _globals['_ONMSGFROMFRIENDEVENT']._serialized_start=2428
+  _globals['_ONMSGFROMFRIENDEVENT']._serialized_end=2499
 # @@protoc_insertion_point(module_scope)

@@ -127,6 +127,7 @@ class GeneratedEvent:
     OFFER_REMOTE_EVENT_LISTENER_ON_OFFER_CHANGED = 'OfferRemoteEventListener.onOfferChanged'
     OFFER_WALL_REMOTE_EVENT_LISTENER_ON_OFFER_WALL_REWARDED = 'OfferWallRemoteEventListener.onOfferWallRewarded'
     PLAYER_REMOTE_EVENT_LISTENER_ON_PLAYER_ATTRIBUTES_CHANGED = 'PlayerRemoteEventListener.onPlayerAttributesChanged'
+    PLAYER_STATS_REMOTE_EVENT_LISTENER_ON_STATS_UPDATED_QUEUE = 'PlayerStatsRemoteEventListener.onStatsUpdatedQueue'
     PLAYER_STATS_REMOTE_EVENT_LISTENER_ON_STATS_UPDATED = 'PlayerStatsRemoteEventListener.onStatsUpdated'
     REFERRAL_REMOTE_EVENT_LISTENER_ON_ON_PLAYER_STATE_CHANGED_EVENT = 'ReferralRemoteEventListener.onOnPlayerStateChangedEvent'
     RENT_MARKET_REMOTE_EVENT_LISTENER_ON_PLAYER_REQUEST_OPENED = 'RentMarketRemoteEventListener.onPlayerRequestOpened'
@@ -136,7 +137,7 @@ class GeneratedEvent:
     RENT_MARKET_REMOTE_EVENT_LISTENER_ON_TRADE_REQUEST_OPENED = 'RentMarketRemoteEventListener.onTradeRequestOpened'
     SYSTEM_MESSAGES_REMOTE_EVENT_LISTENER_ON_SYSTEM_MESSAGE_RECEIVED = 'SystemMessagesRemoteEventListener.onSystemMessageReceived'
 
-    _CODES = [1, 2, 3, 4, 5, 11, 12, 13, 14, 15, 16, 17, 18, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 58, 59, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 95, 101, 106, 107, 108, 109, 110, 111, 112, 116, 119, 121, 126, 130, 131, 132, 133, 134, 140, 300, 700, 88558580, 377017035, 757623112, 1357671550, 1433473427, 1698193370, 1755369177, 1794702531, 1819829798]
+    _CODES = [1, 2, 3, 4, 5, 11, 12, 13, 14, 15, 16, 17, 18, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 58, 59, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 95, 101, 106, 107, 108, 109, 110, 111, 112, 116, 119, 121, 126, 130, 131, 132, 133, 134, 140, 300, 700, 88558580, 377017035, 757623112, 1357671550, 1433473427, 1698193370, 1755369177, 1794702531, 1819829798, 2123336607]
 
     @staticmethod
     def has_value(item):
@@ -2931,6 +2932,40 @@ class PlayerRemoteEventListenerOnPlayerAttributesChanged:
         return self.PlayerRemoteEventListenerOnPlayerAttributesChanged()
 
 
+class PlayerStatsRemoteEventListenerOnStatsUpdatedQueueUpdate(GeneratedUpdate):
+    event = GeneratedEvent.PLAYER_STATS_REMOTE_EVENT_LISTENER_ON_STATS_UPDATED_QUEUE
+    listener = 'PlayerStatsRemoteEventListener'
+    method = 'onStatsUpdatedQueue'
+    code = 2123336607
+
+    def __init__(self, payload: bytes):
+        super().__init__()
+        self.payload = payload
+        self.data = player_stats_message_pb2.OnStatsUpdatedQueueEvent()
+        self.data.ParseFromString(payload)
+
+
+class PlayerStatsRemoteEventListenerOnStatsUpdatedQueueListener(Listener):
+    event = GeneratedEvent.PLAYER_STATS_REMOTE_EVENT_LISTENER_ON_STATS_UPDATED_QUEUE
+
+    def __init__(self, callback):
+        super().__init__(callback)
+
+    async def call(self, client, update: PlayerStatsRemoteEventListenerOnStatsUpdatedQueueUpdate):
+        await self._callback(client, update)
+
+
+class PlayerStatsRemoteEventListenerOnStatsUpdatedQueue:
+    def PlayerStatsRemoteEventListenerOnStatsUpdatedQueue(self) -> Callable:
+        def decorator(func: Callable) -> Callable:
+            self._dp.add_listener(PlayerStatsRemoteEventListenerOnStatsUpdatedQueueListener(func))
+            return func
+        return decorator
+
+    def onStatsUpdatedQueue(self) -> Callable:
+        return self.PlayerStatsRemoteEventListenerOnStatsUpdatedQueue()
+
+
 class PlayerStatsRemoteEventListenerOnStatsUpdatedUpdate(GeneratedUpdate):
     event = GeneratedEvent.PLAYER_STATS_REMOTE_EVENT_LISTENER_ON_STATS_UPDATED
     listener = 'PlayerStatsRemoteEventListener'
@@ -3203,7 +3238,7 @@ class SystemMessagesRemoteEventListenerOnSystemMessageReceived:
         return self.SystemMessagesRemoteEventListenerOnSystemMessageReceived()
 
 
-class GeneratedEvents(AchievementsRemoteEventListenerOnAchievementsUpdatedEvent, AdsRemoteEventListenerOnAdReward, ClanMessagesRemoteEventListenerOnIncomingClanChatMessage, ClansRemoteEventListenerOnPlayerAvatarChangedEvent, ClansRemoteEventListenerOnKickedMember, ClansRemoteEventListenerOnInvitedToClanEvent, ClansRemoteEventListenerOnClanMemberDeclinedRequestEvent, ClansRemoteEventListenerOnAssignedLeaderRoleEvent, ClansRemoteEventListenerOnClanMembersCountIncreased, ClansRemoteEventListenerOnLeftFromClan, ClansRemoteEventListenerOnJoinedToClan, ClansRemoteEventListenerOnOnlineStatusChangedEvent, ClansRemoteEventListenerOnReadClosedInviteRequestEvent, ClansRemoteEventListenerOnPlayerAttributesChanged, ClansRemoteEventListenerOnClanAvatarChangedEvent, ClansRemoteEventListenerOnPlayerNameChangedEvent, ClansRemoteEventListenerOnJoinRequestDeclinedEvent, ClansRemoteEventListenerOnJoinRequestTaken, ClansRemoteEventListenerOnClanTypeChanged, ClansRemoteEventListenerOnInviteRequestCancelledEvent, ClansRemoteEventListenerOnClanTagAndNameChanged, ClansRemoteEventListenerOnAssignedRoleEvent, ClansRemoteEventListenerOnJoinRequestCancelledEvent, ClansRemoteEventListenerOnInviteRequestDeclinedEvent, ClansRemoteEventListenerOnKickedEvent, ClansRemoteEventListenerOnClanDescriptionChangedEvent, ClansRemoteEventListenerOnMemberJoinedToClan, ClanStatsRemoteEventListenerOnClanStatsUpdated, CustomRemoteEventListenerOnCustomPlayerEvent, FriendsRemoteEventListenerOnFriendAddedEvent, FriendsRemoteEventListenerOnFriendNameChangedEvent, FriendsRemoteEventListenerOnPlayerAttributesChanged, FriendsRemoteEventListenerOnPlayerStatusChangedEvent, FriendsRemoteEventListenerOnFriendAvatarChangedEvent, FriendsRemoteEventListenerOnRevokeFriendshipRequestEvent, FriendsRemoteEventListenerOnNewFriendshipRequestEvent, FriendsRemoteEventListenerOnFriendRemovedEvent, GameEventRemoteEventListenerOnProgressChallengeEvent, GameEventRemoteEventListenerOnProgressGameEvent, GameEventRemoteEventListenerOnProgressSharedGameEvent, GameEventRemoteEventListenerOnGamePassChanged, GameEventRemoteEventListenerOnSharedGameEventLevelAchieved, GlobalChatRemoteEventListenerOnIncomingGlobalChatMessage, InAppsRemoteEventListenerOnInAppEvent, InternalRemoteEventListenerOnIpBanned, InternalRemoteEventListenerOnGameDeactivated, InternalRemoteEventListenerOnDeviceBanned, InternalRemoteEventListenerOnPlayerBanned, InternalRemoteEventListenerOnPlayerKicked, InventoryRemoteEventListenerOnInventoryChanged, InventoryRemoteEventListenerOnCouponActivated, MarketplaceRemoteEventListenerOnPlayerRequestOpened, MarketplaceRemoteEventListenerOnTradeRequestClosed, MarketplaceRemoteEventListenerOnPlayerRequestClosed, MarketplaceRemoteEventListenerOnTradeUpdated, MarketplaceRemoteEventListenerOnTradeRequestOpened, MatchesRemoteEventListenerOnMatchFinished, MatchmakingRemoteEventListenerOnLobbyDataChangedEvent, MatchmakingRemoteEventListenerOnLobbyTypeChangedEvent, MatchmakingRemoteEventListenerOnLobbyPlayerTypeChangedEvent, MatchmakingRemoteEventListenerOnLobbyGameServerChangedEvent, MatchmakingRemoteEventListenerOnLobbyMaxSpectatorsChangedEvent, MatchmakingRemoteEventListenerOnPlayerKickedFromLobbyEvent, MatchmakingRemoteEventListenerOnLobbyOwnerChangedEvent, MatchmakingRemoteEventListenerOnNewSpectatorJoinedLobbyEvent, MatchmakingRemoteEventListenerOnLobbyChatMessageEvent, MatchmakingRemoteEventListenerOnNewPlayerInvitedToLobbyEvent, MatchmakingRemoteEventListenerOnLobbyPhotonGameChangedEvent, MatchmakingRemoteEventListenerOnRevokeInviteToLobbyEvent, MatchmakingRemoteEventListenerOnLobbyJoinableChangedEvent, MatchmakingRemoteEventListenerOnNewPlayerJoinedLobbyEvent, MatchmakingRemoteEventListenerOnRefuseInviteToLobbyEvent, MatchmakingRemoteEventListenerOnLobbyNameChangedEvent, MatchmakingRemoteEventListenerOnPlayerLeftLobbyEvent, MatchmakingRemoteEventListenerOnLobbyMaxMembersChangedEvent, MatchmakingRemoteEventListenerOnReceivedInviteToLobbyEvent, MatchmakingRemoteEventListenerOnNewSpectatorInvitedToLobbyEvent, MatchmakingRemoteEventListenerOnReceivedSpectatorInviteToLobbyEvent, MessagesRemoteEventListenerOnMsgFromFriend, OfferRemoteEventListenerOnOfferChanged, OfferWallRemoteEventListenerOnOfferWallRewarded, PlayerRemoteEventListenerOnPlayerAttributesChanged, PlayerStatsRemoteEventListenerOnStatsUpdated, ReferralRemoteEventListenerOnOnPlayerStateChangedEvent, RentMarketRemoteEventListenerOnPlayerRequestOpened, RentMarketRemoteEventListenerOnTradeUpdated, RentMarketRemoteEventListenerOnPlayerRequestClosed, RentMarketRemoteEventListenerOnTradeRequestClosed, RentMarketRemoteEventListenerOnTradeRequestOpened, SystemMessagesRemoteEventListenerOnSystemMessageReceived):
+class GeneratedEvents(AchievementsRemoteEventListenerOnAchievementsUpdatedEvent, AdsRemoteEventListenerOnAdReward, ClanMessagesRemoteEventListenerOnIncomingClanChatMessage, ClansRemoteEventListenerOnPlayerAvatarChangedEvent, ClansRemoteEventListenerOnKickedMember, ClansRemoteEventListenerOnInvitedToClanEvent, ClansRemoteEventListenerOnClanMemberDeclinedRequestEvent, ClansRemoteEventListenerOnAssignedLeaderRoleEvent, ClansRemoteEventListenerOnClanMembersCountIncreased, ClansRemoteEventListenerOnLeftFromClan, ClansRemoteEventListenerOnJoinedToClan, ClansRemoteEventListenerOnOnlineStatusChangedEvent, ClansRemoteEventListenerOnReadClosedInviteRequestEvent, ClansRemoteEventListenerOnPlayerAttributesChanged, ClansRemoteEventListenerOnClanAvatarChangedEvent, ClansRemoteEventListenerOnPlayerNameChangedEvent, ClansRemoteEventListenerOnJoinRequestDeclinedEvent, ClansRemoteEventListenerOnJoinRequestTaken, ClansRemoteEventListenerOnClanTypeChanged, ClansRemoteEventListenerOnInviteRequestCancelledEvent, ClansRemoteEventListenerOnClanTagAndNameChanged, ClansRemoteEventListenerOnAssignedRoleEvent, ClansRemoteEventListenerOnJoinRequestCancelledEvent, ClansRemoteEventListenerOnInviteRequestDeclinedEvent, ClansRemoteEventListenerOnKickedEvent, ClansRemoteEventListenerOnClanDescriptionChangedEvent, ClansRemoteEventListenerOnMemberJoinedToClan, ClanStatsRemoteEventListenerOnClanStatsUpdated, CustomRemoteEventListenerOnCustomPlayerEvent, FriendsRemoteEventListenerOnFriendAddedEvent, FriendsRemoteEventListenerOnFriendNameChangedEvent, FriendsRemoteEventListenerOnPlayerAttributesChanged, FriendsRemoteEventListenerOnPlayerStatusChangedEvent, FriendsRemoteEventListenerOnFriendAvatarChangedEvent, FriendsRemoteEventListenerOnRevokeFriendshipRequestEvent, FriendsRemoteEventListenerOnNewFriendshipRequestEvent, FriendsRemoteEventListenerOnFriendRemovedEvent, GameEventRemoteEventListenerOnProgressChallengeEvent, GameEventRemoteEventListenerOnProgressGameEvent, GameEventRemoteEventListenerOnProgressSharedGameEvent, GameEventRemoteEventListenerOnGamePassChanged, GameEventRemoteEventListenerOnSharedGameEventLevelAchieved, GlobalChatRemoteEventListenerOnIncomingGlobalChatMessage, InAppsRemoteEventListenerOnInAppEvent, InternalRemoteEventListenerOnIpBanned, InternalRemoteEventListenerOnGameDeactivated, InternalRemoteEventListenerOnDeviceBanned, InternalRemoteEventListenerOnPlayerBanned, InternalRemoteEventListenerOnPlayerKicked, InventoryRemoteEventListenerOnInventoryChanged, InventoryRemoteEventListenerOnCouponActivated, MarketplaceRemoteEventListenerOnPlayerRequestOpened, MarketplaceRemoteEventListenerOnTradeRequestClosed, MarketplaceRemoteEventListenerOnPlayerRequestClosed, MarketplaceRemoteEventListenerOnTradeUpdated, MarketplaceRemoteEventListenerOnTradeRequestOpened, MatchesRemoteEventListenerOnMatchFinished, MatchmakingRemoteEventListenerOnLobbyDataChangedEvent, MatchmakingRemoteEventListenerOnLobbyTypeChangedEvent, MatchmakingRemoteEventListenerOnLobbyPlayerTypeChangedEvent, MatchmakingRemoteEventListenerOnLobbyGameServerChangedEvent, MatchmakingRemoteEventListenerOnLobbyMaxSpectatorsChangedEvent, MatchmakingRemoteEventListenerOnPlayerKickedFromLobbyEvent, MatchmakingRemoteEventListenerOnLobbyOwnerChangedEvent, MatchmakingRemoteEventListenerOnNewSpectatorJoinedLobbyEvent, MatchmakingRemoteEventListenerOnLobbyChatMessageEvent, MatchmakingRemoteEventListenerOnNewPlayerInvitedToLobbyEvent, MatchmakingRemoteEventListenerOnLobbyPhotonGameChangedEvent, MatchmakingRemoteEventListenerOnRevokeInviteToLobbyEvent, MatchmakingRemoteEventListenerOnLobbyJoinableChangedEvent, MatchmakingRemoteEventListenerOnNewPlayerJoinedLobbyEvent, MatchmakingRemoteEventListenerOnRefuseInviteToLobbyEvent, MatchmakingRemoteEventListenerOnLobbyNameChangedEvent, MatchmakingRemoteEventListenerOnPlayerLeftLobbyEvent, MatchmakingRemoteEventListenerOnLobbyMaxMembersChangedEvent, MatchmakingRemoteEventListenerOnReceivedInviteToLobbyEvent, MatchmakingRemoteEventListenerOnNewSpectatorInvitedToLobbyEvent, MatchmakingRemoteEventListenerOnReceivedSpectatorInviteToLobbyEvent, MessagesRemoteEventListenerOnMsgFromFriend, OfferRemoteEventListenerOnOfferChanged, OfferWallRemoteEventListenerOnOfferWallRewarded, PlayerRemoteEventListenerOnPlayerAttributesChanged, PlayerStatsRemoteEventListenerOnStatsUpdatedQueue, PlayerStatsRemoteEventListenerOnStatsUpdated, ReferralRemoteEventListenerOnOnPlayerStateChangedEvent, RentMarketRemoteEventListenerOnPlayerRequestOpened, RentMarketRemoteEventListenerOnTradeUpdated, RentMarketRemoteEventListenerOnPlayerRequestClosed, RentMarketRemoteEventListenerOnTradeRequestClosed, RentMarketRemoteEventListenerOnTradeRequestOpened, SystemMessagesRemoteEventListenerOnSystemMessageReceived):
     pass
 
 
@@ -3298,6 +3333,7 @@ GENERATED_UPDATES = {
     1755369177: [InternalRemoteEventListenerOnIpBannedUpdate],
     1794702531: [OfferWallRemoteEventListenerOnOfferWallRewardedUpdate],
     1819829798: [GlobalChatRemoteEventListenerOnIncomingGlobalChatMessageUpdate],
+    2123336607: [PlayerStatsRemoteEventListenerOnStatsUpdatedQueueUpdate],
 }
 
 UPDATE_INDEX = {
@@ -3391,6 +3427,7 @@ UPDATE_INDEX = {
     1755369177: 0,
     1794702531: 0,
     1819829798: 0,
+    2123336607: 0,
 }
 
 GENERATED_UPDATES_BY_NAME = {
@@ -3477,6 +3514,7 @@ GENERATED_UPDATES_BY_NAME = {
     ('OfferWallRemoteEventListener', 'onOfferWallRewarded'): OfferWallRemoteEventListenerOnOfferWallRewardedUpdate,
     ('PlayerRemoteEventListener', 'onPlayerAttributesChanged'): PlayerRemoteEventListenerOnPlayerAttributesChangedUpdate,
     ('PlayerStatsRemoteEventListener', 'onStatsUpdated'): PlayerStatsRemoteEventListenerOnStatsUpdatedUpdate,
+    ('PlayerStatsRemoteEventListener', 'onStatsUpdatedQueue'): PlayerStatsRemoteEventListenerOnStatsUpdatedQueueUpdate,
     ('ReferralRemoteEventListener', 'onOnPlayerStateChangedEvent'): ReferralRemoteEventListenerOnOnPlayerStateChangedEventUpdate,
     ('RentMarketRemoteEventListener', 'onPlayerRequestClosed'): RentMarketRemoteEventListenerOnPlayerRequestClosedUpdate,
     ('RentMarketRemoteEventListener', 'onPlayerRequestOpened'): RentMarketRemoteEventListenerOnPlayerRequestOpenedUpdate,
