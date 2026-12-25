@@ -29,6 +29,8 @@ from .errors import AstandyRPCException, AstandyRPCTimeoutError, AstandyConnecti
 from . import version
 
 REQUEST_TIMEOUT = 15
+READ_POLL_INTERVAL = 0.1
+STREAM_READER_LIMIT = 4 * 1024 * 1024
 
 
 class StandClient(Services, BaseEvents, Generated):
@@ -129,11 +131,12 @@ class StandClient(Services, BaseEvents, Generated):
             self._sock = await self._connect_proxy()
 
         self._reader, self._writer = await asyncio.open_connection(
-            host=host, 
-            port=port, 
+            host=host,
+            port=port,
             sock=self._sock,
             ssl=context,
-            server_hostname=StandClient.SERVER_HOST
+            server_hostname=StandClient.SERVER_HOST,
+            limit=STREAM_READER_LIMIT,
         )
 
         self._running = True 
@@ -249,11 +252,10 @@ class StandClient(Services, BaseEvents, Generated):
     async def _read_loop(self):
         try:
             while self._running:
-                await asyncio.sleep(0.001)
                 msg_leng = await self._read_header()
                 if msg_leng <= 0: continue
             
-                msg = await self._read_exactly(msg_leng, timeout=1)
+                msg = await self._read_exactly(msg_leng)
                 if not msg: continue
 
                 if msg == b'\x01': 
@@ -285,18 +287,42 @@ class StandClient(Services, BaseEvents, Generated):
             await asyncio.sleep(5)
         
 
-    async def _read_exactly(self, size: int, timeout: float = 0.1) -> bytes | None:
+    async def _read_exactly(self, size: int, timeout: float | None = None) -> bytes | None:
+        if not self._reader:
+            return None
+        if size <= 0:
+            return b""
+
+        read_task = asyncio.create_task(self._reader.readexactly(size))
+        deadline = None if timeout is None else asyncio.get_running_loop().time() + timeout
         try:
-            return await asyncio.wait_for(self._reader.readexactly(size), timeout=timeout)
-        except asyncio.TimeoutError:
+            while self._running:
+                wait_timeout = READ_POLL_INTERVAL
+                if deadline is not None:
+                    remaining = deadline - asyncio.get_running_loop().time()
+                    if remaining <= 0:
+                        return None
+                    wait_timeout = min(wait_timeout, remaining)
+
+                done, _ = await asyncio.wait({read_task}, timeout=wait_timeout)
+                if read_task in done:
+                    return read_task.result()
             return None
         except asyncio.IncompleteReadError:
             self._running = False
             self._logger.critical("Connection closed by server!")
             return None
         except Exception as e:
-            self._logger.exception(f"Unexpected error while sending payload: {e}")
+            self._running = False
+            self._logger.exception(f"Unexpected error while reading payload: {e}")
             return None
+        finally:
+            if not read_task.done():
+                read_task.cancel()
+                try:
+                    await read_task
+                except (asyncio.CancelledError, Exception):
+                    pass
 
     async def _read_header(self):
         header = await self._read_exactly(4)
